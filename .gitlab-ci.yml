@@ -1,4 +1,9 @@
 ---
+include:
+  - project: 'concrain-system/aethon/infra/pipeline/ci-templates'
+    ref: main
+    file: ci/rules.yml
+
 stages:
   - test
   - integration-test
@@ -18,6 +23,7 @@ variables:
 # Unit tests — no external services required
 # ---------------------------------------------------------------------------
 unit-test:
+  extends: .rules-mr-and-main
   stage: test
   image: python:3.13-slim
   <<: *pixi_setup
@@ -29,6 +35,7 @@ unit-test:
 # Integration tests — Loki + Tempo via docker-compose
 # ---------------------------------------------------------------------------
 integration-test:
+  extends: .rules-main-only
   stage: integration-test
   image: docker:27-cli
   services:
@@ -55,13 +62,11 @@ integration-test:
     - OTEL_EXPORTER_OTLP_ENDPOINT=$OTLP_ENDPOINT pixi run test-integration
   after_script:
     - docker compose -f tests/integration/docker-compose.integration.yml down -v
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-
 # ---------------------------------------------------------------------------
 # Publish to GitLab Package Registry (ADR-024)
 # ---------------------------------------------------------------------------
 publish-package:
+  extends: .rules-tag-only
   stage: publish
   image: python:3.13-slim
   <<: *pixi_setup
@@ -74,5 +79,3 @@ publish-package:
       python -m twine upload \
         --repository-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi" \
         dist/*.whl dist/*.tar.gz
-  rules:
-    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
