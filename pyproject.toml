@@ -35,4 +35,7 @@ target-version = ["py313"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
-timeout = 10
+timeout = 30
+markers = [
+    "integration: requires Loki + Tempo running via docker-compose.integration.yml",
+]
