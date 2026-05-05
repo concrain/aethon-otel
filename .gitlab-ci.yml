@@ -56,7 +56,6 @@ integration-test:
   after_script:
     - docker compose -f tests/integration/docker-compose.integration.yml down -v
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == "main"'
 
 # ---------------------------------------------------------------------------
