@@ -2,10 +2,13 @@
 include:
   - project: 'concrain-system/aethon/infra/pipeline/ci-templates'
     ref: main
-    file: ci/rules.yml
+    file:
+      - ci/rules.yml
+      - ci/lint-python.yml
 
 stages:
   - test
+  - lint
   - publish
 
 variables:
