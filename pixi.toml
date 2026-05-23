@@ -9,6 +9,10 @@ python = "3.13.*"
 
 [pypi-dependencies]
 aethon-otel-python = { path = ".", editable = true }
+opentelemetry-api = ">=1.25"
+opentelemetry-sdk = ">=1.25"
+opentelemetry-exporter-otlp-proto-grpc = ">=1.25"
+opentelemetry-instrumentation-fastapi = ">=0.46b0"
 pytest = ">=8"
 pytest-asyncio = ">=0.24"
 pytest-timeout = ">=2"
