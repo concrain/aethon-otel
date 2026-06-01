@@ -37,5 +37,5 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 timeout = 30
 markers = [
-    "integration: requires Loki + Tempo running via docker-compose.integration.yml",
+    "integration: requires Jaeger + ES running via docker-compose.integration.yml",
 ]
