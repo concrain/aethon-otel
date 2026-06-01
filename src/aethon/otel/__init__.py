@@ -1,18 +1,25 @@
 """
-aethon-otel-python — §17 structured JSON logging + OTel tracer init.
+aethon-otel-python v2.0.0 — unified telemetry init.
 
-Implements: aethon/infra/schemas/observability-module/v1/code-contract.json
+Implements: otel-module/v1
 ADR: ADR-036, ADR-023
 
 Public API:
-    configure_logging(service_name, level)  — install §17 JSON handler
-    init_tracer(service_name)               — configure OTel tracer provider
-    SCHEMA_VERSION                          — contract this package implements
+    init_telemetry(service_name, *, level)  — traces + logs + metrics in one call
+    shutdown_telemetry()                    — flush + shutdown all providers
+    story_id_ctx                            — ContextVar for story_id injection
+    SCHEMA_VERSION                          — contract identifier
 """
 
-from aethon.otel._log import configure_logging
-from aethon.otel._trace import init_tracer
+from aethon.otel._init import init_telemetry
+from aethon.otel._log import story_id_ctx
+from aethon.otel._shutdown import shutdown_telemetry
 
-SCHEMA_VERSION = "observability-module/v1"
+SCHEMA_VERSION = "otel-module/v1"
 
-__all__ = ["configure_logging", "init_tracer", "SCHEMA_VERSION"]
+__all__ = [
+    "init_telemetry",
+    "shutdown_telemetry",
+    "story_id_ctx",
+    "SCHEMA_VERSION",
+]

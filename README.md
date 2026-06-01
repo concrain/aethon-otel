@@ -1,12 +1,11 @@
 # aethon-otel-python
 
-Without this package, every aethon service duplicates the same OTel tracer
-setup and §17 JSON logging handler. `webhook-receiver` and `worker-consumer`
-both carry the identical boilerplate — different files, same logic, guaranteed
-to drift. This package is the single home for that code. Any service gets
-§17-compliant structured logging and OTel tracing in two lines.
+Without this package, every aethon service duplicates the same OTel setup
+and §17 JSON logging handler. This package is the single home for that code.
+Any service gets §17-compliant structured logging, OTLP trace export, OTLP
+log export, and OTLP metric export in one call.
 
-Schema contract: `aethon/infra/schemas/observability-module/v1/code-contract.json`
+Schema contract: `otel-module/v1`
 ADR: ADR-036, ADR-023
 
 ---
@@ -15,7 +14,7 @@ ADR: ADR-036, ADR-023
 
 ```toml
 # pyproject.toml
-dependencies = ["aethon-otel-python>=1.0.0"]
+dependencies = ["aethon-otel-python>=2.0.0"]
 ```
 
 Source: `registry.gitlab.com/concrain-system/aethon/infra/observability-contract`
@@ -25,16 +24,20 @@ Source: `registry.gitlab.com/concrain-system/aethon/infra/observability-contract
 ## Usage
 
 ```python
-from aethon.otel import configure_logging, init_tracer, SCHEMA_VERSION
+from aethon.otel import init_telemetry, shutdown_telemetry
 
 # At service startup — call once before any logging
-configure_logging("webhook-receiver")   # service name → 'service' field in every log
-init_tracer("webhook-receiver")         # reads OTEL_EXPORTER_OTLP_ENDPOINT from env
+init_telemetry("webhook-receiver")
+# That's it. Traces + logs + metrics all flowing to otel-collector.
 
-# Then use standard Python logging anywhere in the service:
-import logging
-logger = logging.getLogger(__name__)
-logger.info("Event received", extra={"data": {"event_type": "Push Hook"}})
+# To create spans, use the standard OTel API:
+from opentelemetry import trace
+tracer = trace.get_tracer("my-module")
+with tracer.start_as_current_span("my-operation"):
+    ...
+
+# On shutdown (auto-registered via atexit, or call manually):
+shutdown_telemetry()
 ```
 
 Output (§17 JSON, one line per record):
@@ -45,6 +48,7 @@ Output (§17 JSON, one line per record):
   "service": "webhook-receiver",
   "story_id": null,
   "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "span_id": "00f067aa0ba902b7",
   "message": "Event received",
   "data": {"event_type": "Push Hook"}
 }
@@ -56,27 +60,44 @@ Output (§17 JSON, one line per record):
 
 ```mermaid
 flowchart LR
-    SVC[Service\nconfigure_logging + init_tracer] --> RL[Root Logger\n§17 JsonFormatter]
-    RL -->|stdout| PT[Promtail → Loki]
+    SVC[Service\ninit_telemetry] --> RL[Root Logger\n§17 JsonFormatter]
+    RL -->|stdout| JSON[§17 JSON]
     SVC --> TP[TracerProvider\nOTLPSpanExporter]
-    TP -->|otel-collector:4317| OC[OTel Collector]
-    TF[_TraceFilter] -->|injects trace_id| RL
-    OC --> TF
+    SVC --> LP[LoggerProvider\nOTLPLogExporter]
+    SVC --> MP[MeterProvider\nOTLPMetricExporter]
+    TP -->|OTLP gRPC| OC[OTel Collector]
+    LP -->|OTLP gRPC| OC
+    MP -->|OTLP gRPC| OC
+    OF[_OTelLogFilter] -->|injects trace_id\nspan_id\nstory_id| RL
 ```
 
-`configure_logging` installs a `_JsonFormatter` + `_TraceFilter` on the root
-logger. `_TraceFilter` reads the active OTel span context and injects `trace_id`
-into every log record automatically — no per-call instrumentation needed.
+`init_telemetry()` configures all three OTel signals in one call:
+- **Traces:** TracerProvider + BatchSpanProcessor + OTLP gRPC export
+- **Logs:** §17 JSON to stdout + LoggerProvider + OTLP gRPC export to collector
+- **Metrics:** MeterProvider + PeriodicExportingMetricReader + OTLP gRPC export
 
-`init_tracer` reads `OTEL_EXPORTER_OTLP_ENDPOINT` and configures a
-`BatchSpanProcessor` with OTLP gRPC export. No-ops silently when the env var
-is unset (safe for local dev and unit tests).
+`_OTelLogFilter` reads the active span context and `story_id_ctx` ContextVar,
+injecting `trace_id`, `span_id`, and `story_id` into every log record.
+
+All three OTLP exporters no-op when `OTEL_EXPORTER_OTLP_ENDPOINT` is unset
+(safe for local dev and unit tests). §17 JSON logging to stdout is always active.
+
+---
+
+## Public API
+
+| Symbol | Signature | Purpose |
+|--------|-----------|---------|
+| `init_telemetry` | `(service_name: str, *, level: int = INFO) -> None` | Configure all signals |
+| `shutdown_telemetry` | `() -> None` | Flush + shutdown all providers |
+| `story_id_ctx` | `ContextVar[str \| None]` | Set story_id for log injection |
+| `SCHEMA_VERSION` | `"otel-module/v1"` | Contract identifier |
 
 ---
 
 ## Log levels
 
-Python standard names per `code-contract.json`:
+Python standard names per otel-module/v1:
 
 | Level | Value |
 |-------|-------|
@@ -92,21 +113,13 @@ Python standard names per `code-contract.json`:
 
 | Env var | Required | Description |
 |---------|----------|-------------|
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | No | OTLP gRPC endpoint. Set to `http://otel-collector:4317` in Docker Compose. If unset, tracing is disabled. |
-
----
-
-## For Rust services
-
-Rust services do not import this package. Validate your log output and span
-attributes directly against:
-`aethon/infra/schemas/observability-module/v1/code-contract.json`
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | No | OTLP gRPC endpoint. Set to `http://otel-collector:4317` in Docker Compose. If unset, OTLP export is disabled (§17 stdout logging still active). |
 
 ---
 
 ## References
 
-- Schema: `aethon/infra/schemas/observability-module/v1/code-contract.json`
-- Observability module: `aethon/infra/observability`
+- Schema: `otel-module/v1`
+- Observability stack: `aethon/infra/observability/stack`
 - ADR-036 (observability compose module + schema)
 - ADR-023 (observability strategy)
