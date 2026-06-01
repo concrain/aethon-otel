@@ -1,6 +1,6 @@
 [workspace]
 name = "aethon-otel-python"
-version = "1.0.0"
+version = "2.0.0"
 channels = ["conda-forge"]
 platforms = ["linux-64", "osx-arm64", "osx-64"]
 
@@ -9,12 +9,13 @@ python = "3.13.*"
 
 [pypi-dependencies]
 aethon-otel-python = { path = ".", editable = true }
-opentelemetry-api = ">=1.25"
-opentelemetry-sdk = ">=1.25"
-opentelemetry-exporter-otlp-proto-grpc = ">=1.25"
+opentelemetry-api = ">=1.41"
+opentelemetry-sdk = ">=1.41"
+opentelemetry-exporter-otlp-proto-grpc = ">=1.41"
 opentelemetry-instrumentation-fastapi = ">=0.46b0"
 pytest = ">=8"
 pytest-asyncio = ">=0.24"
+pytest-cov = "==7.1.0"
 pytest-timeout = ">=2"
 requests = ">=2.32"
 ruff = ">=0.4"
@@ -24,7 +25,7 @@ twine = ">=4.0"
 pyright = ">=1.1"
 
 [tasks]
-test = "pytest tests/test_otel.py"
+test = "pytest tests/test_otel.py -v --cov=aethon.otel --cov-report=term-missing --cov-fail-under=80"
 lint = "ruff check src tests && black --check src tests"
 fmt = "black src tests && ruff check --fix src tests"
 typecheck = "pyright src"
