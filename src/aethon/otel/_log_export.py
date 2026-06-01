@@ -37,11 +37,22 @@ def _init_log_export(service_name: str, endpoint: str) -> object | None:
         from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
         from opentelemetry.sdk.resources import Resource
 
+        from opentelemetry.sdk._logs import LoggingHandler
+
         resource = Resource.create({"service.name": service_name})
         provider = LoggerProvider(resource=resource)
         exporter = OTLPLogExporter(endpoint=endpoint, insecure=True)
         provider.add_log_record_processor(BatchLogRecordProcessor(exporter))
         set_logger_provider(provider)
+
+        # Bridge Python logging → OTel LoggerProvider → OTLP collector.
+        # This makes every Python log record also flow through the OTel
+        # pipeline as an OTLP log, in addition to the §17 JSON stdout.
+        otel_handler = LoggingHandler(
+            level=logging.NOTSET, logger_provider=provider
+        )
+        logging.getLogger().addHandler(otel_handler)
+
         logger.info(
             "OTel log export configured service=%r endpoint=%r",
             service_name,
