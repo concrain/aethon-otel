@@ -1,0 +1,1656 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "test_otel.py",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L1",
+      "id": "tests_test_otel_py",
+      "community": 3,
+      "norm_label": "test_otel.py"
+    },
+    {
+      "label": "_reset_telemetry()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L22",
+      "id": "tests_test_otel_reset_telemetry",
+      "community": 3,
+      "norm_label": "_reset_telemetry()"
+    },
+    {
+      "label": "test_schema_version()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L38",
+      "id": "tests_test_otel_test_schema_version",
+      "community": 3,
+      "norm_label": "test_schema_version()"
+    },
+    {
+      "label": "test_init_telemetry_configures_all_signals()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L46",
+      "id": "tests_test_otel_test_init_telemetry_configures_all_signals",
+      "community": 11,
+      "norm_label": "test_init_telemetry_configures_all_signals()"
+    },
+    {
+      "label": "test_init_telemetry_noop_without_endpoint()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L62",
+      "id": "tests_test_otel_test_init_telemetry_noop_without_endpoint",
+      "community": 3,
+      "norm_label": "test_init_telemetry_noop_without_endpoint()"
+    },
+    {
+      "label": "test_double_init_raises_runtime_error()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L75",
+      "id": "tests_test_otel_test_double_init_raises_runtime_error",
+      "community": 10,
+      "norm_label": "test_double_init_raises_runtime_error()"
+    },
+    {
+      "label": "test_handler_clearing()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L82",
+      "id": "tests_test_otel_test_handler_clearing",
+      "community": 9,
+      "norm_label": "test_handler_clearing()"
+    },
+    {
+      "label": "test_shutdown_telemetry_flushes_providers()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L101",
+      "id": "tests_test_otel_test_shutdown_telemetry_flushes_providers",
+      "community": 2,
+      "norm_label": "test_shutdown_telemetry_flushes_providers()"
+    },
+    {
+      "label": "test_atexit_registered()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L124",
+      "id": "tests_test_otel_test_atexit_registered",
+      "community": 15,
+      "norm_label": "test_atexit_registered()"
+    },
+    {
+      "label": "test_log_record_has_trace_id_and_span_id()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L142",
+      "id": "tests_test_otel_test_log_record_has_trace_id_and_span_id",
+      "community": 8,
+      "norm_label": "test_log_record_has_trace_id_and_span_id()"
+    },
+    {
+      "label": "test_log_record_has_story_id_from_contextvar()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L164",
+      "id": "tests_test_otel_test_log_record_has_story_id_from_contextvar",
+      "community": 14,
+      "norm_label": "test_log_record_has_story_id_from_contextvar()"
+    },
+    {
+      "label": "test_log_record_story_id_none_by_default()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L181",
+      "id": "tests_test_otel_test_log_record_story_id_none_by_default",
+      "community": 12,
+      "norm_label": "test_log_record_story_id_none_by_default()"
+    },
+    {
+      "label": "test_metric_provider_configured()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L197",
+      "id": "tests_test_otel_test_metric_provider_configured",
+      "community": 4,
+      "norm_label": "test_metric_provider_configured()"
+    },
+    {
+      "label": "test_log_export_provider_configured()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L212",
+      "id": "tests_test_otel_test_log_export_provider_configured",
+      "community": 4,
+      "norm_label": "test_log_export_provider_configured()"
+    },
+    {
+      "label": "test_required_log_fields()",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L227",
+      "id": "tests_test_otel_test_required_log_fields",
+      "community": 13,
+      "norm_label": "test_required_log_fields()"
+    },
+    {
+      "label": "Tests for aethon-otel-python v2.0.0.  Validates all three signals (traces, logs,",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L1",
+      "id": "tests_test_otel_rationale_1",
+      "community": 3,
+      "norm_label": "tests for aethon-otel-python v2.0.0.  validates all three signals (traces, logs,"
+    },
+    {
+      "label": "Reset init state and env before each test.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L23",
+      "id": "tests_test_otel_rationale_23",
+      "community": 3,
+      "norm_label": "reset init state and env before each test."
+    },
+    {
+      "label": "SCHEMA_VERSION matches otel-module/v1 contract.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L39",
+      "id": "tests_test_otel_rationale_39",
+      "community": 3,
+      "norm_label": "schema_version matches otel-module/v1 contract."
+    },
+    {
+      "label": "init_telemetry() sets TracerProvider, LoggerProvider, MeterProvider.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L47",
+      "id": "tests_test_otel_rationale_47",
+      "community": 11,
+      "norm_label": "init_telemetry() sets tracerprovider, loggerprovider, meterprovider."
+    },
+    {
+      "label": "init_telemetry() still configures \u00a717 logging even without endpoint.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L63",
+      "id": "tests_test_otel_rationale_63",
+      "community": 3,
+      "norm_label": "init_telemetry() still configures \u00a717 logging even without endpoint."
+    },
+    {
+      "label": "Double init_telemetry() raises RuntimeError (idempotency guard).",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L76",
+      "id": "tests_test_otel_rationale_76",
+      "community": 10,
+      "norm_label": "double init_telemetry() raises runtimeerror (idempotency guard)."
+    },
+    {
+      "label": "init_telemetry() clears pre-existing root logger handlers.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L83",
+      "id": "tests_test_otel_rationale_83",
+      "community": 9,
+      "norm_label": "init_telemetry() clears pre-existing root logger handlers."
+    },
+    {
+      "label": "shutdown_telemetry() calls force_flush + shutdown on all providers.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L102",
+      "id": "tests_test_otel_rationale_102",
+      "community": 2,
+      "norm_label": "shutdown_telemetry() calls force_flush + shutdown on all providers."
+    },
+    {
+      "label": "init_telemetry() registers shutdown_telemetry via atexit.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L125",
+      "id": "tests_test_otel_rationale_125",
+      "community": 15,
+      "norm_label": "init_telemetry() registers shutdown_telemetry via atexit."
+    },
+    {
+      "label": "Log records include trace_id + span_id when inside an active span.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L143",
+      "id": "tests_test_otel_rationale_143",
+      "community": 8,
+      "norm_label": "log records include trace_id + span_id when inside an active span."
+    },
+    {
+      "label": "story_id_ctx ContextVar propagates to log records.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L165",
+      "id": "tests_test_otel_rationale_165",
+      "community": 14,
+      "norm_label": "story_id_ctx contextvar propagates to log records."
+    },
+    {
+      "label": "story_id is None when ContextVar is not set.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L182",
+      "id": "tests_test_otel_rationale_182",
+      "community": 12,
+      "norm_label": "story_id is none when contextvar is not set."
+    },
+    {
+      "label": "MeterProvider is configured with OTLP exporter when endpoint is set.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L198",
+      "id": "tests_test_otel_rationale_198",
+      "community": 4,
+      "norm_label": "meterprovider is configured with otlp exporter when endpoint is set."
+    },
+    {
+      "label": "LoggerProvider is configured with OTLP exporter when endpoint is set.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L213",
+      "id": "tests_test_otel_rationale_213",
+      "community": 4,
+      "norm_label": "loggerprovider is configured with otlp exporter when endpoint is set."
+    },
+    {
+      "label": "\u00a717 JSON records contain all required fields including span_id.",
+      "file_type": "rationale",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L228",
+      "id": "tests_test_otel_rationale_228",
+      "community": 13,
+      "norm_label": "\u00a717 json records contain all required fields including span_id."
+    },
+    {
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "src/aethon/__init__.py",
+      "source_location": "L1",
+      "id": "src_aethon_init_py",
+      "community": 16,
+      "norm_label": "__init__.py"
+    },
+    {
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/__init__.py",
+      "source_location": "L1",
+      "id": "src_aethon_otel_init_py",
+      "community": 4,
+      "norm_label": "__init__.py"
+    },
+    {
+      "label": "init_telemetry()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_init.py",
+      "source_location": "L17",
+      "id": "otel_init_init_telemetry",
+      "community": 4,
+      "norm_label": "init_telemetry()"
+    },
+    {
+      "label": "aethon-otel-python v2.0.0 \u2014 unified telemetry init.  Implements: otel-module/v1",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/__init__.py",
+      "source_location": "L1",
+      "id": "otel_init_rationale_1",
+      "community": 4,
+      "norm_label": "aethon-otel-python v2.0.0 \u2014 unified telemetry init.  implements: otel-module/v1"
+    },
+    {
+      "label": "Configure traces, logs, and metrics. Call once at service startup.      - Traces",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_init.py",
+      "source_location": "L20",
+      "id": "otel_init_rationale_20",
+      "community": 4,
+      "norm_label": "configure traces, logs, and metrics. call once at service startup.      - traces"
+    },
+    {
+      "label": "_shutdown.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L1",
+      "id": "src_aethon_otel_shutdown_py",
+      "community": 2,
+      "norm_label": "_shutdown.py"
+    },
+    {
+      "label": "shutdown_telemetry()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L22",
+      "id": "otel_shutdown_shutdown_telemetry",
+      "community": 2,
+      "norm_label": "shutdown_telemetry()"
+    },
+    {
+      "label": "_shutdown_tracer()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L32",
+      "id": "otel_shutdown_shutdown_tracer",
+      "community": 2,
+      "norm_label": "_shutdown_tracer()"
+    },
+    {
+      "label": "_shutdown_logger()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L45",
+      "id": "otel_shutdown_shutdown_logger",
+      "community": 2,
+      "norm_label": "_shutdown_logger()"
+    },
+    {
+      "label": "_shutdown_meter()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L58",
+      "id": "otel_shutdown_shutdown_meter",
+      "community": 2,
+      "norm_label": "_shutdown_meter()"
+    },
+    {
+      "label": "Graceful shutdown \u2014 flush + shutdown all OTel providers.  Calls force_flush(time",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L1",
+      "id": "otel_shutdown_rationale_1",
+      "community": 2,
+      "norm_label": "graceful shutdown \u2014 flush + shutdown all otel providers.  calls force_flush(time"
+    },
+    {
+      "label": "Flush and shut down all OTel providers.      Safe to call multiple times (provid",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L23",
+      "id": "otel_shutdown_rationale_23",
+      "community": 2,
+      "norm_label": "flush and shut down all otel providers.      safe to call multiple times (provid"
+    },
+    {
+      "label": "_metric.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_metric.py",
+      "source_location": "L1",
+      "id": "src_aethon_otel_metric_py",
+      "community": 5,
+      "norm_label": "_metric.py"
+    },
+    {
+      "label": "_init_metrics()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_metric.py",
+      "source_location": "L13",
+      "id": "otel_metric_init_metrics",
+      "community": 5,
+      "norm_label": "_init_metrics()"
+    },
+    {
+      "label": "OTLP metric export \u2014 MeterProvider + PeriodicExportingMetricReader.  Reads OTEL_",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_metric.py",
+      "source_location": "L1",
+      "id": "otel_metric_rationale_1",
+      "community": 5,
+      "norm_label": "otlp metric export \u2014 meterprovider + periodicexportingmetricreader.  reads otel_"
+    },
+    {
+      "label": "Configure the global OTel MeterProvider.      Called by init_telemetry(). Not pa",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_metric.py",
+      "source_location": "L14",
+      "id": "otel_metric_rationale_14",
+      "community": 5,
+      "norm_label": "configure the global otel meterprovider.      called by init_telemetry(). not pa"
+    },
+    {
+      "label": "_log_export.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_log_export.py",
+      "source_location": "L1",
+      "id": "src_aethon_otel_log_export_py",
+      "community": 6,
+      "norm_label": "_log_export.py"
+    },
+    {
+      "label": "_init_log_export()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_log_export.py",
+      "source_location": "L14",
+      "id": "otel_log_export_init_log_export",
+      "community": 6,
+      "norm_label": "_init_log_export()"
+    },
+    {
+      "label": "OTLP log export \u2014 LoggerProvider + BatchLogRecordProcessor.  Sends structured lo",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_log_export.py",
+      "source_location": "L1",
+      "id": "otel_log_export_rationale_1",
+      "community": 6,
+      "norm_label": "otlp log export \u2014 loggerprovider + batchlogrecordprocessor.  sends structured lo"
+    },
+    {
+      "label": "Configure the global OTel LoggerProvider for OTLP export.      Called by init_te",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_log_export.py",
+      "source_location": "L15",
+      "id": "otel_log_export_rationale_15",
+      "community": 6,
+      "norm_label": "configure the global otel loggerprovider for otlp export.      called by init_te"
+    },
+    {
+      "label": "_trace.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_trace.py",
+      "source_location": "L1",
+      "id": "src_aethon_otel_trace_py",
+      "community": 7,
+      "norm_label": "_trace.py"
+    },
+    {
+      "label": "init_tracer()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_trace.py",
+      "source_location": "L14",
+      "id": "otel_trace_init_tracer",
+      "community": 7,
+      "norm_label": "init_tracer()"
+    },
+    {
+      "label": "OTel tracer provider init.  Reads OTEL_EXPORTER_OTLP_ENDPOINT from the environme",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_trace.py",
+      "source_location": "L1",
+      "id": "otel_trace_rationale_1",
+      "community": 7,
+      "norm_label": "otel tracer provider init.  reads otel_exporter_otlp_endpoint from the environme"
+    },
+    {
+      "label": "Configure the global OTel tracer provider.      Reads OTEL_EXPORTER_OTLP_ENDPOIN",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_trace.py",
+      "source_location": "L15",
+      "id": "otel_trace_rationale_15",
+      "community": 7,
+      "norm_label": "configure the global otel tracer provider.      reads otel_exporter_otlp_endpoin"
+    },
+    {
+      "label": "_log.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L1",
+      "id": "src_aethon_otel_log_py",
+      "community": 1,
+      "norm_label": "_log.py"
+    },
+    {
+      "label": "_JsonFormatter",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L24",
+      "id": "otel_log_jsonformatter",
+      "community": 1,
+      "norm_label": "_jsonformatter"
+    },
+    {
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L27",
+      "id": "otel_log_jsonformatter_init",
+      "community": 1,
+      "norm_label": ".__init__()"
+    },
+    {
+      "label": ".format()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L31",
+      "id": "otel_log_jsonformatter_format",
+      "community": 1,
+      "norm_label": ".format()"
+    },
+    {
+      "label": "_OTelLogFilter",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L53",
+      "id": "otel_log_otellogfilter",
+      "community": 1,
+      "norm_label": "_otellogfilter"
+    },
+    {
+      "label": ".filter()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L60",
+      "id": "otel_log_otellogfilter_filter",
+      "community": 1,
+      "norm_label": ".filter()"
+    },
+    {
+      "label": "_configure_logging()",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L85",
+      "id": "otel_log_configure_logging",
+      "community": 1,
+      "norm_label": "_configure_logging()"
+    },
+    {
+      "label": "\u00a717 structured JSON logging handler.  Emits newline-delimited JSON to stdout. Ev",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L1",
+      "id": "otel_log_rationale_1",
+      "community": 1,
+      "norm_label": "\u00a717 structured json logging handler.  emits newline-delimited json to stdout. ev"
+    },
+    {
+      "label": "Formats every LogRecord as a single-line \u00a717 JSON object.",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L25",
+      "id": "otel_log_rationale_25",
+      "community": 1,
+      "norm_label": "formats every logrecord as a single-line \u00a717 json object."
+    },
+    {
+      "label": "Injects trace_id, span_id, and story_id into every LogRecord.      trace_id + sp",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L54",
+      "id": "otel_log_rationale_54",
+      "community": 1,
+      "norm_label": "injects trace_id, span_id, and story_id into every logrecord.      trace_id + sp"
+    },
+    {
+      "label": "Install \u00a717 JSON handler on the root logger.      Called by init_telemetry(). No",
+      "file_type": "rationale",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L86",
+      "id": "otel_log_rationale_86",
+      "community": 1,
+      "norm_label": "install \u00a717 json handler on the root logger.      called by init_telemetry(). no"
+    },
+    {
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "id": "readme_md",
+      "community": 0,
+      "norm_label": "readme.md"
+    },
+    {
+      "label": "aethon-otel-python",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "id": "contract_readme_aethon_otel_python",
+      "community": 0,
+      "norm_label": "aethon-otel-python"
+    },
+    {
+      "label": "Install",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L13",
+      "id": "contract_readme_install",
+      "community": 0,
+      "norm_label": "install"
+    },
+    {
+      "label": "code:toml (# pyproject.toml)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L15",
+      "id": "contract_readme_codeblock_1",
+      "community": 0,
+      "norm_label": "code:toml (# pyproject.toml)"
+    },
+    {
+      "label": "Usage",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L24",
+      "id": "contract_readme_usage",
+      "community": 0,
+      "norm_label": "usage"
+    },
+    {
+      "label": "code:python (from aethon.otel import init_telemetry, shutdown_telemetry)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L26",
+      "id": "contract_readme_codeblock_2",
+      "community": 0,
+      "norm_label": "code:python (from aethon.otel import init_telemetry, shutdown_telemetry)"
+    },
+    {
+      "label": "code:json ({)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L44",
+      "id": "contract_readme_codeblock_3",
+      "community": 0,
+      "norm_label": "code:json ({)"
+    },
+    {
+      "label": "How it works",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L59",
+      "id": "contract_readme_how_it_works",
+      "community": 0,
+      "norm_label": "how it works"
+    },
+    {
+      "label": "code:mermaid (flowchart LR)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L61",
+      "id": "contract_readme_codeblock_4",
+      "community": 0,
+      "norm_label": "code:mermaid (flowchart lr)"
+    },
+    {
+      "label": "Public API",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L87",
+      "id": "contract_readme_public_api",
+      "community": 0,
+      "norm_label": "public api"
+    },
+    {
+      "label": "Log levels",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L98",
+      "id": "contract_readme_log_levels",
+      "community": 0,
+      "norm_label": "log levels"
+    },
+    {
+      "label": "Configuration",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L112",
+      "id": "contract_readme_configuration",
+      "community": 0,
+      "norm_label": "configuration"
+    },
+    {
+      "label": "References",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L120",
+      "id": "contract_readme_references",
+      "community": 0,
+      "norm_label": "references"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_reset_telemetry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_schema_version",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_init_telemetry_configures_all_signals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_init_telemetry_noop_without_endpoint",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_double_init_raises_runtime_error",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L82",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_handler_clearing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_shutdown_telemetry_flushes_providers",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L124",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_atexit_registered",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L142",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_has_trace_id_and_span_id",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L164",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_has_story_id_from_contextvar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L181",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_story_id_none_by_default",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L197",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_metric_provider_configured",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L212",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_log_export_provider_configured",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L227",
+      "weight": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_required_log_fields",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_1",
+      "target": "tests_test_otel_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_23",
+      "target": "tests_test_otel_reset_telemetry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_39",
+      "target": "tests_test_otel_test_schema_version",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_47",
+      "target": "tests_test_otel_test_init_telemetry_configures_all_signals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_init_telemetry_configures_all_signals",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_63",
+      "target": "tests_test_otel_test_init_telemetry_noop_without_endpoint",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_init_telemetry_noop_without_endpoint",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_76",
+      "target": "tests_test_otel_test_double_init_raises_runtime_error",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_double_init_raises_runtime_error",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_83",
+      "target": "tests_test_otel_test_handler_clearing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_handler_clearing",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_102",
+      "target": "tests_test_otel_test_shutdown_telemetry_flushes_providers",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_shutdown_telemetry_flushes_providers",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L121",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_shutdown_telemetry_flushes_providers",
+      "target": "otel_shutdown_shutdown_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L125",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_125",
+      "target": "tests_test_otel_test_atexit_registered",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L127",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_atexit_registered",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_143",
+      "target": "tests_test_otel_test_log_record_has_trace_id_and_span_id",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L145",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_log_record_has_trace_id_and_span_id",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L165",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_165",
+      "target": "tests_test_otel_test_log_record_has_story_id_from_contextvar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L166",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_log_record_has_story_id_from_contextvar",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L182",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_182",
+      "target": "tests_test_otel_test_log_record_story_id_none_by_default",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L183",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_log_record_story_id_none_by_default",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L198",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_198",
+      "target": "tests_test_otel_test_metric_provider_configured",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L200",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_metric_provider_configured",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L213",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_213",
+      "target": "tests_test_otel_test_log_export_provider_configured",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L215",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_log_export_provider_configured",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L228",
+      "weight": 1.0,
+      "source": "tests_test_otel_rationale_228",
+      "target": "tests_test_otel_test_required_log_fields",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_otel.py",
+      "source_location": "L229",
+      "weight": 1.0,
+      "source": "tests_test_otel_test_required_log_fields",
+      "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_init.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "src_aethon_otel_init_py",
+      "target": "otel_init_init_telemetry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/__init__.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "otel_init_rationale_1",
+      "target": "src_aethon_otel_init_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_init.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "otel_init_rationale_20",
+      "target": "otel_init_init_telemetry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/aethon/otel/_init.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "otel_init_init_telemetry",
+      "target": "otel_log_configure_logging"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/aethon/otel/_init.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "otel_init_init_telemetry",
+      "target": "otel_trace_init_tracer"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/aethon/otel/_init.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "otel_init_init_telemetry",
+      "target": "otel_log_export_init_log_export"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/aethon/otel/_init.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "otel_init_init_telemetry",
+      "target": "otel_metric_init_metrics"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "src_aethon_otel_shutdown_py",
+      "target": "otel_shutdown_shutdown_telemetry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "src_aethon_otel_shutdown_py",
+      "target": "otel_shutdown_shutdown_tracer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "src_aethon_otel_shutdown_py",
+      "target": "otel_shutdown_shutdown_logger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "src_aethon_otel_shutdown_py",
+      "target": "otel_shutdown_shutdown_meter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "otel_shutdown_rationale_1",
+      "target": "src_aethon_otel_shutdown_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "otel_shutdown_shutdown_telemetry",
+      "target": "otel_shutdown_shutdown_tracer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "otel_shutdown_shutdown_telemetry",
+      "target": "otel_shutdown_shutdown_logger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "otel_shutdown_shutdown_telemetry",
+      "target": "otel_shutdown_shutdown_meter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "otel_shutdown_rationale_23",
+      "target": "otel_shutdown_shutdown_telemetry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_metric.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "src_aethon_otel_metric_py",
+      "target": "otel_metric_init_metrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_metric.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "otel_metric_rationale_1",
+      "target": "src_aethon_otel_metric_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_metric.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "otel_metric_rationale_14",
+      "target": "otel_metric_init_metrics",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log_export.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "src_aethon_otel_log_export_py",
+      "target": "otel_log_export_init_log_export",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log_export.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "otel_log_export_rationale_1",
+      "target": "src_aethon_otel_log_export_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log_export.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "otel_log_export_rationale_15",
+      "target": "otel_log_export_init_log_export",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_trace.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "src_aethon_otel_trace_py",
+      "target": "otel_trace_init_tracer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_trace.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "otel_trace_rationale_1",
+      "target": "src_aethon_otel_trace_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_trace.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "otel_trace_rationale_15",
+      "target": "otel_trace_init_tracer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "src_aethon_otel_log_py",
+      "target": "otel_log_jsonformatter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "src_aethon_otel_log_py",
+      "target": "otel_log_otellogfilter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "src_aethon_otel_log_py",
+      "target": "otel_log_configure_logging",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "otel_log_rationale_1",
+      "target": "src_aethon_otel_log_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "otel_log_jsonformatter",
+      "target": "otel_log_jsonformatter_init",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "otel_log_jsonformatter",
+      "target": "otel_log_jsonformatter_format",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "otel_log_configure_logging",
+      "target": "otel_log_jsonformatter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "otel_log_rationale_25",
+      "target": "otel_log_jsonformatter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "otel_log_otellogfilter_filter",
+      "target": "otel_log_jsonformatter_format",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "otel_log_otellogfilter",
+      "target": "otel_log_otellogfilter_filter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L97",
+      "weight": 1.0,
+      "source": "otel_log_configure_logging",
+      "target": "otel_log_otellogfilter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "otel_log_rationale_54",
+      "target": "otel_log_otellogfilter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "otel_log_rationale_86",
+      "target": "otel_log_configure_logging",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "readme_md",
+      "target": "contract_readme_aethon_otel_python",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "contract_readme_aethon_otel_python",
+      "target": "contract_readme_install",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "contract_readme_aethon_otel_python",
+      "target": "contract_readme_usage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "contract_readme_aethon_otel_python",
+      "target": "contract_readme_how_it_works",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "contract_readme_aethon_otel_python",
+      "target": "contract_readme_public_api",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L98",
+      "weight": 1.0,
+      "source": "contract_readme_aethon_otel_python",
+      "target": "contract_readme_log_levels",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L112",
+      "weight": 1.0,
+      "source": "contract_readme_aethon_otel_python",
+      "target": "contract_readme_configuration",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L120",
+      "weight": 1.0,
+      "source": "contract_readme_aethon_otel_python",
+      "target": "contract_readme_references",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "contract_readme_install",
+      "target": "contract_readme_codeblock_1",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "contract_readme_usage",
+      "target": "contract_readme_codeblock_2",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "contract_readme_usage",
+      "target": "contract_readme_codeblock_3",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "contract_readme_how_it_works",
+      "target": "contract_readme_codeblock_4",
+      "confidence_score": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "be458da0d0e2d743283ab7757f70b5a179c51603"
+}
