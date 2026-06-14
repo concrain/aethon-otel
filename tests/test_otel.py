@@ -245,3 +245,174 @@ def test_required_log_fields(capsys):
         "data",
     }
     assert required.issubset(record.keys()), f"Missing: {required - record.keys()}"
+
+
+# ── Shutdown exception paths (_shutdown.py) ─────────────────────────────
+
+
+def test_shutdown_tracer_handles_exception(capsys):
+    """_shutdown_tracer() logs warning on exception, does not raise."""
+    from aethon.otel._shutdown import _shutdown_tracer
+
+    os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = "http://localhost:4317"
+    init_telemetry("test-shutdown-tracer-exc")
+
+    from opentelemetry import trace
+    from opentelemetry.sdk.trace import TracerProvider
+
+    provider = trace.get_tracer_provider()
+    assert isinstance(provider, TracerProvider)
+
+    with patch.object(provider, "force_flush", side_effect=RuntimeError("flush boom")):
+        _shutdown_tracer()  # Should not raise
+
+    out = capsys.readouterr().out
+    assert "TracerProvider shutdown failed" in out
+
+
+def test_shutdown_logger_handles_exception(capsys):
+    """_shutdown_logger() logs warning on exception, does not raise."""
+    from aethon.otel._shutdown import _shutdown_logger
+
+    os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = "http://localhost:4317"
+    init_telemetry("test-shutdown-logger-exc")
+
+    from opentelemetry._logs import get_logger_provider
+    from opentelemetry.sdk._logs import LoggerProvider
+
+    provider = get_logger_provider()
+    assert isinstance(provider, LoggerProvider)
+
+    with patch.object(provider, "force_flush", side_effect=RuntimeError("flush boom")):
+        _shutdown_logger()  # Should not raise
+
+    out = capsys.readouterr().out
+    assert "LoggerProvider shutdown failed" in out
+
+
+def test_shutdown_meter_handles_exception(capsys):
+    """_shutdown_meter() logs warning on exception, does not raise."""
+    from aethon.otel._shutdown import _shutdown_meter
+
+    os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = "http://localhost:4317"
+    init_telemetry("test-shutdown-meter-exc")
+
+    from opentelemetry import metrics
+    from opentelemetry.sdk.metrics import MeterProvider
+
+    provider = metrics.get_meter_provider()
+    assert isinstance(provider, MeterProvider)
+
+    with patch.object(provider, "force_flush", side_effect=RuntimeError("flush boom")):
+        _shutdown_meter()  # Should not raise
+
+    out = capsys.readouterr().out
+    assert "MeterProvider shutdown failed" in out
+
+
+# ── Log format edge cases (_log.py) ─────────────────────────────────────
+
+
+def test_log_record_includes_data_dict(capsys):
+    """LogRecord with a 'data' attribute dict merges into the output data field."""
+    init_telemetry("test-data")
+
+    log = logging.getLogger("test")
+    record = log.makeRecord("test", logging.INFO, "f", 1, "with data", (), None)
+    record.data = {"key": "value"}  # type: ignore[attr-defined]
+    log.handle(record)
+
+    out = capsys.readouterr().out
+    lines = [line for line in out.strip().splitlines() if "with data" in line]
+    assert lines
+    parsed = json.loads(lines[0])
+    assert parsed["data"]["key"] == "value"
+
+
+def test_log_record_includes_exc_info(capsys):
+    """LogRecord with exc_info puts traceback in data."""
+    init_telemetry("test-exc")
+
+    try:
+        raise ValueError("test-error")
+    except ValueError:
+        logging.getLogger("test").error("failed", exc_info=True)
+
+    out = capsys.readouterr().out
+    lines = [line for line in out.strip().splitlines() if "failed" in line]
+    assert lines
+    parsed = json.loads(lines[0])
+    assert "traceback" in parsed["data"]
+    assert "ValueError" in parsed["data"]["traceback"]
+
+
+def test_otel_log_filter_handles_import_failure(capsys):
+    """_OTelLogFilter sets trace_id/span_id to None when OTel span lookup fails."""
+    init_telemetry("test-import-fail")
+
+    # Patch the trace module's get_current_span to simulate OTel failure
+    import opentelemetry.trace as trace_mod
+
+    with patch.object(trace_mod, "get_current_span", side_effect=Exception("no otel")):
+        logging.getLogger("test").info("import fail")
+
+    out = capsys.readouterr().out
+    lines = [line for line in out.strip().splitlines() if "import fail" in line]
+    assert lines
+    parsed = json.loads(lines[0])
+    assert parsed["trace_id"] is None
+    assert parsed["span_id"] is None
+
+
+def test_otel_log_filter_handles_story_id_failure(capsys):
+    """_OTelLogFilter sets story_id to None when story_id_ctx.get() raises."""
+    from contextvars import ContextVar
+
+    init_telemetry("test-story-fail")
+
+    # Replace the module-level story_id_ctx with a mock that raises on get()
+    broken_ctx = ContextVar("broken")  # no default — .get() raises LookupError
+
+    with patch("aethon.otel._log.story_id_ctx", broken_ctx):
+        logging.getLogger("test").info("story fail")
+
+    out = capsys.readouterr().out
+    lines = [line for line in out.strip().splitlines() if "story fail" in line]
+    assert lines
+    parsed = json.loads(lines[0])
+    assert parsed["story_id"] is None
+
+
+# ── Setup failure paths ─────────────────────────────────────────────────
+
+
+def test_metric_setup_failure_returns_none():
+    """_init_metrics() returns None and logs warning on setup failure."""
+    from aethon.otel._metric import _init_metrics
+
+    with patch(
+        "opentelemetry.sdk.resources.Resource.create", side_effect=RuntimeError("metric boom")
+    ):
+        result = _init_metrics("test-svc", "http://localhost:4317")
+    assert result is None
+
+
+def test_log_export_setup_failure_returns_none():
+    """_init_log_export() returns None and logs warning on setup failure."""
+    from aethon.otel._log_export import _init_log_export
+
+    with patch("opentelemetry.sdk.resources.Resource.create", side_effect=RuntimeError("log boom")):
+        result = _init_log_export("test-svc", "http://localhost:4317")
+    assert result is None
+
+
+def test_trace_setup_failure_logs_warning():
+    """init_tracer() logs warning on setup failure, does not raise."""
+    from aethon.otel._trace import init_tracer
+
+    os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = "http://localhost:4317"
+    with patch(
+        "opentelemetry.sdk.resources.Resource.create", side_effect=RuntimeError("trace boom")
+    ):
+        # Should not raise
+        init_tracer("test-svc")
