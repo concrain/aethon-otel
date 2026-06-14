@@ -36,9 +36,7 @@ class _JsonFormatter(logging.Formatter):
             data.update(record.data)  # type: ignore[attr-defined]
 
         entry = {
-            "timestamp": datetime.fromtimestamp(
-                record.created, tz=timezone.utc
-            ).isoformat(),
+            "timestamp": datetime.fromtimestamp(record.created, tz=timezone.utc).isoformat(),
             "level": record.levelname,
             "service": self._service,
             "story_id": getattr(record, "story_id", None),

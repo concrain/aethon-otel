@@ -38,9 +38,7 @@ def _init_metrics(service_name: str, endpoint: str) -> object | None:
 
         resource = Resource.create({"service.name": service_name})
         exporter = OTLPMetricExporter(endpoint=endpoint, insecure=True)
-        reader = PeriodicExportingMetricReader(
-            exporter, export_interval_millis=10_000
-        )
+        reader = PeriodicExportingMetricReader(exporter, export_interval_millis=10_000)
         provider = MeterProvider(resource=resource, metric_readers=[reader])
         metrics.set_meter_provider(provider)
         logger.info(

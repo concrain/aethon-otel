@@ -14,9 +14,7 @@ _initialized = False
 logger = logging.getLogger(__name__)
 
 
-def init_telemetry(
-    service_name: str, *, level: int = logging.INFO
-) -> None:
+def init_telemetry(service_name: str, *, level: int = logging.INFO) -> None:
     """Configure traces, logs, and metrics. Call once at service startup.
 
     - Traces: TracerProvider + BatchSpanProcessor + OTLPSpanExporter
@@ -41,8 +39,7 @@ def init_telemetry(
     global _initialized
     if _initialized:
         raise RuntimeError(
-            "init_telemetry() already called. "
-            "Double-init orphans in-flight spans/logs/metrics."
+            "init_telemetry() already called. " "Double-init orphans in-flight spans/logs/metrics."
         )
 
     endpoint = os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "")

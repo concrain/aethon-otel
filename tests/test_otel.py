@@ -127,12 +127,12 @@ def test_atexit_registered():
         init_telemetry("test-atexit")
         # Find the call that registered shutdown_telemetry
         registered = [
-            call for call in mock_register.call_args_list
+            call
+            for call in mock_register.call_args_list
             if call[0] and call[0][0] is shutdown_telemetry
         ]
         assert registered, (
-            f"shutdown_telemetry not in atexit. "
-            f"Calls: {mock_register.call_args_list}"
+            f"shutdown_telemetry not in atexit. " f"Calls: {mock_register.call_args_list}"
         )
 
 
@@ -235,9 +235,13 @@ def test_required_log_fields(capsys):
     record = json.loads(lines[0])
 
     required = {
-        "timestamp", "level", "service", "story_id",
-        "trace_id", "span_id", "message", "data",
+        "timestamp",
+        "level",
+        "service",
+        "story_id",
+        "trace_id",
+        "span_id",
+        "message",
+        "data",
     }
-    assert required.issubset(record.keys()), (
-        f"Missing: {required - record.keys()}"
-    )
+    assert required.issubset(record.keys()), f"Missing: {required - record.keys()}"
