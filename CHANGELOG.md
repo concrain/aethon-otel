@@ -28,6 +28,20 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Breaking:** replaced single-signal `init_tracer()` public API with
   three-signal `init_telemetry()` — callers must update import and call site
 
+### Migration from v1.x
+
+```python
+# Before (v1.x):
+from aethon.otel import init_tracer
+init_tracer("my-service")
+
+# After (v2.x):
+from aethon.otel import init_telemetry
+init_telemetry("my-service")
+# Now also configures log export + metric export automatically.
+# shutdown_telemetry() is registered via atexit — no manual cleanup needed.
+```
+
 ## [1.0.1] — 2026-04-28
 
 ### Added

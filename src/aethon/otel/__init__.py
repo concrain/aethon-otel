@@ -1,5 +1,5 @@
 """
-aethon-otel-python v2.0.0 — unified telemetry init.
+aethon-otel-python — unified telemetry init.
 
 Implements: otel-module/v1
 ADR: ADR-036, ADR-023

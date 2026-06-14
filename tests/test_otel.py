@@ -1,5 +1,5 @@
 """
-Tests for aethon-otel-python v2.0.0.
+Tests for aethon-otel-python.
 
 Validates all three signals (traces, logs, metrics), the unified
 init_telemetry() entry point, shutdown, idempotency guard, and §17
