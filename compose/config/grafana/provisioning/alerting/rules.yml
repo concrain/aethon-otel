@@ -1,0 +1,86 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: container-resources
+    folder: Aethon Alerts
+    interval: 1m
+    rules:
+      - uid: container-memory-high
+        title: Container Memory > 90%
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: >
+                (container_memory_usage_bytes{name=~"aethon-.*"}
+                / container_spec_memory_limit_bytes{name=~"aethon-.*"}) * 100 > 90
+              legendFormat: "{{name}}"
+              refId: A
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params: [90]
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params: [A]
+                  reducer:
+                    type: last
+              refId: C
+              type: threshold
+        noDataState: NoData
+        execErrState: Error
+        for: 2m
+        annotations:
+          summary: "Container {{ $labels.name }} memory usage exceeds 90%"
+          description: "Container {{ $labels.name }} is at {{ $values.A }}% memory usage."
+        labels:
+          severity: warning
+        isPaused: false
+
+      - uid: container-cpu-sustained-high
+        title: Container CPU Sustained > 80%
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: >
+                rate(container_cpu_usage_seconds_total{name=~"aethon-.*"}[5m]) * 100 > 80
+              legendFormat: "{{name}}"
+              refId: A
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params: [80]
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params: [A]
+                  reducer:
+                    type: last
+              refId: C
+              type: threshold
+        noDataState: NoData
+        execErrState: Error
+        for: 5m
+        annotations:
+          summary: "Container {{ $labels.name }} CPU > 80% for 5 minutes"
+          description: "Container {{ $labels.name }} sustained CPU at {{ $values.A }}%."
+        labels:
+          severity: warning
+        isPaused: false

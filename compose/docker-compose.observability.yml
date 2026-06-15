@@ -1,0 +1,166 @@
+# aethon/infra/observability — plug-and-play observability module
+#
+# Consumer contract (observability-module/v1/schema.json):
+#   Required env vars:
+#     AETHON_OBSERVABILITY_DIR  — path to this repo (used in include: directive)
+#     OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+#   Optional port overrides (defaults shown):
+#     GRAFANA_PORT=3000
+#     PROMETHEUS_PORT=9090
+#     CADVISOR_PORT=8888
+#     PORTAINER_PORT=9000
+#
+# Usage in consumer docker-compose.yml:
+#   include:
+#     - path: ${AETHON_OBSERVABILITY_DIR}/docker-compose.observability.yml
+
+name: aethon-observability
+
+services:
+
+  # ── Log + search pipeline ──────────────────────────────────────────────────
+
+  elasticsearch:
+    image: registry.gitlab.com/concrain-system/aethon/infra/external/elasticsearch:8.15.3
+    container_name: aethon-elasticsearch
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9200/_cluster/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  kibana:
+    image: registry.gitlab.com/concrain-system/aethon/infra/external/kibana:8.15.3
+    container_name: aethon-kibana
+    restart: unless-stopped
+    environment:
+      ELASTICSEARCH_HOSTS: "http://elasticsearch:9200"
+    ports:
+      - "5601:5601"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  # ── Trace pipeline ───────────────────────────────────────────────────────
+
+  jaeger:
+    image: registry.gitlab.com/concrain-system/aethon/infra/external/jaeger:2.2.0
+    container_name: aethon-jaeger
+    restart: unless-stopped
+    command: --config=/etc/jaeger/jaeger-config.yml
+    volumes:
+      - ${AETHON_OBSERVABILITY_DIR}/config/jaeger/jaeger-config.yml:/etc/jaeger/jaeger-config.yml:ro
+    ports:
+      - "16686:16686"   # Jaeger UI
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  otel-collector:
+    image: registry.gitlab.com/concrain-system/aethon/infra/external/otel-collector:0.102.0
+    container_name: aethon-otel-collector
+    restart: unless-stopped
+    command: --config=/etc/otel-collector/otel-collector-config.yml
+    volumes:
+      - ${AETHON_OBSERVABILITY_DIR}/config/otel-collector/otel-collector-config.yml:/etc/otel-collector/otel-collector-config.yml:ro
+    ports:
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+      - "8889:8889"   # Prometheus metrics export
+    depends_on:
+      - jaeger
+      - elasticsearch
+
+  # ── Metrics + dashboards ─────────────────────────────────────────────────
+
+  cadvisor:
+    image: registry.gitlab.com/concrain-system/aethon/infra/external/cadvisor:v0.49.1
+    container_name: aethon-cadvisor
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "${CADVISOR_PORT:-8888}:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+
+  prometheus:
+    image: registry.gitlab.com/concrain-system/aethon/infra/external/prometheus:v2.53.0
+    container_name: aethon-prometheus
+    restart: unless-stopped
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=15d"
+      - "--enable-feature=exemplar-storage"
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ${AETHON_OBSERVABILITY_DIR}/config/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      - cadvisor
+      - otel-collector
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:9090/-/healthy"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  grafana:
+    image: registry.gitlab.com/concrain-system/aethon/infra/external/grafana:11.1.0
+    container_name: aethon-grafana
+    restart: unless-stopped
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD}"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_FEATURE_TOGGLES_ENABLE: "traceToMetrics"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ${AETHON_OBSERVABILITY_DIR}/config/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ${AETHON_OBSERVABILITY_DIR}/config/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      prometheus:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+      jaeger:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  portainer:
+    image: registry.gitlab.com/concrain-system/aethon/infra/external/portainer:2.21.0
+    container_name: aethon-portainer
+    restart: unless-stopped
+    ports:
+      - "${PORTAINER_PORT:-9000}:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+
+volumes:
+  elasticsearch_data:
+    name: elasticsearch_data
+  prometheus_data:
+    name: prometheus_data
+  grafana_data:
+    name: grafana_data
+  portainer_data:
+    name: portainer_data

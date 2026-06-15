@@ -1,0 +1,49 @@
+# Jaeger v2.2.0 — ES trace storage + Prometheus metrics reader (SPM)
+# Enables the Monitor tab with P99 heatmaps, error rate, request rate.
+
+service:
+  extensions: [jaeger_storage, jaeger_query, storage_cleaner]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [jaeger_storage_exporter]
+  telemetry:
+    logs:
+      level: info
+
+extensions:
+  jaeger_query:
+    storage:
+      traces: es_traces
+      metrics: prom_metrics
+    # System Architecture tab: not supported with ES 8 in Jaeger v2.
+    # Service graph available in Grafana via servicegraph connector.
+    # Upstream: https://github.com/jaegertracing/jaeger/issues/5911
+
+  jaeger_storage:
+    backends:
+      es_traces:
+        elasticsearch:
+          server_urls:
+            - http://elasticsearch:9200
+    metric_backends:
+      prom_metrics:
+        prometheus:
+          endpoint: http://prometheus:9090
+          normalize_calls: true
+          normalize_duration: true
+
+  storage_cleaner:
+    trace_storage: es_traces
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: "0.0.0.0:4317"
+      http:
+        endpoint: "0.0.0.0:4318"
+
+exporters:
+  jaeger_storage_exporter:
+    trace_storage: es_traces
