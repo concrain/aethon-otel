@@ -1,16 +1,16 @@
 # Graph Report - contract  (2026-06-14)
 
 ## Corpus Check
-- 11 files · ~3,200 words
+- 11 files · ~3,241 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 110 nodes · 136 edges · 21 communities (10 shown, 11 thin omitted)
+- 113 nodes · 139 edges · 21 communities (10 shown, 11 thin omitted)
 - Extraction: 78% EXTRACTED · 22% INFERRED · 0% AMBIGUOUS · INFERRED: 30 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0e630bd8`
+- Built from commit: `c3312f23`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -75,16 +75,16 @@ Cohesion: 0.15
 Nodes (12): aethon-otel-python, code:toml (# pyproject.toml), code:python (from aethon.otel import init_telemetry, shutdown_telemetry), code:json ({), code:mermaid (flowchart LR), Configuration, How it works, Install (+4 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.2
-Nodes (9): Tests for aethon-otel-python v2.0.0.  Validates all three signals (traces, logs,, story_id is None when ContextVar is not set., Reset init state and env before each test., SCHEMA_VERSION matches otel-module/v1 contract., Double init_telemetry() raises RuntimeError (idempotency guard)., _reset_telemetry(), test_double_init_raises_runtime_error(), test_log_record_story_id_none_by_default() (+1 more)
+Cohesion: 0.17
+Nodes (11): [1.0.1] — 2026-04-28, [2.0.0] — 2026-05-05, [2.0.1] — 2026-05-06, Added, Added, Added, Changed, Changelog (+3 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.22
-Nodes (8): init_telemetry(), aethon-otel-python v2.0.0 — unified telemetry init.  Implements: otel-module/v1, Configure traces, logs, and metrics. Call once at service startup.      - Traces, Configure traces, logs, and metrics. Call once at service startup.      - Traces, init_telemetry() registers shutdown_telemetry via atexit., LogRecord with a 'data' attribute dict merges into the output data field., test_atexit_registered(), test_log_record_includes_data_dict()
+Cohesion: 0.2
+Nodes (9): Tests for aethon-otel-python.  Validates all three signals (traces, logs, metric, Reset init state and env before each test., SCHEMA_VERSION matches otel-module/v1 contract., init_telemetry() sets TracerProvider, LoggerProvider, MeterProvider., init_telemetry() clears pre-existing root logger handlers., _reset_telemetry(), test_handler_clearing(), test_init_telemetry_configures_all_signals() (+1 more)
 
 ### Community 5 - "Community 5"
 Cohesion: 0.22
-Nodes (8): [1.0.1] — 2026-04-28, [2.0.0] — 2026-05-05, [2.0.1] — 2026-05-06, Added, Added, Changed, Changelog, Fixed
+Nodes (8): init_telemetry(), aethon-otel-python — unified telemetry init.  Implements: otel-module/v1 ADR: AD, Configure traces, logs, and metrics. Call once at service startup.      - Traces, Configure traces, logs, and metrics. Call once at service startup.      - Traces, story_id is None when ContextVar is not set., _OTelLogFilter sets trace_id/span_id to None when OTel span lookup fails., test_log_record_story_id_none_by_default(), test_otel_log_filter_handles_import_failure()
 
 ### Community 6 - "Community 6"
 Cohesion: 0.33
@@ -99,20 +99,20 @@ Cohesion: 0.33
 Nodes (5): init_tracer(), OTel tracer provider init.  Reads OTEL_EXPORTER_OTLP_ENDPOINT from the environme, Configure the global OTel tracer provider.      Reads OTEL_EXPORTER_OTLP_ENDPOIN, init_tracer() logs warning on setup failure, does not raise., test_trace_setup_failure_logs_warning()
 
 ## Knowledge Gaps
-- **54 isolated node(s):** `Tests for aethon-otel-python v2.0.0.  Validates all three signals (traces, logs,`, `Reset init state and env before each test.`, `SCHEMA_VERSION matches otel-module/v1 contract.`, `init_telemetry() sets TracerProvider, LoggerProvider, MeterProvider.`, `init_telemetry() still configures §17 logging even without endpoint.` (+49 more)
+- **56 isolated node(s):** `Tests for aethon-otel-python.  Validates all three signals (traces, logs, metric`, `Reset init state and env before each test.`, `SCHEMA_VERSION matches otel-module/v1 contract.`, `init_telemetry() sets TracerProvider, LoggerProvider, MeterProvider.`, `init_telemetry() still configures §17 logging even without endpoint.` (+51 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `init_telemetry()` connect `Community 4` to `Community 0`, `Community 1`, `Community 3`, `Community 6`, `Community 7`, `Community 8`, `Community 9`, `Community 10`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 15`, `Community 16`, `Community 17`, `Community 18`, `Community 19`?**
-  _High betweenness centrality (0.389) - this node is a cross-community bridge._
-- **Why does `_configure_logging()` connect `Community 1` to `Community 4`?**
-  _High betweenness centrality (0.155) - this node is a cross-community bridge._
-- **Why does `_init_metrics()` connect `Community 6` to `Community 4`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+- **Why does `init_telemetry()` connect `Community 5` to `Community 0`, `Community 1`, `Community 4`, `Community 6`, `Community 7`, `Community 8`, `Community 9`, `Community 10`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 15`, `Community 16`, `Community 17`, `Community 18`, `Community 19`?**
+  _High betweenness centrality (0.369) - this node is a cross-community bridge._
+- **Why does `_configure_logging()` connect `Community 1` to `Community 5`?**
+  _High betweenness centrality (0.147) - this node is a cross-community bridge._
+- **Why does `_init_metrics()` connect `Community 6` to `Community 5`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Are the 23 inferred relationships involving `init_telemetry()` (e.g. with `test_init_telemetry_configures_all_signals()` and `test_init_telemetry_noop_without_endpoint()`) actually correct?**
   _`init_telemetry()` has 23 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Tests for aethon-otel-python v2.0.0.  Validates all three signals (traces, logs,`, `Reset init state and env before each test.`, `SCHEMA_VERSION matches otel-module/v1 contract.` to the rest of the system?**
-  _54 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `Tests for aethon-otel-python.  Validates all three signals (traces, logs, metric`, `Reset init state and env before each test.`, `SCHEMA_VERSION matches otel-module/v1 contract.` to the rest of the system?**
+  _56 weakly-connected nodes found - possible documentation gaps or missing edges._
