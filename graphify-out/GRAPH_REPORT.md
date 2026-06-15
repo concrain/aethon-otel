@@ -5,12 +5,12 @@
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 195 nodes · 264 edges · 30 communities (17 shown, 13 thin omitted)
+- 195 nodes · 264 edges · 28 communities (17 shown, 11 thin omitted)
 - Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `264da580`
+- Built from commit: `34d527e3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,8 +40,6 @@
 - [[_COMMUNITY_Community 22|Community 22]]
 - [[_COMMUNITY_Community 23|Community 23]]
 - [[_COMMUNITY_Community 24|Community 24]]
-- [[_COMMUNITY_Community 25|Community 25]]
-- [[_COMMUNITY_Community 26|Community 26]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `init_telemetry()` - 27 edges
@@ -67,7 +65,7 @@
 - `Install §17 JSON handler on the root logger.      Called by init_telemetry(). No` --rationale_for--> `_configure_logging()`  [EXTRACTED]
   src/aethon/otel/_log.py → /Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py
 
-## Communities (30 total, 13 thin omitted)
+## Communities (28 total, 11 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.11
@@ -95,19 +93,19 @@ Nodes (11): [1.0.1] — 2026-04-28, [2.0.0] — 2026-05-05, [2.0.1] — 2026-05-
 
 ### Community 6 - "Community 6"
 Cohesion: 0.22
-Nodes (8): MeterProvider is configured with OTLP exporter when endpoint is set., §17 JSON records contain all required fields including span_id., Reset init state and env before each test., SCHEMA_VERSION matches otel-module/v1 contract., _reset_telemetry(), test_metric_provider_configured(), test_required_log_fields(), test_schema_version()
+Nodes (8): init_telemetry(), aethon-otel-python — unified telemetry init.  Implements: otel-module/v1 ADR: AD, Configure traces, logs, and metrics. Call once at service startup.      - Traces, Configure traces, logs, and metrics. Call once at service startup.      - Traces, _OTelLogFilter sets story_id to None when story_id_ctx.get() raises., init_telemetry() sets TracerProvider, LoggerProvider, MeterProvider., test_init_telemetry_configures_all_signals(), test_otel_log_filter_handles_story_id_failure()
 
 ### Community 7 - "Community 7"
-Cohesion: 0.5
-Nodes (6): Graceful shutdown — flush + shutdown all OTel providers.  Calls force_flush(time, Flush and shut down all OTel providers.      Safe to call multiple times (provid, _shutdown_logger(), _shutdown_meter(), shutdown_telemetry(), _shutdown_tracer()
+Cohesion: 0.2
+Nodes (9): Tests for aethon-otel-python.  Validates all three signals (traces, logs, metric, Log records include trace_id + span_id when inside an active span., MeterProvider is configured with OTLP exporter when endpoint is set., LogRecord with a 'data' attribute dict merges into the output data field., init_telemetry() clears pre-existing root logger handlers., test_handler_clearing(), test_log_record_has_trace_id_and_span_id(), test_log_record_includes_data_dict() (+1 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.25
-Nodes (7): Tests for aethon-otel-python.  Validates all three signals (traces, logs, metric, _shutdown_tracer() logs warning on exception, does not raise., _shutdown_logger() logs warning on exception, does not raise., init_telemetry() clears pre-existing root logger handlers., test_handler_clearing(), test_shutdown_logger_handles_exception(), test_shutdown_tracer_handles_exception()
+Cohesion: 0.22
+Nodes (8): story_id is None when ContextVar is not set., Reset init state and env before each test., _shutdown_logger() logs warning on exception, does not raise., SCHEMA_VERSION matches otel-module/v1 contract., _reset_telemetry(), test_log_record_story_id_none_by_default(), test_schema_version(), test_shutdown_logger_handles_exception()
 
 ### Community 9 - "Community 9"
-Cohesion: 0.29
-Nodes (6): init_telemetry(), aethon-otel-python — unified telemetry init.  Implements: otel-module/v1 ADR: AD, Configure traces, logs, and metrics. Call once at service startup.      - Traces, Configure traces, logs, and metrics. Call once at service startup.      - Traces, story_id_ctx ContextVar propagates to log records., test_log_record_has_story_id_from_contextvar()
+Cohesion: 0.5
+Nodes (6): Graceful shutdown — flush + shutdown all OTel providers.  Calls force_flush(time, Flush and shut down all OTel providers.      Safe to call multiple times (provid, _shutdown_logger(), _shutdown_meter(), shutdown_telemetry(), _shutdown_tracer()
 
 ### Community 10 - "Community 10"
 Cohesion: 0.25
@@ -128,16 +126,16 @@ Nodes (3): Integration test fixtures.  All integration tests require Loki and Te
 ## Knowledge Gaps
 - **88 isolated node(s):** `Reset init state and env before each test.`, `SCHEMA_VERSION matches otel-module/v1 contract.`, `init_telemetry() sets TracerProvider, LoggerProvider, MeterProvider.`, `init_telemetry() still configures §17 logging even without endpoint.`, `Double init_telemetry() raises RuntimeError (idempotency guard).` (+83 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `init_telemetry()` connect `Community 9` to `Community 0`, `Community 3`, `Community 6`, `Community 8`, `Community 11`, `Community 12`, `Community 14`, `Community 15`, `Community 16`, `Community 17`, `Community 18`, `Community 19`, `Community 20`, `Community 21`, `Community 22`, `Community 23`, `Community 24`, `Community 25`, `Community 26`?**
+- **Why does `init_telemetry()` connect `Community 6` to `Community 0`, `Community 3`, `Community 7`, `Community 8`, `Community 11`, `Community 12`, `Community 14`, `Community 15`, `Community 16`, `Community 17`, `Community 18`, `Community 19`, `Community 20`, `Community 21`, `Community 22`, `Community 23`, `Community 24`?**
   _High betweenness centrality (0.210) - this node is a cross-community bridge._
-- **Why does `init_tracer()` connect `Community 0` to `Community 9`?**
+- **Why does `init_tracer()` connect `Community 0` to `Community 6`?**
   _High betweenness centrality (0.117) - this node is a cross-community bridge._
-- **Why does `_configure_logging()` connect `Community 3` to `Community 9`?**
+- **Why does `_configure_logging()` connect `Community 3` to `Community 6`?**
   _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Are the 23 inferred relationships involving `init_telemetry()` (e.g. with `test_init_telemetry_configures_all_signals()` and `test_init_telemetry_noop_without_endpoint()`) actually correct?**
   _`init_telemetry()` has 23 INFERRED edges - model-reasoned connections that need verification._

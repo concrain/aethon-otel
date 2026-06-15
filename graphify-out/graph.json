@@ -9,7 +9,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
-      "community": 8,
+      "community": 7,
       "norm_label": "test_otel.py"
     },
     {
@@ -18,7 +18,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L22",
       "id": "tests_test_otel_reset_telemetry",
-      "community": 6,
+      "community": 8,
       "norm_label": "_reset_telemetry()"
     },
     {
@@ -27,7 +27,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L38",
       "id": "tests_test_otel_test_schema_version",
-      "community": 6,
+      "community": 8,
       "norm_label": "test_schema_version()"
     },
     {
@@ -36,7 +36,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L46",
       "id": "tests_test_otel_test_init_telemetry_configures_all_signals",
-      "community": 25,
+      "community": 6,
       "norm_label": "test_init_telemetry_configures_all_signals()"
     },
     {
@@ -45,7 +45,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L62",
       "id": "tests_test_otel_test_init_telemetry_noop_without_endpoint",
-      "community": 17,
+      "community": 18,
       "norm_label": "test_init_telemetry_noop_without_endpoint()"
     },
     {
@@ -54,7 +54,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L75",
       "id": "tests_test_otel_test_double_init_raises_runtime_error",
-      "community": 20,
+      "community": 19,
       "norm_label": "test_double_init_raises_runtime_error()"
     },
     {
@@ -63,7 +63,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L82",
       "id": "tests_test_otel_test_handler_clearing",
-      "community": 8,
+      "community": 7,
       "norm_label": "test_handler_clearing()"
     },
     {
@@ -72,7 +72,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L101",
       "id": "tests_test_otel_test_shutdown_telemetry_flushes_providers",
-      "community": 23,
+      "community": 22,
       "norm_label": "test_shutdown_telemetry_flushes_providers()"
     },
     {
@@ -81,7 +81,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L124",
       "id": "tests_test_otel_test_atexit_registered",
-      "community": 16,
+      "community": 17,
       "norm_label": "test_atexit_registered()"
     },
     {
@@ -90,7 +90,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L142",
       "id": "tests_test_otel_test_log_record_has_trace_id_and_span_id",
-      "community": 22,
+      "community": 7,
       "norm_label": "test_log_record_has_trace_id_and_span_id()"
     },
     {
@@ -99,7 +99,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L164",
       "id": "tests_test_otel_test_log_record_has_story_id_from_contextvar",
-      "community": 9,
+      "community": 20,
       "norm_label": "test_log_record_has_story_id_from_contextvar()"
     },
     {
@@ -108,7 +108,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L181",
       "id": "tests_test_otel_test_log_record_story_id_none_by_default",
-      "community": 21,
+      "community": 8,
       "norm_label": "test_log_record_story_id_none_by_default()"
     },
     {
@@ -117,7 +117,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L197",
       "id": "tests_test_otel_test_metric_provider_configured",
-      "community": 6,
+      "community": 7,
       "norm_label": "test_metric_provider_configured()"
     },
     {
@@ -126,7 +126,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L212",
       "id": "tests_test_otel_test_log_export_provider_configured",
-      "community": 14,
+      "community": 15,
       "norm_label": "test_log_export_provider_configured()"
     },
     {
@@ -135,7 +135,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L227",
       "id": "tests_test_otel_test_required_log_fields",
-      "community": 6,
+      "community": 21,
       "norm_label": "test_required_log_fields()"
     },
     {
@@ -144,7 +144,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L253",
       "id": "tests_test_otel_test_shutdown_tracer_handles_exception",
-      "community": 8,
+      "community": 23,
       "norm_label": "test_shutdown_tracer_handles_exception()"
     },
     {
@@ -162,7 +162,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L293",
       "id": "tests_test_otel_test_shutdown_meter_handles_exception",
-      "community": 26,
+      "community": 24,
       "norm_label": "test_shutdown_meter_handles_exception()"
     },
     {
@@ -171,7 +171,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L316",
       "id": "tests_test_otel_test_log_record_includes_data_dict",
-      "community": 24,
+      "community": 7,
       "norm_label": "test_log_record_includes_data_dict()"
     },
     {
@@ -180,7 +180,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L332",
       "id": "tests_test_otel_test_log_record_includes_exc_info",
-      "community": 18,
+      "community": 14,
       "norm_label": "test_log_record_includes_exc_info()"
     },
     {
@@ -189,7 +189,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L349",
       "id": "tests_test_otel_test_otel_log_filter_handles_import_failure",
-      "community": 15,
+      "community": 16,
       "norm_label": "test_otel_log_filter_handles_import_failure()"
     },
     {
@@ -198,7 +198,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L367",
       "id": "tests_test_otel_test_otel_log_filter_handles_story_id_failure",
-      "community": 19,
+      "community": 6,
       "norm_label": "test_otel_log_filter_handles_story_id_failure()"
     },
     {
@@ -234,7 +234,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L1",
       "id": "tests_test_otel_rationale_1",
-      "community": 8,
+      "community": 7,
       "norm_label": "tests for aethon-otel-python.  validates all three signals (traces, logs, metric"
     },
     {
@@ -243,7 +243,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L23",
       "id": "tests_test_otel_rationale_23",
-      "community": 6,
+      "community": 8,
       "norm_label": "reset init state and env before each test."
     },
     {
@@ -252,7 +252,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L39",
       "id": "tests_test_otel_rationale_39",
-      "community": 6,
+      "community": 8,
       "norm_label": "schema_version matches otel-module/v1 contract."
     },
     {
@@ -261,7 +261,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L47",
       "id": "tests_test_otel_rationale_47",
-      "community": 25,
+      "community": 6,
       "norm_label": "init_telemetry() sets tracerprovider, loggerprovider, meterprovider."
     },
     {
@@ -270,7 +270,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L63",
       "id": "tests_test_otel_rationale_63",
-      "community": 17,
+      "community": 18,
       "norm_label": "init_telemetry() still configures \u00a717 logging even without endpoint."
     },
     {
@@ -279,7 +279,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L76",
       "id": "tests_test_otel_rationale_76",
-      "community": 20,
+      "community": 19,
       "norm_label": "double init_telemetry() raises runtimeerror (idempotency guard)."
     },
     {
@@ -288,7 +288,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L83",
       "id": "tests_test_otel_rationale_83",
-      "community": 8,
+      "community": 7,
       "norm_label": "init_telemetry() clears pre-existing root logger handlers."
     },
     {
@@ -297,7 +297,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L102",
       "id": "tests_test_otel_rationale_102",
-      "community": 23,
+      "community": 22,
       "norm_label": "shutdown_telemetry() calls force_flush + shutdown on all providers."
     },
     {
@@ -306,7 +306,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L125",
       "id": "tests_test_otel_rationale_125",
-      "community": 16,
+      "community": 17,
       "norm_label": "init_telemetry() registers shutdown_telemetry via atexit."
     },
     {
@@ -315,7 +315,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L143",
       "id": "tests_test_otel_rationale_143",
-      "community": 22,
+      "community": 7,
       "norm_label": "log records include trace_id + span_id when inside an active span."
     },
     {
@@ -324,7 +324,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L165",
       "id": "tests_test_otel_rationale_165",
-      "community": 9,
+      "community": 20,
       "norm_label": "story_id_ctx contextvar propagates to log records."
     },
     {
@@ -333,7 +333,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L182",
       "id": "tests_test_otel_rationale_182",
-      "community": 21,
+      "community": 8,
       "norm_label": "story_id is none when contextvar is not set."
     },
     {
@@ -342,7 +342,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L198",
       "id": "tests_test_otel_rationale_198",
-      "community": 6,
+      "community": 7,
       "norm_label": "meterprovider is configured with otlp exporter when endpoint is set."
     },
     {
@@ -351,7 +351,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L213",
       "id": "tests_test_otel_rationale_213",
-      "community": 14,
+      "community": 15,
       "norm_label": "loggerprovider is configured with otlp exporter when endpoint is set."
     },
     {
@@ -360,7 +360,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L228",
       "id": "tests_test_otel_rationale_228",
-      "community": 6,
+      "community": 21,
       "norm_label": "\u00a717 json records contain all required fields including span_id."
     },
     {
@@ -369,7 +369,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L254",
       "id": "tests_test_otel_rationale_254",
-      "community": 8,
+      "community": 23,
       "norm_label": "_shutdown_tracer() logs warning on exception, does not raise."
     },
     {
@@ -387,7 +387,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L294",
       "id": "tests_test_otel_rationale_294",
-      "community": 26,
+      "community": 24,
       "norm_label": "_shutdown_meter() logs warning on exception, does not raise."
     },
     {
@@ -396,7 +396,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L317",
       "id": "tests_test_otel_rationale_317",
-      "community": 24,
+      "community": 7,
       "norm_label": "logrecord with a 'data' attribute dict merges into the output data field."
     },
     {
@@ -405,7 +405,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L333",
       "id": "tests_test_otel_rationale_333",
-      "community": 18,
+      "community": 14,
       "norm_label": "logrecord with exc_info puts traceback in data."
     },
     {
@@ -414,7 +414,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L350",
       "id": "tests_test_otel_rationale_350",
-      "community": 15,
+      "community": 16,
       "norm_label": "_otellogfilter sets trace_id/span_id to none when otel span lookup fails."
     },
     {
@@ -423,7 +423,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L368",
       "id": "tests_test_otel_rationale_368",
-      "community": 19,
+      "community": 6,
       "norm_label": "_otellogfilter sets story_id to none when story_id_ctx.get() raises."
     },
     {
@@ -504,7 +504,7 @@
       "source_file": "tests/integration/__init__.py",
       "source_location": "L1",
       "id": "tests_integration_init_py",
-      "community": 27,
+      "community": 25,
       "norm_label": "__init__.py"
     },
     {
@@ -702,7 +702,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/__init__.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_otel_contract_src_aethon_init_py",
-      "community": 28,
+      "community": 26,
       "norm_label": "__init__.py"
     },
     {
@@ -711,7 +711,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/__init__.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_init_py",
-      "community": 9,
+      "community": 6,
       "norm_label": "__init__.py"
     },
     {
@@ -720,7 +720,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_init.py",
       "source_location": "L17",
       "id": "otel_init_init_telemetry",
-      "community": 9,
+      "community": 6,
       "norm_label": "init_telemetry()"
     },
     {
@@ -729,7 +729,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/__init__.py",
       "source_location": "L1",
       "id": "otel_init_rationale_1",
-      "community": 9,
+      "community": 6,
       "norm_label": "aethon-otel-python \u2014 unified telemetry init.  implements: otel-module/v1 adr: ad"
     },
     {
@@ -738,7 +738,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_init.py",
       "source_location": "L18",
       "id": "otel_init_rationale_18",
-      "community": 9,
+      "community": 6,
       "norm_label": "configure traces, logs, and metrics. call once at service startup.      - traces"
     },
     {
@@ -747,7 +747,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_shutdown_py",
-      "community": 7,
+      "community": 9,
       "norm_label": "_shutdown.py"
     },
     {
@@ -756,7 +756,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L22",
       "id": "otel_shutdown_shutdown_telemetry",
-      "community": 7,
+      "community": 9,
       "norm_label": "shutdown_telemetry()"
     },
     {
@@ -765,7 +765,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L32",
       "id": "otel_shutdown_shutdown_tracer",
-      "community": 7,
+      "community": 9,
       "norm_label": "_shutdown_tracer()"
     },
     {
@@ -774,7 +774,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L45",
       "id": "otel_shutdown_shutdown_logger",
-      "community": 7,
+      "community": 9,
       "norm_label": "_shutdown_logger()"
     },
     {
@@ -783,7 +783,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L58",
       "id": "otel_shutdown_shutdown_meter",
-      "community": 7,
+      "community": 9,
       "norm_label": "_shutdown_meter()"
     },
     {
@@ -792,7 +792,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L1",
       "id": "otel_shutdown_rationale_1",
-      "community": 7,
+      "community": 9,
       "norm_label": "graceful shutdown \u2014 flush + shutdown all otel providers.  calls force_flush(time"
     },
     {
@@ -801,7 +801,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L23",
       "id": "otel_shutdown_rationale_23",
-      "community": 7,
+      "community": 9,
       "norm_label": "flush and shut down all otel providers.      safe to call multiple times (provid"
     },
     {
@@ -1637,7 +1637,7 @@
       "file_type": "code",
       "source_file": "tests/test_otel.py",
       "source_location": "L1",
-      "community": 6,
+      "community": 8,
       "norm_label": "test_otel.py",
       "id": "tests_test_otel_py"
     },
@@ -1646,7 +1646,7 @@
       "file_type": "code",
       "source_file": "src/aethon/__init__.py",
       "source_location": "L1",
-      "community": 29,
+      "community": 27,
       "norm_label": "__init__.py",
       "id": "src_aethon_init_py"
     },
@@ -1655,7 +1655,7 @@
       "file_type": "code",
       "source_file": "src/aethon/otel/__init__.py",
       "source_location": "L1",
-      "community": 9,
+      "community": 6,
       "norm_label": "__init__.py",
       "id": "src_aethon_otel_init_py"
     },
@@ -1664,7 +1664,7 @@
       "file_type": "code",
       "source_file": "src/aethon/otel/_shutdown.py",
       "source_location": "L1",
-      "community": 7,
+      "community": 9,
       "norm_label": "_shutdown.py",
       "id": "src_aethon_otel_shutdown_py"
     },
@@ -1736,7 +1736,7 @@
       "file_type": "rationale",
       "source_file": "src/aethon/otel/_init.py",
       "source_location": "L20",
-      "community": 9,
+      "community": 6,
       "norm_label": "configure traces, logs, and metrics. call once at service startup.      - traces",
       "id": "otel_init_rationale_20"
     },
@@ -2792,9 +2792,9 @@
       "source_file": "tests/integration/conftest.py",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_conftest_py",
-      "target": "integration_conftest_pytest_configure",
-      "confidence_score": 1.0
+      "target": "integration_conftest_pytest_configure"
     },
     {
       "relation": "contains",
@@ -2802,9 +2802,9 @@
       "source_file": "tests/integration/conftest.py",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_conftest_py",
-      "target": "integration_conftest_require_observability_stack",
-      "confidence_score": 1.0
+      "target": "integration_conftest_require_observability_stack"
     },
     {
       "relation": "rationale_for",
@@ -2812,9 +2812,9 @@
       "source_file": "tests/integration/conftest.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_conftest_rationale_1",
-      "target": "tests_integration_conftest_py",
-      "confidence_score": 1.0
+      "target": "tests_integration_conftest_py"
     },
     {
       "relation": "rationale_for",
@@ -2822,9 +2822,9 @@
       "source_file": "tests/integration/conftest.py",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_conftest_rationale_27",
-      "target": "integration_conftest_require_observability_stack",
-      "confidence_score": 1.0
+      "target": "integration_conftest_require_observability_stack"
     },
     {
       "relation": "contains",
@@ -2832,9 +2832,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_test_e2e_py",
-      "target": "integration_test_e2e_push_to_loki",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_push_to_loki"
     },
     {
       "relation": "contains",
@@ -2842,9 +2842,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L55",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_test_e2e_py",
-      "target": "integration_test_e2e_query_loki",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_query_loki"
     },
     {
       "relation": "contains",
@@ -2852,9 +2852,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L76",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_test_e2e_py",
-      "target": "integration_test_e2e_query_tempo",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_query_tempo"
     },
     {
       "relation": "contains",
@@ -2862,9 +2862,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L88",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_test_e2e_py",
-      "target": "integration_test_e2e_force_flush_tracer",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_force_flush_tracer"
     },
     {
       "relation": "contains",
@@ -2872,9 +2872,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L95",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_test_e2e_py",
-      "target": "integration_test_e2e_schema_17_record",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_schema_17_record"
     },
     {
       "relation": "contains",
@@ -2882,9 +2882,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L108",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_test_e2e_py",
-      "target": "integration_test_e2e_span_names",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_span_names"
     },
     {
       "relation": "contains",
@@ -2892,9 +2892,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L122",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_test_e2e_py",
-      "target": "integration_test_e2e_test_schema_version_is_correct",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_test_schema_version_is_correct"
     },
     {
       "relation": "contains",
@@ -2902,9 +2902,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L127",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_test_e2e_py",
-      "target": "integration_test_e2e_test_loki_accepts_schema_17_records",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_test_loki_accepts_schema_17_records"
     },
     {
       "relation": "contains",
@@ -2912,9 +2912,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L152",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_test_e2e_py",
-      "target": "integration_test_e2e_test_tempo_receives_otel_trace",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_test_tempo_receives_otel_trace"
     },
     {
       "relation": "contains",
@@ -2922,9 +2922,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L175",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_test_e2e_py",
-      "target": "integration_test_e2e_test_trace_id_correlation",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_test_trace_id_correlation"
     },
     {
       "relation": "rationale_for",
@@ -2932,9 +2932,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_rationale_1",
-      "target": "tests_integration_test_e2e_py",
-      "confidence_score": 1.0
+      "target": "tests_integration_test_e2e_py"
     },
     {
       "relation": "calls",
@@ -2943,9 +2943,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L134",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_test_loki_accepts_schema_17_records",
-      "target": "integration_test_e2e_push_to_loki",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_push_to_loki"
     },
     {
       "relation": "calls",
@@ -2954,9 +2954,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L203",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_test_trace_id_correlation",
-      "target": "integration_test_e2e_push_to_loki",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_push_to_loki"
     },
     {
       "relation": "rationale_for",
@@ -2964,9 +2964,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L42",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_rationale_42",
-      "target": "integration_test_e2e_push_to_loki",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_push_to_loki"
     },
     {
       "relation": "calls",
@@ -2975,9 +2975,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L138",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_test_loki_accepts_schema_17_records",
-      "target": "integration_test_e2e_query_loki",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_query_loki"
     },
     {
       "relation": "calls",
@@ -2986,9 +2986,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L209",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_test_trace_id_correlation",
-      "target": "integration_test_e2e_query_loki",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_query_loki"
     },
     {
       "relation": "rationale_for",
@@ -2996,9 +2996,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_rationale_56",
-      "target": "integration_test_e2e_query_loki",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_query_loki"
     },
     {
       "relation": "calls",
@@ -3007,9 +3007,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L168",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_test_tempo_receives_otel_trace",
-      "target": "integration_test_e2e_query_tempo",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_query_tempo"
     },
     {
       "relation": "calls",
@@ -3018,9 +3018,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L217",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_test_trace_id_correlation",
-      "target": "integration_test_e2e_query_tempo",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_query_tempo"
     },
     {
       "relation": "rationale_for",
@@ -3028,9 +3028,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L77",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_rationale_77",
-      "target": "integration_test_e2e_query_tempo",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_query_tempo"
     },
     {
       "relation": "calls",
@@ -3039,9 +3039,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L165",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_test_tempo_receives_otel_trace",
-      "target": "integration_test_e2e_force_flush_tracer",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_force_flush_tracer"
     },
     {
       "relation": "calls",
@@ -3050,9 +3050,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L204",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_test_trace_id_correlation",
-      "target": "integration_test_e2e_force_flush_tracer",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_force_flush_tracer"
     },
     {
       "relation": "rationale_for",
@@ -3060,9 +3060,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L89",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_rationale_89",
-      "target": "integration_test_e2e_force_flush_tracer",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_force_flush_tracer"
     },
     {
       "relation": "calls",
@@ -3071,9 +3071,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L133",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_test_loki_accepts_schema_17_records",
-      "target": "integration_test_e2e_schema_17_record",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_schema_17_record"
     },
     {
       "relation": "rationale_for",
@@ -3081,9 +3081,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L96",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_rationale_96",
-      "target": "integration_test_e2e_schema_17_record",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_schema_17_record"
     },
     {
       "relation": "calls",
@@ -3092,9 +3092,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L170",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_test_tempo_receives_otel_trace",
-      "target": "integration_test_e2e_span_names",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_span_names"
     },
     {
       "relation": "calls",
@@ -3103,9 +3103,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L218",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_test_trace_id_correlation",
-      "target": "integration_test_e2e_span_names",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_span_names"
     },
     {
       "relation": "rationale_for",
@@ -3113,9 +3113,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L123",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_rationale_123",
-      "target": "integration_test_e2e_test_schema_version_is_correct",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_test_schema_version_is_correct"
     },
     {
       "relation": "rationale_for",
@@ -3123,9 +3123,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L128",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_rationale_128",
-      "target": "integration_test_e2e_test_loki_accepts_schema_17_records",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_test_loki_accepts_schema_17_records"
     },
     {
       "relation": "rationale_for",
@@ -3133,9 +3133,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L153",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_rationale_153",
-      "target": "integration_test_e2e_test_tempo_receives_otel_trace",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_test_tempo_receives_otel_trace"
     },
     {
       "relation": "calls",
@@ -3165,9 +3165,9 @@
       "source_file": "tests/integration/test_e2e.py",
       "source_location": "L176",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_e2e_rationale_176",
-      "target": "integration_test_e2e_test_trace_id_correlation",
-      "confidence_score": 1.0
+      "target": "integration_test_e2e_test_trace_id_correlation"
     },
     {
       "relation": "calls",
@@ -4026,9 +4026,9 @@
       "source_file": "compose/README.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_md",
-      "target": "compose_readme_aethon_infra_observability",
-      "confidence_score": 1.0
+      "target": "compose_readme_aethon_infra_observability"
     },
     {
       "relation": "contains",
@@ -4036,9 +4036,9 @@
       "source_file": "compose/README.md",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_aethon_infra_observability",
-      "target": "compose_readme_quick_start",
-      "confidence_score": 1.0
+      "target": "compose_readme_quick_start"
     },
     {
       "relation": "contains",
@@ -4046,9 +4046,9 @@
       "source_file": "compose/README.md",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_aethon_infra_observability",
-      "target": "compose_readme_adding_a_new_service",
-      "confidence_score": 1.0
+      "target": "compose_readme_adding_a_new_service"
     },
     {
       "relation": "contains",
@@ -4056,9 +4056,9 @@
       "source_file": "compose/README.md",
       "source_location": "L131",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_aethon_infra_observability",
-      "target": "compose_readme_what_you_get",
-      "confidence_score": 1.0
+      "target": "compose_readme_what_you_get"
     },
     {
       "relation": "contains",
@@ -4066,9 +4066,9 @@
       "source_file": "compose/README.md",
       "source_location": "L207",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_aethon_infra_observability",
-      "target": "compose_readme_how_it_works",
-      "confidence_score": 1.0
+      "target": "compose_readme_how_it_works"
     },
     {
       "relation": "contains",
@@ -4076,9 +4076,9 @@
       "source_file": "compose/README.md",
       "source_location": "L259",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_aethon_infra_observability",
-      "target": "compose_readme_images_all_mirrored_to_gitlab_registry",
-      "confidence_score": 1.0
+      "target": "compose_readme_images_all_mirrored_to_gitlab_registry"
     },
     {
       "relation": "contains",
@@ -4086,9 +4086,9 @@
       "source_file": "compose/README.md",
       "source_location": "L276",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_aethon_infra_observability",
-      "target": "compose_readme_endpoints_docker_compose_network",
-      "confidence_score": 1.0
+      "target": "compose_readme_endpoints_docker_compose_network"
     },
     {
       "relation": "contains",
@@ -4096,9 +4096,9 @@
       "source_file": "compose/README.md",
       "source_location": "L292",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_aethon_infra_observability",
-      "target": "compose_readme_uis",
-      "confidence_score": 1.0
+      "target": "compose_readme_uis"
     },
     {
       "relation": "contains",
@@ -4106,9 +4106,9 @@
       "source_file": "compose/README.md",
       "source_location": "L304",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_aethon_infra_observability",
-      "target": "compose_readme_scripts",
-      "confidence_score": 1.0
+      "target": "compose_readme_scripts"
     },
     {
       "relation": "contains",
@@ -4116,9 +4116,9 @@
       "source_file": "compose/README.md",
       "source_location": "L315",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_aethon_infra_observability",
-      "target": "compose_readme_configuration",
-      "confidence_score": 1.0
+      "target": "compose_readme_configuration"
     },
     {
       "relation": "contains",
@@ -4126,9 +4126,9 @@
       "source_file": "compose/README.md",
       "source_location": "L328",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_aethon_infra_observability",
-      "target": "compose_readme_references",
-      "confidence_score": 1.0
+      "target": "compose_readme_references"
     },
     {
       "relation": "contains",
@@ -4136,9 +4136,9 @@
       "source_file": "compose/README.md",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_quick_start",
-      "target": "compose_readme_codeblock_1",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_1"
     },
     {
       "relation": "contains",
@@ -4146,9 +4146,9 @@
       "source_file": "compose/README.md",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_adding_a_new_service",
-      "target": "compose_readme_1_install_the_library",
-      "confidence_score": 1.0
+      "target": "compose_readme_1_install_the_library"
     },
     {
       "relation": "contains",
@@ -4156,9 +4156,9 @@
       "source_file": "compose/README.md",
       "source_location": "L43",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_adding_a_new_service",
-      "target": "compose_readme_2_initialize_telemetry_one_call",
-      "confidence_score": 1.0
+      "target": "compose_readme_2_initialize_telemetry_one_call"
     },
     {
       "relation": "contains",
@@ -4166,9 +4166,9 @@
       "source_file": "compose/README.md",
       "source_location": "L62",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_adding_a_new_service",
-      "target": "compose_readme_3_create_spans_standard_otel_api",
-      "confidence_score": 1.0
+      "target": "compose_readme_3_create_spans_standard_otel_api"
     },
     {
       "relation": "contains",
@@ -4176,9 +4176,9 @@
       "source_file": "compose/README.md",
       "source_location": "L73",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_adding_a_new_service",
-      "target": "compose_readme_4_cross_service_trace_propagation_rabbitmq",
-      "confidence_score": 1.0
+      "target": "compose_readme_4_cross_service_trace_propagation_rabbitmq"
     },
     {
       "relation": "contains",
@@ -4186,9 +4186,9 @@
       "source_file": "compose/README.md",
       "source_location": "L104",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_adding_a_new_service",
-      "target": "compose_readme_5_add_to_docker_compose",
-      "confidence_score": 1.0
+      "target": "compose_readme_5_add_to_docker_compose"
     },
     {
       "relation": "contains",
@@ -4196,9 +4196,9 @@
       "source_file": "compose/README.md",
       "source_location": "L116",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_adding_a_new_service",
-      "target": "compose_readme_6_add_to_env",
-      "confidence_score": 1.0
+      "target": "compose_readme_6_add_to_env"
     },
     {
       "relation": "contains",
@@ -4206,9 +4206,9 @@
       "source_file": "compose/README.md",
       "source_location": "L123",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_adding_a_new_service",
-      "target": "compose_readme_7_create_dashboard",
-      "confidence_score": 1.0
+      "target": "compose_readme_7_create_dashboard"
     },
     {
       "relation": "contains",
@@ -4216,9 +4216,9 @@
       "source_file": "compose/README.md",
       "source_location": "L37",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_1_install_the_library",
-      "target": "compose_readme_codeblock_2",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_2"
     },
     {
       "relation": "contains",
@@ -4226,9 +4226,9 @@
       "source_file": "compose/README.md",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_2_initialize_telemetry_one_call",
-      "target": "compose_readme_codeblock_3",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_3"
     },
     {
       "relation": "contains",
@@ -4236,9 +4236,9 @@
       "source_file": "compose/README.md",
       "source_location": "L64",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_3_create_spans_standard_otel_api",
-      "target": "compose_readme_codeblock_4",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_4"
     },
     {
       "relation": "contains",
@@ -4246,9 +4246,9 @@
       "source_file": "compose/README.md",
       "source_location": "L75",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_4_cross_service_trace_propagation_rabbitmq",
-      "target": "compose_readme_codeblock_5",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_5"
     },
     {
       "relation": "contains",
@@ -4256,9 +4256,9 @@
       "source_file": "compose/README.md",
       "source_location": "L106",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_5_add_to_docker_compose",
-      "target": "compose_readme_codeblock_6",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_6"
     },
     {
       "relation": "contains",
@@ -4266,9 +4266,9 @@
       "source_file": "compose/README.md",
       "source_location": "L118",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_6_add_to_env",
-      "target": "compose_readme_codeblock_7",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_7"
     },
     {
       "relation": "contains",
@@ -4276,9 +4276,9 @@
       "source_file": "compose/README.md",
       "source_location": "L125",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_7_create_dashboard",
-      "target": "compose_readme_codeblock_8",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_8"
     },
     {
       "relation": "contains",
@@ -4286,9 +4286,9 @@
       "source_file": "compose/README.md",
       "source_location": "L133",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_what_you_get",
-      "target": "compose_readme_jaeger_trace_deep_dives",
-      "confidence_score": 1.0
+      "target": "compose_readme_jaeger_trace_deep_dives"
     },
     {
       "relation": "contains",
@@ -4296,9 +4296,9 @@
       "source_file": "compose/README.md",
       "source_location": "L141",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_what_you_get",
-      "target": "compose_readme_grafana_dashboards_latency",
-      "confidence_score": 1.0
+      "target": "compose_readme_grafana_dashboards_latency"
     },
     {
       "relation": "contains",
@@ -4306,9 +4306,9 @@
       "source_file": "compose/README.md",
       "source_location": "L182",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_what_you_get",
-      "target": "compose_readme_kibana_log_exploration",
-      "confidence_score": 1.0
+      "target": "compose_readme_kibana_log_exploration"
     },
     {
       "relation": "contains",
@@ -4316,9 +4316,9 @@
       "source_file": "compose/README.md",
       "source_location": "L188",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_what_you_get",
-      "target": "compose_readme_17_json_log_format",
-      "confidence_score": 1.0
+      "target": "compose_readme_17_json_log_format"
     },
     {
       "relation": "contains",
@@ -4326,9 +4326,9 @@
       "source_file": "compose/README.md",
       "source_location": "L161",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_grafana_dashboards_latency",
-      "target": "compose_readme_codeblock_9",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_9"
     },
     {
       "relation": "contains",
@@ -4336,9 +4336,9 @@
       "source_file": "compose/README.md",
       "source_location": "L169",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_grafana_dashboards_latency",
-      "target": "compose_readme_codeblock_10",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_10"
     },
     {
       "relation": "contains",
@@ -4346,9 +4346,9 @@
       "source_file": "compose/README.md",
       "source_location": "L177",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_grafana_dashboards_latency",
-      "target": "compose_readme_codeblock_11",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_11"
     },
     {
       "relation": "contains",
@@ -4356,9 +4356,9 @@
       "source_file": "compose/README.md",
       "source_location": "L192",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_17_json_log_format",
-      "target": "compose_readme_codeblock_12",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_12"
     },
     {
       "relation": "contains",
@@ -4366,9 +4366,9 @@
       "source_file": "compose/README.md",
       "source_location": "L209",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_how_it_works",
-      "target": "compose_readme_codeblock_13",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_13"
     },
     {
       "relation": "contains",
@@ -4376,9 +4376,9 @@
       "source_file": "compose/README.md",
       "source_location": "L247",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "compose_readme_how_it_works",
-      "target": "compose_readme_codeblock_14",
-      "confidence_score": 1.0
+      "target": "compose_readme_codeblock_14"
     },
     {
       "relation": "contains",
@@ -4386,9 +4386,9 @@
       "source_file": "tests/integration/README.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_integration_readme_md",
-      "target": "integration_readme_aethon_infra_observability_integration_tests",
-      "confidence_score": 1.0
+      "target": "integration_readme_aethon_infra_observability_integration_tests"
     },
     {
       "relation": "contains",
@@ -4396,9 +4396,9 @@
       "source_file": "tests/integration/README.md",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_readme_aethon_infra_observability_integration_tests",
-      "target": "integration_readme_codeblock_1",
-      "confidence_score": 1.0
+      "target": "integration_readme_codeblock_1"
     },
     {
       "relation": "contains",
@@ -4406,9 +4406,9 @@
       "source_file": "tests/integration/README.md",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_readme_aethon_infra_observability_integration_tests",
-      "target": "integration_readme_what_breaks_without_this",
-      "confidence_score": 1.0
+      "target": "integration_readme_what_breaks_without_this"
     },
     {
       "relation": "contains",
@@ -4416,9 +4416,9 @@
       "source_file": "tests/integration/README.md",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_readme_aethon_infra_observability_integration_tests",
-      "target": "integration_readme_quick_start",
-      "confidence_score": 1.0
+      "target": "integration_readme_quick_start"
     },
     {
       "relation": "contains",
@@ -4426,9 +4426,9 @@
       "source_file": "tests/integration/README.md",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_readme_aethon_infra_observability_integration_tests",
-      "target": "integration_readme_test_suites",
-      "confidence_score": 1.0
+      "target": "integration_readme_test_suites"
     },
     {
       "relation": "contains",
@@ -4436,9 +4436,9 @@
       "source_file": "tests/integration/README.md",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_readme_aethon_infra_observability_integration_tests",
-      "target": "integration_readme_configuration",
-      "confidence_score": 1.0
+      "target": "integration_readme_configuration"
     },
     {
       "relation": "contains",
@@ -4446,11 +4446,11 @@
       "source_file": "tests/integration/README.md",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_readme_quick_start",
-      "target": "integration_readme_codeblock_2",
-      "confidence_score": 1.0
+      "target": "integration_readme_codeblock_2"
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "264da580684f2ac39b042787245e6b7f13c41670"
+  "built_at_commit": "34d527e3523bb9e72797f27a3c0cb702dff86baa"
 }
