@@ -6,70 +6,70 @@
     {
       "label": "test_otel.py",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L1",
-      "id": "tests_test_otel_py",
-      "community": 4,
+      "id": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "community": 8,
       "norm_label": "test_otel.py"
     },
     {
       "label": "_reset_telemetry()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L22",
       "id": "tests_test_otel_reset_telemetry",
-      "community": 4,
+      "community": 5,
       "norm_label": "_reset_telemetry()"
     },
     {
       "label": "test_schema_version()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L38",
       "id": "tests_test_otel_test_schema_version",
-      "community": 4,
+      "community": 8,
       "norm_label": "test_schema_version()"
     },
     {
       "label": "test_init_telemetry_configures_all_signals()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L46",
       "id": "tests_test_otel_test_init_telemetry_configures_all_signals",
-      "community": 4,
+      "community": 17,
       "norm_label": "test_init_telemetry_configures_all_signals()"
     },
     {
       "label": "test_init_telemetry_noop_without_endpoint()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L62",
       "id": "tests_test_otel_test_init_telemetry_noop_without_endpoint",
-      "community": 15,
+      "community": 10,
       "norm_label": "test_init_telemetry_noop_without_endpoint()"
     },
     {
       "label": "test_double_init_raises_runtime_error()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L75",
       "id": "tests_test_otel_test_double_init_raises_runtime_error",
-      "community": 9,
+      "community": 16,
       "norm_label": "test_double_init_raises_runtime_error()"
     },
     {
       "label": "test_handler_clearing()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L82",
       "id": "tests_test_otel_test_handler_clearing",
-      "community": 4,
+      "community": 12,
       "norm_label": "test_handler_clearing()"
     },
     {
       "label": "test_shutdown_telemetry_flushes_providers()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L101",
       "id": "tests_test_otel_test_shutdown_telemetry_flushes_providers",
       "community": 0,
@@ -78,34 +78,34 @@
     {
       "label": "test_atexit_registered()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L124",
       "id": "tests_test_otel_test_atexit_registered",
-      "community": 14,
+      "community": 18,
       "norm_label": "test_atexit_registered()"
     },
     {
       "label": "test_log_record_has_trace_id_and_span_id()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L142",
       "id": "tests_test_otel_test_log_record_has_trace_id_and_span_id",
-      "community": 18,
+      "community": 15,
       "norm_label": "test_log_record_has_trace_id_and_span_id()"
     },
     {
       "label": "test_log_record_has_story_id_from_contextvar()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L164",
       "id": "tests_test_otel_test_log_record_has_story_id_from_contextvar",
-      "community": 11,
+      "community": 8,
       "norm_label": "test_log_record_has_story_id_from_contextvar()"
     },
     {
       "label": "test_log_record_story_id_none_by_default()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L181",
       "id": "tests_test_otel_test_log_record_story_id_none_by_default",
       "community": 5,
@@ -114,34 +114,34 @@
     {
       "label": "test_metric_provider_configured()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L197",
       "id": "tests_test_otel_test_metric_provider_configured",
-      "community": 12,
+      "community": 4,
       "norm_label": "test_metric_provider_configured()"
     },
     {
       "label": "test_log_export_provider_configured()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L212",
       "id": "tests_test_otel_test_log_export_provider_configured",
-      "community": 13,
+      "community": 11,
       "norm_label": "test_log_export_provider_configured()"
     },
     {
       "label": "test_required_log_fields()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L227",
       "id": "tests_test_otel_test_required_log_fields",
-      "community": 19,
+      "community": 14,
       "norm_label": "test_required_log_fields()"
     },
     {
       "label": "test_shutdown_tracer_handles_exception()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L253",
       "id": "tests_test_otel_test_shutdown_tracer_handles_exception",
       "community": 0,
@@ -150,7 +150,7 @@
     {
       "label": "test_shutdown_logger_handles_exception()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L273",
       "id": "tests_test_otel_test_shutdown_logger_handles_exception",
       "community": 0,
@@ -159,7 +159,7 @@
     {
       "label": "test_shutdown_meter_handles_exception()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L293",
       "id": "tests_test_otel_test_shutdown_meter_handles_exception",
       "community": 0,
@@ -168,25 +168,25 @@
     {
       "label": "test_log_record_includes_data_dict()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L316",
       "id": "tests_test_otel_test_log_record_includes_data_dict",
-      "community": 17,
+      "community": 4,
       "norm_label": "test_log_record_includes_data_dict()"
     },
     {
       "label": "test_log_record_includes_exc_info()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L332",
       "id": "tests_test_otel_test_log_record_includes_exc_info",
-      "community": 16,
+      "community": 13,
       "norm_label": "test_log_record_includes_exc_info()"
     },
     {
       "label": "test_otel_log_filter_handles_import_failure()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L349",
       "id": "tests_test_otel_test_otel_log_filter_handles_import_failure",
       "community": 5,
@@ -195,106 +195,106 @@
     {
       "label": "test_otel_log_filter_handles_story_id_failure()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L367",
       "id": "tests_test_otel_test_otel_log_filter_handles_story_id_failure",
-      "community": 10,
+      "community": 8,
       "norm_label": "test_otel_log_filter_handles_story_id_failure()"
     },
     {
       "label": "test_metric_setup_failure_returns_none()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L389",
       "id": "tests_test_otel_test_metric_setup_failure_returns_none",
-      "community": 6,
+      "community": 9,
       "norm_label": "test_metric_setup_failure_returns_none()"
     },
     {
       "label": "test_log_export_setup_failure_returns_none()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L400",
       "id": "tests_test_otel_test_log_export_setup_failure_returns_none",
-      "community": 7,
+      "community": 6,
       "norm_label": "test_log_export_setup_failure_returns_none()"
     },
     {
       "label": "test_trace_setup_failure_logs_warning()",
       "file_type": "code",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L409",
       "id": "tests_test_otel_test_trace_setup_failure_logs_warning",
-      "community": 8,
+      "community": 7,
       "norm_label": "test_trace_setup_failure_logs_warning()"
     },
     {
       "label": "Tests for aethon-otel-python.  Validates all three signals (traces, logs, metric",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L1",
       "id": "tests_test_otel_rationale_1",
-      "community": 4,
+      "community": 5,
       "norm_label": "tests for aethon-otel-python.  validates all three signals (traces, logs, metric"
     },
     {
       "label": "Reset init state and env before each test.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L23",
       "id": "tests_test_otel_rationale_23",
-      "community": 4,
+      "community": 5,
       "norm_label": "reset init state and env before each test."
     },
     {
       "label": "SCHEMA_VERSION matches otel-module/v1 contract.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L39",
       "id": "tests_test_otel_rationale_39",
-      "community": 4,
+      "community": 8,
       "norm_label": "schema_version matches otel-module/v1 contract."
     },
     {
       "label": "init_telemetry() sets TracerProvider, LoggerProvider, MeterProvider.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L47",
       "id": "tests_test_otel_rationale_47",
-      "community": 4,
+      "community": 17,
       "norm_label": "init_telemetry() sets tracerprovider, loggerprovider, meterprovider."
     },
     {
       "label": "init_telemetry() still configures \u00a717 logging even without endpoint.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L63",
       "id": "tests_test_otel_rationale_63",
-      "community": 15,
+      "community": 10,
       "norm_label": "init_telemetry() still configures \u00a717 logging even without endpoint."
     },
     {
       "label": "Double init_telemetry() raises RuntimeError (idempotency guard).",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L76",
       "id": "tests_test_otel_rationale_76",
-      "community": 9,
+      "community": 16,
       "norm_label": "double init_telemetry() raises runtimeerror (idempotency guard)."
     },
     {
       "label": "init_telemetry() clears pre-existing root logger handlers.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L83",
       "id": "tests_test_otel_rationale_83",
-      "community": 4,
+      "community": 12,
       "norm_label": "init_telemetry() clears pre-existing root logger handlers."
     },
     {
       "label": "shutdown_telemetry() calls force_flush + shutdown on all providers.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L102",
       "id": "tests_test_otel_rationale_102",
       "community": 0,
@@ -303,34 +303,34 @@
     {
       "label": "init_telemetry() registers shutdown_telemetry via atexit.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L125",
       "id": "tests_test_otel_rationale_125",
-      "community": 14,
+      "community": 18,
       "norm_label": "init_telemetry() registers shutdown_telemetry via atexit."
     },
     {
       "label": "Log records include trace_id + span_id when inside an active span.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L143",
       "id": "tests_test_otel_rationale_143",
-      "community": 18,
+      "community": 15,
       "norm_label": "log records include trace_id + span_id when inside an active span."
     },
     {
       "label": "story_id_ctx ContextVar propagates to log records.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L165",
       "id": "tests_test_otel_rationale_165",
-      "community": 11,
+      "community": 8,
       "norm_label": "story_id_ctx contextvar propagates to log records."
     },
     {
       "label": "story_id is None when ContextVar is not set.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L182",
       "id": "tests_test_otel_rationale_182",
       "community": 5,
@@ -339,34 +339,34 @@
     {
       "label": "MeterProvider is configured with OTLP exporter when endpoint is set.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L198",
       "id": "tests_test_otel_rationale_198",
-      "community": 12,
+      "community": 4,
       "norm_label": "meterprovider is configured with otlp exporter when endpoint is set."
     },
     {
       "label": "LoggerProvider is configured with OTLP exporter when endpoint is set.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L213",
       "id": "tests_test_otel_rationale_213",
-      "community": 13,
+      "community": 11,
       "norm_label": "loggerprovider is configured with otlp exporter when endpoint is set."
     },
     {
       "label": "\u00a717 JSON records contain all required fields including span_id.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L228",
       "id": "tests_test_otel_rationale_228",
-      "community": 19,
+      "community": 14,
       "norm_label": "\u00a717 json records contain all required fields including span_id."
     },
     {
       "label": "_shutdown_tracer() logs warning on exception, does not raise.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L254",
       "id": "tests_test_otel_rationale_254",
       "community": 0,
@@ -375,7 +375,7 @@
     {
       "label": "_shutdown_logger() logs warning on exception, does not raise.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L274",
       "id": "tests_test_otel_rationale_274",
       "community": 0,
@@ -384,7 +384,7 @@
     {
       "label": "_shutdown_meter() logs warning on exception, does not raise.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L294",
       "id": "tests_test_otel_rationale_294",
       "community": 0,
@@ -393,25 +393,25 @@
     {
       "label": "LogRecord with a 'data' attribute dict merges into the output data field.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L317",
       "id": "tests_test_otel_rationale_317",
-      "community": 17,
+      "community": 4,
       "norm_label": "logrecord with a 'data' attribute dict merges into the output data field."
     },
     {
       "label": "LogRecord with exc_info puts traceback in data.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L333",
       "id": "tests_test_otel_rationale_333",
-      "community": 16,
+      "community": 13,
       "norm_label": "logrecord with exc_info puts traceback in data."
     },
     {
       "label": "_OTelLogFilter sets trace_id/span_id to None when OTel span lookup fails.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L350",
       "id": "tests_test_otel_rationale_350",
       "community": 5,
@@ -420,97 +420,97 @@
     {
       "label": "_OTelLogFilter sets story_id to None when story_id_ctx.get() raises.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L368",
       "id": "tests_test_otel_rationale_368",
-      "community": 10,
+      "community": 8,
       "norm_label": "_otellogfilter sets story_id to none when story_id_ctx.get() raises."
     },
     {
       "label": "_init_metrics() returns None and logs warning on setup failure.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L390",
       "id": "tests_test_otel_rationale_390",
-      "community": 6,
+      "community": 9,
       "norm_label": "_init_metrics() returns none and logs warning on setup failure."
     },
     {
       "label": "_init_log_export() returns None and logs warning on setup failure.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L401",
       "id": "tests_test_otel_rationale_401",
-      "community": 7,
+      "community": 6,
       "norm_label": "_init_log_export() returns none and logs warning on setup failure."
     },
     {
       "label": "init_tracer() logs warning on setup failure, does not raise.",
       "file_type": "rationale",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L410",
       "id": "tests_test_otel_rationale_410",
-      "community": 8,
+      "community": 7,
       "norm_label": "init_tracer() logs warning on setup failure, does not raise."
     },
     {
       "label": "__init__.py",
       "file_type": "code",
-      "source_file": "src/aethon/__init__.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/__init__.py",
       "source_location": "L1",
-      "id": "src_aethon_init_py",
-      "community": 20,
+      "id": "users_concrain_aethon_infra_api_otel_contract_src_aethon_init_py",
+      "community": 19,
       "norm_label": "__init__.py"
     },
     {
       "label": "__init__.py",
       "file_type": "code",
-      "source_file": "src/aethon/otel/__init__.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/__init__.py",
       "source_location": "L1",
-      "id": "src_aethon_otel_init_py",
-      "community": 5,
+      "id": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_init_py",
+      "community": 4,
       "norm_label": "__init__.py"
     },
     {
       "label": "init_telemetry()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_init.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_init.py",
       "source_location": "L17",
       "id": "otel_init_init_telemetry",
-      "community": 5,
+      "community": 4,
       "norm_label": "init_telemetry()"
     },
     {
       "label": "aethon-otel-python \u2014 unified telemetry init.  Implements: otel-module/v1 ADR: AD",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/__init__.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/__init__.py",
       "source_location": "L1",
       "id": "otel_init_rationale_1",
-      "community": 5,
+      "community": 4,
       "norm_label": "aethon-otel-python \u2014 unified telemetry init.  implements: otel-module/v1 adr: ad"
     },
     {
       "label": "Configure traces, logs, and metrics. Call once at service startup.      - Traces",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_init.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_init.py",
       "source_location": "L18",
       "id": "otel_init_rationale_18",
-      "community": 5,
+      "community": 4,
       "norm_label": "configure traces, logs, and metrics. call once at service startup.      - traces"
     },
     {
       "label": "_shutdown.py",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L1",
-      "id": "src_aethon_otel_shutdown_py",
+      "id": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_shutdown_py",
       "community": 0,
       "norm_label": "_shutdown.py"
     },
     {
       "label": "shutdown_telemetry()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L22",
       "id": "otel_shutdown_shutdown_telemetry",
       "community": 0,
@@ -519,7 +519,7 @@
     {
       "label": "_shutdown_tracer()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L32",
       "id": "otel_shutdown_shutdown_tracer",
       "community": 0,
@@ -528,7 +528,7 @@
     {
       "label": "_shutdown_logger()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L45",
       "id": "otel_shutdown_shutdown_logger",
       "community": 0,
@@ -537,7 +537,7 @@
     {
       "label": "_shutdown_meter()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L58",
       "id": "otel_shutdown_shutdown_meter",
       "community": 0,
@@ -546,7 +546,7 @@
     {
       "label": "Graceful shutdown \u2014 flush + shutdown all OTel providers.  Calls force_flush(time",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L1",
       "id": "otel_shutdown_rationale_1",
       "community": 0,
@@ -555,7 +555,7 @@
     {
       "label": "Flush and shut down all OTel providers.      Safe to call multiple times (provid",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
       "source_location": "L23",
       "id": "otel_shutdown_rationale_23",
       "community": 0,
@@ -564,124 +564,124 @@
     {
       "label": "_metric.py",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_metric.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_metric.py",
       "source_location": "L1",
-      "id": "src_aethon_otel_metric_py",
-      "community": 6,
+      "id": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_metric_py",
+      "community": 9,
       "norm_label": "_metric.py"
     },
     {
       "label": "_init_metrics()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_metric.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_metric.py",
       "source_location": "L13",
       "id": "otel_metric_init_metrics",
-      "community": 6,
+      "community": 9,
       "norm_label": "_init_metrics()"
     },
     {
       "label": "OTLP metric export \u2014 MeterProvider + PeriodicExportingMetricReader.  Reads OTEL_",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_metric.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_metric.py",
       "source_location": "L1",
       "id": "otel_metric_rationale_1",
-      "community": 6,
+      "community": 9,
       "norm_label": "otlp metric export \u2014 meterprovider + periodicexportingmetricreader.  reads otel_"
     },
     {
       "label": "Configure the global OTel MeterProvider.      Called by init_telemetry(). Not pa",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_metric.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_metric.py",
       "source_location": "L14",
       "id": "otel_metric_rationale_14",
-      "community": 6,
+      "community": 9,
       "norm_label": "configure the global otel meterprovider.      called by init_telemetry(). not pa"
     },
     {
       "label": "_log_export.py",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_log_export.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log_export.py",
       "source_location": "L1",
-      "id": "src_aethon_otel_log_export_py",
-      "community": 7,
+      "id": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_log_export_py",
+      "community": 6,
       "norm_label": "_log_export.py"
     },
     {
       "label": "_init_log_export()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_log_export.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log_export.py",
       "source_location": "L14",
       "id": "otel_log_export_init_log_export",
-      "community": 7,
+      "community": 6,
       "norm_label": "_init_log_export()"
     },
     {
       "label": "OTLP log export \u2014 LoggerProvider + BatchLogRecordProcessor.  Sends structured lo",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_log_export.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log_export.py",
       "source_location": "L1",
       "id": "otel_log_export_rationale_1",
-      "community": 7,
+      "community": 6,
       "norm_label": "otlp log export \u2014 loggerprovider + batchlogrecordprocessor.  sends structured lo"
     },
     {
       "label": "Configure the global OTel LoggerProvider for OTLP export.      Called by init_te",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_log_export.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log_export.py",
       "source_location": "L15",
       "id": "otel_log_export_rationale_15",
-      "community": 7,
+      "community": 6,
       "norm_label": "configure the global otel loggerprovider for otlp export.      called by init_te"
     },
     {
       "label": "_trace.py",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_trace.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_trace.py",
       "source_location": "L1",
-      "id": "src_aethon_otel_trace_py",
-      "community": 8,
+      "id": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_trace_py",
+      "community": 7,
       "norm_label": "_trace.py"
     },
     {
       "label": "init_tracer()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_trace.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_trace.py",
       "source_location": "L14",
       "id": "otel_trace_init_tracer",
-      "community": 8,
+      "community": 7,
       "norm_label": "init_tracer()"
     },
     {
       "label": "OTel tracer provider init.  Reads OTEL_EXPORTER_OTLP_ENDPOINT from the environme",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_trace.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_trace.py",
       "source_location": "L1",
       "id": "otel_trace_rationale_1",
-      "community": 8,
+      "community": 7,
       "norm_label": "otel tracer provider init.  reads otel_exporter_otlp_endpoint from the environme"
     },
     {
       "label": "Configure the global OTel tracer provider.      Reads OTEL_EXPORTER_OTLP_ENDPOIN",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_trace.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_trace.py",
       "source_location": "L15",
       "id": "otel_trace_rationale_15",
-      "community": 8,
+      "community": 7,
       "norm_label": "configure the global otel tracer provider.      reads otel_exporter_otlp_endpoin"
     },
     {
       "label": "_log.py",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L1",
-      "id": "src_aethon_otel_log_py",
+      "id": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_log_py",
       "community": 1,
       "norm_label": "_log.py"
     },
     {
       "label": "_JsonFormatter",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L24",
       "id": "otel_log_jsonformatter",
       "community": 1,
@@ -690,7 +690,7 @@
     {
       "label": ".__init__()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L27",
       "id": "otel_log_jsonformatter_init",
       "community": 1,
@@ -699,7 +699,7 @@
     {
       "label": ".format()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L31",
       "id": "otel_log_jsonformatter_format",
       "community": 1,
@@ -708,7 +708,7 @@
     {
       "label": "_OTelLogFilter",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L51",
       "id": "otel_log_otellogfilter",
       "community": 1,
@@ -717,7 +717,7 @@
     {
       "label": ".filter()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L58",
       "id": "otel_log_otellogfilter_filter",
       "community": 1,
@@ -726,7 +726,7 @@
     {
       "label": "_configure_logging()",
       "file_type": "code",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L83",
       "id": "otel_log_configure_logging",
       "community": 1,
@@ -735,7 +735,7 @@
     {
       "label": "\u00a717 structured JSON logging handler.  Emits newline-delimited JSON to stdout. Ev",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L1",
       "id": "otel_log_rationale_1",
       "community": 1,
@@ -744,7 +744,7 @@
     {
       "label": "Formats every LogRecord as a single-line \u00a717 JSON object.",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L25",
       "id": "otel_log_rationale_25",
       "community": 1,
@@ -753,7 +753,7 @@
     {
       "label": "Injects trace_id, span_id, and story_id into every LogRecord.      trace_id + sp",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L52",
       "id": "otel_log_rationale_52",
       "community": 1,
@@ -762,7 +762,7 @@
     {
       "label": "Install \u00a717 JSON handler on the root logger.      Called by init_telemetry(). No",
       "file_type": "rationale",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L84",
       "id": "otel_log_rationale_84",
       "community": 1,
@@ -771,16 +771,16 @@
     {
       "label": "CHANGELOG.md",
       "file_type": "document",
-      "source_file": "CHANGELOG.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
       "source_location": "L1",
-      "id": "changelog_md",
+      "id": "users_concrain_aethon_infra_api_otel_contract_changelog_md",
       "community": 3,
       "norm_label": "changelog.md"
     },
     {
       "label": "Changelog",
       "file_type": "document",
-      "source_file": "CHANGELOG.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
       "source_location": "L1",
       "id": "contract_changelog_changelog",
       "community": 3,
@@ -789,7 +789,7 @@
     {
       "label": "[2.0.1] \u2014 2026-05-06",
       "file_type": "document",
-      "source_file": "CHANGELOG.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
       "source_location": "L8",
       "id": "contract_changelog_2_0_1_2026_05_06",
       "community": 3,
@@ -798,7 +798,7 @@
     {
       "label": "Fixed",
       "file_type": "document",
-      "source_file": "CHANGELOG.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
       "source_location": "L10",
       "id": "contract_changelog_fixed",
       "community": 3,
@@ -807,7 +807,7 @@
     {
       "label": "[2.0.0] \u2014 2026-05-05",
       "file_type": "document",
-      "source_file": "CHANGELOG.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
       "source_location": "L16",
       "id": "contract_changelog_2_0_0_2026_05_05",
       "community": 3,
@@ -816,7 +816,7 @@
     {
       "label": "Added",
       "file_type": "document",
-      "source_file": "CHANGELOG.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
       "source_location": "L18",
       "id": "contract_changelog_added",
       "community": 3,
@@ -825,7 +825,7 @@
     {
       "label": "Changed",
       "file_type": "document",
-      "source_file": "CHANGELOG.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
       "source_location": "L27",
       "id": "contract_changelog_changed",
       "community": 3,
@@ -834,7 +834,7 @@
     {
       "label": "Migration from v1.x",
       "file_type": "document",
-      "source_file": "CHANGELOG.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
       "source_location": "L31",
       "id": "contract_changelog_migration_from_v1_x",
       "community": 3,
@@ -843,7 +843,7 @@
     {
       "label": "code:python (# Before (v1.x):)",
       "file_type": "document",
-      "source_file": "CHANGELOG.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
       "source_location": "L33",
       "id": "contract_changelog_codeblock_1",
       "community": 3,
@@ -852,7 +852,7 @@
     {
       "label": "[1.0.1] \u2014 2026-04-28",
       "file_type": "document",
-      "source_file": "CHANGELOG.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
       "source_location": "L45",
       "id": "contract_changelog_1_0_1_2026_04_28",
       "community": 3,
@@ -861,7 +861,7 @@
     {
       "label": "Added",
       "file_type": "document",
-      "source_file": "CHANGELOG.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
       "source_location": "L47",
       "id": "contract_changelog_added_47",
       "community": 3,
@@ -870,16 +870,16 @@
     {
       "label": "README.md",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L1",
-      "id": "readme_md",
+      "id": "users_concrain_aethon_infra_api_otel_contract_readme_md",
       "community": 2,
       "norm_label": "readme.md"
     },
     {
       "label": "aethon-otel-python",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L1",
       "id": "contract_readme_aethon_otel_python",
       "community": 2,
@@ -888,7 +888,7 @@
     {
       "label": "Install",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L13",
       "id": "contract_readme_install",
       "community": 2,
@@ -897,7 +897,7 @@
     {
       "label": "code:toml (# pyproject.toml)",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L15",
       "id": "contract_readme_codeblock_1",
       "community": 2,
@@ -906,7 +906,7 @@
     {
       "label": "Usage",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L24",
       "id": "contract_readme_usage",
       "community": 2,
@@ -915,7 +915,7 @@
     {
       "label": "code:python (from aethon.otel import init_telemetry, shutdown_telemetry)",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L26",
       "id": "contract_readme_codeblock_2",
       "community": 2,
@@ -924,7 +924,7 @@
     {
       "label": "code:json ({)",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L44",
       "id": "contract_readme_codeblock_3",
       "community": 2,
@@ -933,7 +933,7 @@
     {
       "label": "How it works",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L59",
       "id": "contract_readme_how_it_works",
       "community": 2,
@@ -942,7 +942,7 @@
     {
       "label": "code:mermaid (flowchart LR)",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L61",
       "id": "contract_readme_codeblock_4",
       "community": 2,
@@ -951,7 +951,7 @@
     {
       "label": "Public API",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L87",
       "id": "contract_readme_public_api",
       "community": 2,
@@ -960,7 +960,7 @@
     {
       "label": "Log levels",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L98",
       "id": "contract_readme_log_levels",
       "community": 2,
@@ -969,7 +969,7 @@
     {
       "label": "Configuration",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L112",
       "id": "contract_readme_configuration",
       "community": 2,
@@ -978,11 +978,101 @@
     {
       "label": "References",
       "file_type": "document",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L120",
       "id": "contract_readme_references",
       "community": 2,
       "norm_label": "references"
+    },
+    {
+      "label": "test_otel.py",
+      "file_type": "code",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L1",
+      "community": 5,
+      "norm_label": "test_otel.py",
+      "id": "tests_test_otel_py"
+    },
+    {
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "src/aethon/__init__.py",
+      "source_location": "L1",
+      "community": 20,
+      "norm_label": "__init__.py",
+      "id": "src_aethon_init_py"
+    },
+    {
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/__init__.py",
+      "source_location": "L1",
+      "community": 4,
+      "norm_label": "__init__.py",
+      "id": "src_aethon_otel_init_py"
+    },
+    {
+      "label": "_shutdown.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L1",
+      "community": 0,
+      "norm_label": "_shutdown.py",
+      "id": "src_aethon_otel_shutdown_py"
+    },
+    {
+      "label": "_metric.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_metric.py",
+      "source_location": "L1",
+      "community": 9,
+      "norm_label": "_metric.py",
+      "id": "src_aethon_otel_metric_py"
+    },
+    {
+      "label": "_log_export.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_log_export.py",
+      "source_location": "L1",
+      "community": 6,
+      "norm_label": "_log_export.py",
+      "id": "src_aethon_otel_log_export_py"
+    },
+    {
+      "label": "_trace.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_trace.py",
+      "source_location": "L1",
+      "community": 7,
+      "norm_label": "_trace.py",
+      "id": "src_aethon_otel_trace_py"
+    },
+    {
+      "label": "_log.py",
+      "file_type": "code",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L1",
+      "community": 1,
+      "norm_label": "_log.py",
+      "id": "src_aethon_otel_log_py"
+    },
+    {
+      "label": "CHANGELOG.md",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L1",
+      "community": 3,
+      "norm_label": "changelog.md",
+      "id": "changelog_md"
+    },
+    {
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "community": 2,
+      "norm_label": "readme.md",
+      "id": "readme_md"
     },
     {
       "label": "Added",
@@ -998,7 +1088,7 @@
       "file_type": "rationale",
       "source_file": "src/aethon/otel/_init.py",
       "source_location": "L20",
-      "community": 5,
+      "community": 4,
       "norm_label": "configure traces, logs, and metrics. call once at service startup.      - traces",
       "id": "otel_init_rationale_20"
     },
@@ -1025,252 +1115,252 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L22",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_reset_telemetry"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_reset_telemetry",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L38",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_schema_version"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_schema_version",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L46",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_init_telemetry_configures_all_signals"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_init_telemetry_configures_all_signals",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L62",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_init_telemetry_noop_without_endpoint"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_init_telemetry_noop_without_endpoint",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L75",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_double_init_raises_runtime_error"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_double_init_raises_runtime_error",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L82",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_handler_clearing"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_handler_clearing",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L101",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_shutdown_telemetry_flushes_providers"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_shutdown_telemetry_flushes_providers",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L124",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_atexit_registered"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_atexit_registered",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L142",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_log_record_has_trace_id_and_span_id"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_has_trace_id_and_span_id",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L164",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_log_record_has_story_id_from_contextvar"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_has_story_id_from_contextvar",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L181",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_log_record_story_id_none_by_default"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_story_id_none_by_default",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L197",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_metric_provider_configured"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_metric_provider_configured",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L212",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_log_export_provider_configured"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_log_export_provider_configured",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L227",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_required_log_fields"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_required_log_fields",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L253",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_shutdown_tracer_handles_exception"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_shutdown_tracer_handles_exception",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L273",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_shutdown_logger_handles_exception"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_shutdown_logger_handles_exception",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L293",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_shutdown_meter_handles_exception"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_shutdown_meter_handles_exception",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L316",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_log_record_includes_data_dict"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_includes_data_dict",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L332",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_log_record_includes_exc_info"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_includes_exc_info",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L349",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_otel_log_filter_handles_import_failure"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_otel_log_filter_handles_import_failure",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L367",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_otel_log_filter_handles_story_id_failure"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_otel_log_filter_handles_story_id_failure",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L389",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_metric_setup_failure_returns_none"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_metric_setup_failure_returns_none",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L400",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_log_export_setup_failure_returns_none"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_log_export_setup_failure_returns_none",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L409",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "tests_test_otel_py",
-      "target": "tests_test_otel_test_trace_setup_failure_logs_warning"
+      "source": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "target": "tests_test_otel_test_trace_setup_failure_logs_warning",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_otel.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/tests/test_otel.py",
       "source_location": "L1",
       "weight": 1.0,
-      "confidence_score": 1.0,
       "source": "tests_test_otel_rationale_1",
-      "target": "tests_test_otel_py"
+      "target": "users_concrain_aethon_infra_api_otel_contract_tests_test_otel_py",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
@@ -1283,6 +1373,16 @@
       "target": "tests_test_otel_reset_telemetry"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_reset_telemetry"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1290,6 +1390,16 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "tests_test_otel_rationale_39",
+      "target": "tests_test_otel_test_schema_version"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
       "target": "tests_test_otel_test_schema_version"
     },
     {
@@ -1314,6 +1424,16 @@
       "target": "otel_init_init_telemetry"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_init_telemetry_configures_all_signals"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1333,6 +1453,16 @@
       "weight": 1.0,
       "source": "tests_test_otel_test_init_telemetry_noop_without_endpoint",
       "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_init_telemetry_noop_without_endpoint"
     },
     {
       "relation": "rationale_for",
@@ -1356,6 +1486,16 @@
       "target": "otel_init_init_telemetry"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_double_init_raises_runtime_error"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1375,6 +1515,16 @@
       "weight": 1.0,
       "source": "tests_test_otel_test_handler_clearing",
       "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L82",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_handler_clearing"
     },
     {
       "relation": "rationale_for",
@@ -1409,6 +1559,16 @@
       "target": "otel_shutdown_shutdown_telemetry"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_shutdown_telemetry_flushes_providers"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1428,6 +1588,16 @@
       "weight": 1.0,
       "source": "tests_test_otel_test_atexit_registered",
       "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L124",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_atexit_registered"
     },
     {
       "relation": "rationale_for",
@@ -1451,6 +1621,16 @@
       "target": "otel_init_init_telemetry"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L142",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_has_trace_id_and_span_id"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1470,6 +1650,16 @@
       "weight": 1.0,
       "source": "tests_test_otel_test_log_record_has_story_id_from_contextvar",
       "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L164",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_has_story_id_from_contextvar"
     },
     {
       "relation": "rationale_for",
@@ -1493,6 +1683,16 @@
       "target": "otel_init_init_telemetry"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L181",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_story_id_none_by_default"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1512,6 +1712,16 @@
       "weight": 1.0,
       "source": "tests_test_otel_test_metric_provider_configured",
       "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L197",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_metric_provider_configured"
     },
     {
       "relation": "rationale_for",
@@ -1535,6 +1745,16 @@
       "target": "otel_init_init_telemetry"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L212",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_log_export_provider_configured"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1554,6 +1774,16 @@
       "weight": 1.0,
       "source": "tests_test_otel_test_required_log_fields",
       "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L227",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_required_log_fields"
     },
     {
       "relation": "rationale_for",
@@ -1588,6 +1818,16 @@
       "target": "otel_shutdown_shutdown_tracer"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L253",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_shutdown_tracer_handles_exception"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1618,6 +1858,16 @@
       "weight": 1.0,
       "source": "tests_test_otel_test_shutdown_logger_handles_exception",
       "target": "otel_shutdown_shutdown_logger"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L273",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_shutdown_logger_handles_exception"
     },
     {
       "relation": "rationale_for",
@@ -1652,6 +1902,16 @@
       "target": "otel_shutdown_shutdown_meter"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L293",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_shutdown_meter_handles_exception"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1671,6 +1931,16 @@
       "weight": 1.0,
       "source": "tests_test_otel_test_log_record_includes_data_dict",
       "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L316",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_includes_data_dict"
     },
     {
       "relation": "rationale_for",
@@ -1694,6 +1964,16 @@
       "target": "otel_init_init_telemetry"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L332",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_log_record_includes_exc_info"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1713,6 +1993,16 @@
       "weight": 1.0,
       "source": "tests_test_otel_test_otel_log_filter_handles_import_failure",
       "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L349",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_otel_log_filter_handles_import_failure"
     },
     {
       "relation": "rationale_for",
@@ -1736,6 +2026,16 @@
       "target": "otel_init_init_telemetry"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L367",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_otel_log_filter_handles_story_id_failure"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1757,6 +2057,16 @@
       "target": "otel_metric_init_metrics"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L389",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_metric_setup_failure_returns_none"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "tests/test_otel.py",
@@ -1776,6 +2086,16 @@
       "weight": 1.0,
       "source": "tests_test_otel_test_log_export_setup_failure_returns_none",
       "target": "otel_log_export_init_log_export"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L400",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_log_export_setup_failure_returns_none"
     },
     {
       "relation": "rationale_for",
@@ -1801,22 +2121,42 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_init.py",
-      "source_location": "L17",
+      "source_file": "tests/test_otel.py",
+      "source_location": "L409",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "src_aethon_otel_init_py",
-      "target": "otel_init_init_telemetry"
+      "source": "tests_test_otel_py",
+      "target": "tests_test_otel_test_trace_setup_failure_logs_warning"
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/__init__.py",
+      "source_file": "tests/test_otel.py",
       "source_location": "L1",
       "weight": 1.0,
       "confidence_score": 1.0,
+      "source": "tests_test_otel_rationale_1",
+      "target": "tests_test_otel_py"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_init.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_init_py",
+      "target": "otel_init_init_telemetry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/__init__.py",
+      "source_location": "L1",
+      "weight": 1.0,
       "source": "otel_init_rationale_1",
-      "target": "src_aethon_otel_init_py"
+      "target": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_init_py",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
@@ -1873,6 +2213,16 @@
       "target": "otel_metric_init_metrics"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_init.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_aethon_otel_init_py",
+      "target": "otel_init_init_telemetry"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/aethon/otel/_init.py",
@@ -1881,6 +2231,109 @@
       "confidence_score": 1.0,
       "source": "otel_init_rationale_20",
       "target": "otel_init_init_telemetry"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/__init__.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "otel_init_rationale_1",
+      "target": "src_aethon_otel_init_py"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_shutdown_py",
+      "target": "otel_shutdown_shutdown_telemetry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_shutdown_py",
+      "target": "otel_shutdown_shutdown_tracer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_shutdown_py",
+      "target": "otel_shutdown_shutdown_logger",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_shutdown_py",
+      "target": "otel_shutdown_shutdown_meter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_shutdown.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "otel_shutdown_rationale_1",
+      "target": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_shutdown_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "otel_shutdown_shutdown_telemetry",
+      "target": "otel_shutdown_shutdown_tracer"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "otel_shutdown_shutdown_telemetry",
+      "target": "otel_shutdown_shutdown_logger"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "otel_shutdown_shutdown_telemetry",
+      "target": "otel_shutdown_shutdown_meter"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_shutdown.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "otel_shutdown_rationale_23",
+      "target": "otel_shutdown_shutdown_telemetry"
     },
     {
       "relation": "contains",
@@ -1933,47 +2386,34 @@
       "target": "src_aethon_otel_shutdown_py"
     },
     {
-      "relation": "calls",
-      "context": "call",
+      "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_shutdown.py",
-      "source_location": "L27",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_metric.py",
+      "source_location": "L13",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "otel_shutdown_shutdown_telemetry",
-      "target": "otel_shutdown_shutdown_tracer"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_shutdown.py",
-      "source_location": "L28",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "otel_shutdown_shutdown_telemetry",
-      "target": "otel_shutdown_shutdown_logger"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_shutdown.py",
-      "source_location": "L29",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "otel_shutdown_shutdown_telemetry",
-      "target": "otel_shutdown_shutdown_meter"
+      "source": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_metric_py",
+      "target": "otel_metric_init_metrics",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_shutdown.py",
-      "source_location": "L23",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_metric.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "otel_metric_rationale_1",
+      "target": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_metric_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_metric.py",
+      "source_location": "L14",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "otel_shutdown_rationale_23",
-      "target": "otel_shutdown_shutdown_telemetry"
+      "source": "otel_metric_rationale_14",
+      "target": "otel_metric_init_metrics"
     },
     {
       "relation": "contains",
@@ -1996,14 +2436,34 @@
       "target": "src_aethon_otel_metric_py"
     },
     {
-      "relation": "rationale_for",
+      "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_metric.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log_export.py",
       "source_location": "L14",
       "weight": 1.0,
+      "source": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_log_export_py",
+      "target": "otel_log_export_init_log_export",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log_export.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "otel_log_export_rationale_1",
+      "target": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_log_export_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log_export.py",
+      "source_location": "L15",
+      "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "otel_metric_rationale_14",
-      "target": "otel_metric_init_metrics"
+      "source": "otel_log_export_rationale_15",
+      "target": "otel_log_export_init_log_export"
     },
     {
       "relation": "contains",
@@ -2026,14 +2486,34 @@
       "target": "src_aethon_otel_log_export_py"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_trace.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_trace_py",
+      "target": "otel_trace_init_tracer",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_log_export.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_trace.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "otel_trace_rationale_1",
+      "target": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_trace_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_trace.py",
       "source_location": "L15",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "otel_log_export_rationale_15",
-      "target": "otel_log_export_init_log_export"
+      "source": "otel_trace_rationale_15",
+      "target": "otel_trace_init_tracer"
     },
     {
       "relation": "contains",
@@ -2056,54 +2536,44 @@
       "target": "src_aethon_otel_trace_py"
     },
     {
-      "relation": "rationale_for",
-      "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_trace.py",
-      "source_location": "L15",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "otel_trace_rationale_15",
-      "target": "otel_trace_init_tracer"
-    },
-    {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L24",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_aethon_otel_log_py",
-      "target": "otel_log_jsonformatter"
+      "source": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_log_py",
+      "target": "otel_log_jsonformatter",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_log.py",
-      "source_location": "L53",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
+      "source_location": "L51",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_aethon_otel_log_py",
-      "target": "otel_log_otellogfilter"
+      "source": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_log_py",
+      "target": "otel_log_otellogfilter",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_log.py",
-      "source_location": "L85",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
+      "source_location": "L83",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_aethon_otel_log_py",
-      "target": "otel_log_configure_logging"
+      "source": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_log_py",
+      "target": "otel_log_configure_logging",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
-      "source_file": "src/aethon/otel/_log.py",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/src/aethon/otel/_log.py",
       "source_location": "L1",
       "weight": 1.0,
-      "confidence_score": 1.0,
       "source": "otel_log_rationale_1",
-      "target": "src_aethon_otel_log_py"
+      "target": "users_concrain_aethon_infra_api_otel_contract_src_aethon_otel_log_py",
+      "confidence_score": 1.0
     },
     {
       "relation": "method",
@@ -2144,6 +2614,16 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "otel_log_rationale_25",
+      "target": "otel_log_jsonformatter"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_aethon_otel_log_py",
       "target": "otel_log_jsonformatter"
     },
     {
@@ -2189,6 +2669,16 @@
       "target": "otel_log_otellogfilter"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_aethon_otel_log_py",
+      "target": "otel_log_otellogfilter"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/aethon/otel/_log.py",
@@ -2209,6 +2699,16 @@
       "target": "otel_log_configure_logging"
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon/otel/_log.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_aethon_otel_log_py",
+      "target": "otel_log_configure_logging"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "src/aethon/otel/_log.py",
@@ -2219,14 +2719,24 @@
       "target": "otel_log_configure_logging"
     },
     {
-      "relation": "contains",
+      "relation": "rationale_for",
       "confidence": "EXTRACTED",
-      "source_file": "CHANGELOG.md",
+      "source_file": "src/aethon/otel/_log.py",
       "source_location": "L1",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "changelog_md",
-      "target": "contract_changelog_changelog"
+      "source": "otel_log_rationale_1",
+      "target": "src_aethon_otel_log_py"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/CHANGELOG.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "users_concrain_aethon_infra_api_otel_contract_changelog_md",
+      "target": "contract_changelog_changelog",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -2257,6 +2767,16 @@
       "confidence_score": 1.0,
       "source": "contract_changelog_changelog",
       "target": "contract_changelog_1_0_1_2026_04_28"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "changelog_md",
+      "target": "contract_changelog_changelog"
     },
     {
       "relation": "contains",
@@ -2294,9 +2814,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "contract_changelog_2_0_0_2026_05_05",
-      "target": "contract_changelog_migration_from_v1_x",
-      "confidence_score": 1.0
+      "target": "contract_changelog_migration_from_v1_x"
     },
     {
       "relation": "contains",
@@ -2304,9 +2824,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "contract_changelog_migration_from_v1_x",
-      "target": "contract_changelog_codeblock_1",
-      "confidence_score": 1.0
+      "target": "contract_changelog_codeblock_1"
     },
     {
       "relation": "contains",
@@ -2314,9 +2834,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "contract_changelog_1_0_1_2026_04_28",
-      "target": "contract_changelog_added_47",
-      "confidence_score": 1.0
+      "target": "contract_changelog_added_47"
     },
     {
       "relation": "contains",
@@ -2331,12 +2851,12 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "README.md",
+      "source_file": "/Users/concrain/aethon/infra/api/otel/contract/README.md",
       "source_location": "L1",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "readme_md",
-      "target": "contract_readme_aethon_otel_python"
+      "source": "users_concrain_aethon_infra_api_otel_contract_readme_md",
+      "target": "contract_readme_aethon_otel_python",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -2412,6 +2932,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "readme_md",
+      "target": "contract_readme_aethon_otel_python"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
       "source_location": "L15",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -2450,5 +2980,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "c3312f2308ccdef3c968adb0ccced0210694e02b"
+  "built_at_commit": "dd7893f9b6d779046861d7cf3ce62a210d0765f3"
 }
