@@ -27,7 +27,7 @@ Source: `registry.gitlab.com/concrain-system/aethon/infra/observability-contract
 from aethon.otel import init_telemetry, shutdown_telemetry
 
 # At service startup — call once before any logging
-init_telemetry("webhook-receiver")
+init_telemetry("my-service")
 # That's it. Traces + logs + metrics all flowing to otel-collector.
 
 # To create spans, use the standard OTel API:
@@ -45,7 +45,7 @@ Output (§17 JSON, one line per record):
 {
   "timestamp": "2026-05-05T18:00:00.123+00:00",
   "level": "INFO",
-  "service": "webhook-receiver",
+  "service": "my-service",
   "story_id": null,
   "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
   "span_id": "00f067aa0ba902b7",

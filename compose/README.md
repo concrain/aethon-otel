@@ -193,7 +193,7 @@ Every log record on stdout:
 {
   "timestamp": "2026-06-01T18:01:06.458Z",
   "level": "INFO",
-  "service": "webhook-receiver",
+  "service": "my-service",
   "story_id": "DEV-042",
   "trace_id": "eca5d68181b4053994bf1c0d0fb8d72f",
   "span_id": "e994127aa755dfa8",
@@ -245,11 +245,11 @@ flowchart LR
 **Cross-service trace propagation:**
 
 ```
-webhook-receiver                    RabbitMQ                    worker-consumer
+service-a                     RabbitMQ                    service-b
      │                                │                              │
-     ├─ POST /webhook (SERVER)        │                              │
+     ├─ POST /event (SERVER)          │                              │
      │   ├─ publish (PRODUCER) ───────┼──── headers: traceparent ────┤
-     │   │                            │                              ├─ MANAGER.consume (CONSUMER)
+     │   │                            │                              ├─ consume (CONSUMER)
      │   │                            │                              │   └─ (linked to same trace)
      │                                │                              │
 ```
