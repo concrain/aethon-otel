@@ -14,7 +14,7 @@
 #   include:
 #     - path: ${AETHON_OBSERVABILITY_DIR}/docker-compose.observability.yml
 
-name: aethon-observability
+name: gitlab-observability
 
 services:
 
@@ -24,6 +24,8 @@ services:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/elasticsearch:8.15.3
     container_name: aethon-elasticsearch
     restart: unless-stopped
+    networks:
+      - aethon-net
     environment:
       discovery.type: single-node
       xpack.security.enabled: "false"
@@ -43,6 +45,8 @@ services:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/kibana:8.15.3
     container_name: aethon-kibana
     restart: unless-stopped
+    networks:
+      - aethon-net
     environment:
       ELASTICSEARCH_HOSTS: "http://elasticsearch:9200"
     ports:
@@ -57,6 +61,8 @@ services:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/jaeger:2.2.0
     container_name: aethon-jaeger
     restart: unless-stopped
+    networks:
+      - aethon-net
     command: --config=/etc/jaeger/jaeger-config.yml
     volumes:
       - ${AETHON_OBSERVABILITY_DIR}/config/jaeger/jaeger-config.yml:/etc/jaeger/jaeger-config.yml:ro
@@ -70,6 +76,8 @@ services:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/otel-collector:0.102.0
     container_name: aethon-otel-collector
     restart: unless-stopped
+    networks:
+      - aethon-net
     command: --config=/etc/otel-collector/otel-collector-config.yml
     volumes:
       - ${AETHON_OBSERVABILITY_DIR}/config/otel-collector/otel-collector-config.yml:/etc/otel-collector/otel-collector-config.yml:ro
@@ -87,6 +95,8 @@ services:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/cadvisor:v0.49.1
     container_name: aethon-cadvisor
     restart: unless-stopped
+    networks:
+      - aethon-net
     privileged: true
     ports:
       - "${CADVISOR_PORT:-8888}:8080"
@@ -100,6 +110,8 @@ services:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/prometheus:v2.53.0
     container_name: aethon-prometheus
     restart: unless-stopped
+    networks:
+      - aethon-net
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
       - "--storage.tsdb.retention.time=15d"
@@ -122,12 +134,16 @@ services:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/grafana:11.1.0
     container_name: aethon-grafana
     restart: unless-stopped
+    networks:
+      - aethon-net
     ports:
       - "${GRAFANA_PORT:-3000}:3000"
     environment:
       GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD}"
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_FEATURE_TOGGLES_ENABLE: "traceToMetrics"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Admin"
     volumes:
       - grafana_data:/var/lib/grafana
       - ${AETHON_OBSERVABILITY_DIR}/config/grafana/provisioning:/etc/grafana/provisioning:ro
@@ -145,22 +161,18 @@ services:
       timeout: 5s
       retries: 5
 
-  portainer:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external/portainer:2.21.0
-    container_name: aethon-portainer
-    restart: unless-stopped
-    ports:
-      - "${PORTAINER_PORT:-9000}:9000"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - portainer_data:/data
+
+networks:
+  aethon-net:
+    external: true
 
 volumes:
   elasticsearch_data:
     name: elasticsearch_data
+    external: true
   prometheus_data:
     name: prometheus_data
+    external: true
   grafana_data:
     name: grafana_data
-  portainer_data:
-    name: portainer_data
+    external: true
