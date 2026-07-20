@@ -8,7 +8,7 @@
 
 set -euo pipefail
 
-KIBANA_URL="${KIBANA_URL:-http://localhost:5601}"
+KIBANA_URL="${KIBANA_URL:?Set KIBANA_URL — source brain/claude/env.sh (D10: no defaults for infra targets)}"
 DATA_VIEW_ID="aethon-logs"
 INDEX_PATTERN="aethon-logs"
 TIME_FIELD="@timestamp"

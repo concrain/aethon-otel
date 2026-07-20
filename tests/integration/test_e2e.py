@@ -28,7 +28,8 @@ from aethon.otel import SCHEMA_VERSION, configure_logging, init_tracer
 LOKI_URL = "http://localhost:3100"
 TEMPO_URL = "http://localhost:3200"
 SERVICE = "otel-e2e-test"
-OTLP_ENDPOINT = os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "http://localhost:4317")
+# No silent default for infra targets — source brain/claude/env.sh (env-topology).
+OTLP_ENDPOINT = os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"]
 
 pytestmark = pytest.mark.integration
 

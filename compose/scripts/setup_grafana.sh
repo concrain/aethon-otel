@@ -17,7 +17,7 @@ if [[ -z "$SERVICE_NAME" ]]; then
     exit 1
 fi
 
-GRAFANA_URL="${GRAFANA_URL:-http://localhost:3000}"
+GRAFANA_URL="${GRAFANA_URL:?Set GRAFANA_URL — source brain/claude/env.sh (D10: no defaults for infra targets)}"
 GRAFANA_USER="${GRAFANA_USER:-admin}"
 GRAFANA_PASSWORD="${GRAFANA_ADMIN_PASSWORD:-admin}"
 AUTH="${GRAFANA_USER}:${GRAFANA_PASSWORD}"
