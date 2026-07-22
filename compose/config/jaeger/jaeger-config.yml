@@ -25,11 +25,11 @@ extensions:
       es_traces:
         elasticsearch:
           server_urls:
-            - http://elasticsearch:9200
+            - http://gitlab-elasticsearch:9200
     metric_backends:
       prom_metrics:
         prometheus:
-          endpoint: http://prometheus:9090
+          endpoint: http://gitlab-prometheus:9090
           normalize_calls: true
           normalize_duration: true
 

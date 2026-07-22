@@ -5,7 +5,7 @@ datasources:
     type: prometheus
     uid: prometheus
     access: proxy
-    url: http://prometheus:9090
+    url: http://gitlab-prometheus:9090
     isDefault: true
     editable: false
     jsonData:
@@ -17,7 +17,7 @@ datasources:
     type: elasticsearch
     uid: elasticsearch
     access: proxy
-    url: http://elasticsearch:9200
+    url: http://gitlab-elasticsearch:9200
     editable: false
     jsonData:
       index: "aethon-logs"
@@ -30,7 +30,7 @@ datasources:
     type: jaeger
     uid: jaeger
     access: proxy
-    url: http://jaeger:16686
+    url: http://gitlab-jaeger:16686
     editable: false
     jsonData:
       tracesToLogs:

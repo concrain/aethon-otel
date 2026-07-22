@@ -20,9 +20,9 @@ services:
 
   # ── Log + search pipeline ──────────────────────────────────────────────────
 
-  elasticsearch:
+  gitlab-elasticsearch:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/elasticsearch:8.15.3
-    container_name: aethon-elasticsearch
+    container_name: gitlab-elasticsearch
     restart: unless-stopped
     networks:
       - aethon-net
@@ -41,25 +41,25 @@ services:
       retries: 5
       start_period: 30s
 
-  kibana:
+  gitlab-kibana:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/kibana:8.15.3
-    container_name: aethon-kibana
+    container_name: gitlab-kibana
     restart: unless-stopped
     networks:
       - aethon-net
     environment:
-      ELASTICSEARCH_HOSTS: "http://elasticsearch:9200"
+      ELASTICSEARCH_HOSTS: "http://gitlab-elasticsearch:9200"
     ports:
       - "5601:5601"
     depends_on:
-      elasticsearch:
+      gitlab-elasticsearch:
         condition: service_healthy
 
   # ── Trace pipeline ───────────────────────────────────────────────────────
 
-  jaeger:
+  gitlab-jaeger:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/jaeger:2.2.0
-    container_name: aethon-jaeger
+    container_name: gitlab-jaeger
     restart: unless-stopped
     networks:
       - aethon-net
@@ -69,12 +69,12 @@ services:
     ports:
       - "16686:16686"   # Jaeger UI
     depends_on:
-      elasticsearch:
+      gitlab-elasticsearch:
         condition: service_healthy
 
-  otel-collector:
+  gitlab-otel-collector:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/otel-collector:0.102.0
-    container_name: aethon-otel-collector
+    container_name: gitlab-otel-collector
     restart: unless-stopped
     networks:
       - aethon-net
@@ -86,14 +86,14 @@ services:
       - "4318:4318"   # OTLP HTTP
       - "8889:8889"   # Prometheus metrics export
     depends_on:
-      - jaeger
-      - elasticsearch
+      - gitlab-jaeger
+      - gitlab-elasticsearch
 
   # ── Metrics + dashboards ─────────────────────────────────────────────────
 
-  cadvisor:
+  gitlab-cadvisor:
     image: registry.gitlab.com/concrain-system/aethon/infra/external-images/cadvisor:v0.51.0
-    container_name: aethon-cadvisor
+    container_name: gitlab-cadvisor
     restart: unless-stopped
     networks:
       - aethon-net
@@ -106,9 +106,9 @@ services:
       - /sys:/sys:ro
       - /var/lib/docker:/var/lib/docker:ro
 
-  prometheus:
+  gitlab-prometheus:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/prometheus:v2.53.0
-    container_name: aethon-prometheus
+    container_name: gitlab-prometheus
     restart: unless-stopped
     networks:
       - aethon-net
@@ -122,17 +122,17 @@ services:
       - ${AETHON_OBSERVABILITY_DIR}/config/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
     depends_on:
-      - cadvisor
-      - otel-collector
+      - gitlab-cadvisor
+      - gitlab-otel-collector
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:9090/-/healthy"]
       interval: 10s
       timeout: 5s
       retries: 5
 
-  grafana:
+  gitlab-grafana:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/grafana:11.1.0
-    container_name: aethon-grafana
+    container_name: gitlab-grafana
     restart: unless-stopped
     networks:
       - aethon-net
@@ -149,11 +149,11 @@ services:
       - ${AETHON_OBSERVABILITY_DIR}/config/grafana/provisioning:/etc/grafana/provisioning:ro
       - ${AETHON_OBSERVABILITY_DIR}/config/grafana/dashboards:/var/lib/grafana/dashboards:ro
     depends_on:
-      prometheus:
+      gitlab-prometheus:
         condition: service_healthy
-      elasticsearch:
+      gitlab-elasticsearch:
         condition: service_healthy
-      jaeger:
+      gitlab-jaeger:
         condition: service_started
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health"]

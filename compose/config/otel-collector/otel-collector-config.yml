@@ -16,13 +16,13 @@ processors:
 
 exporters:
   otlp/jaeger:
-    endpoint: "jaeger:4317"
+    endpoint: "gitlab-jaeger:4317"
     tls:
       insecure: true
   prometheus:
     endpoint: "0.0.0.0:8889"
   elasticsearch:
-    endpoints: ["http://elasticsearch:9200"]
+    endpoints: ["http://gitlab-elasticsearch:9200"]
     logs_index: "aethon-logs"
   debug:
     verbosity: basic

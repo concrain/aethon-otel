@@ -17,8 +17,8 @@ groups:
             datasourceUid: prometheus
             model:
               expr: >
-                (container_memory_usage_bytes{name=~"aethon-.*"}
-                / container_spec_memory_limit_bytes{name=~"aethon-.*"}) * 100 > 90
+                (container_memory_usage_bytes{name=~"gitlab-.*|brain-.*"}
+                / container_spec_memory_limit_bytes{name=~"gitlab-.*|brain-.*"}) * 100 > 90
               legendFormat: "{{name}}"
               refId: A
           - refId: C
@@ -57,7 +57,7 @@ groups:
             datasourceUid: prometheus
             model:
               expr: >
-                rate(container_cpu_usage_seconds_total{name=~"aethon-.*"}[5m]) * 100 > 80
+                rate(container_cpu_usage_seconds_total{name=~"gitlab-.*|brain-.*"}[5m]) * 100 > 80
               legendFormat: "{{name}}"
               refId: A
           - refId: C
