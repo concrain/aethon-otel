@@ -101,8 +101,8 @@ services:
     ports:
       - "${CADVISOR_PORT:-8888}:8080"
     volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
       - /:/rootfs:ro
-      - /var/run:/var/run:ro
       - /sys:/sys:ro
       - /var/lib/docker:/var/lib/docker:ro
 

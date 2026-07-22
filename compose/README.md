@@ -331,3 +331,5 @@ Registry: `registry.gitlab.com/concrain-system/aethon/infra/external/`
 - Library: `aethon-otel-python` v2.0.1 (ADR-023)
 - ADR-036 (observability compose module)
 - ADR-022, ADR-023 (observability strategy)
+- ADR-076 (§4a OTel operational verification gate)
+- HANDOFF-38 (cAdvisor Docker Desktop compatibility — upgrade to v0.51+)
