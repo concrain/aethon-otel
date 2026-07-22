@@ -92,7 +92,7 @@ services:
   # ── Metrics + dashboards ─────────────────────────────────────────────────
 
   cadvisor:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external/cadvisor:v0.49.1
+    image: registry.gitlab.com/concrain-system/aethon/infra/external-images/cadvisor:v0.51.0
     container_name: aethon-cadvisor
     restart: unless-stopped
     networks:
