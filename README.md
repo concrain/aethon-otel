@@ -1,3 +1,10 @@
+---
+module: infra/sidecar/otel
+type: library
+owner: god-node
+consumers: [infra/sidecar/chassis]
+---
+
 # aethon-otel-python
 
 Without this package, every aethon service duplicates the same OTel setup
