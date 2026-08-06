@@ -3,6 +3,7 @@ module: infra/sidecar/otel
 type: library
 owner: god-node
 consumers: [infra/sidecar/chassis]
+last-verified: 2026-08-06
 ---
 
 # aethon-otel-python
