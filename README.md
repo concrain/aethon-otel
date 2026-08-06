@@ -2,7 +2,7 @@
 module: infra/sidecar/otel
 type: library
 owner: god-node
-consumers: [infra/sidecar/chassis]
+consumers: [infra/sidecar/chassis, infra/gitlab-pipeline]
 last-verified: 2026-08-06
 ---
 
@@ -117,11 +117,44 @@ Python standard names per otel-module/v1:
 
 ---
 
+## Error handling
+
+| Exception | When | What to do |
+|-----------|------|------------|
+| `RuntimeError` | `init_telemetry()` called more than once | Call once at startup. Double-init orphans in-flight spans/logs/metrics. |
+
+All three OTLP signal setup functions (`init_tracer`, `_init_log_export`,
+`_init_metrics`) catch exceptions internally and log a warning -- they never
+propagate setup failures to the caller. `shutdown_telemetry()` is similarly
+safe: each provider shutdown is individually wrapped.
+
+---
+
 ## Configuration
 
 | Env var | Required | Description |
 |---------|----------|-------------|
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | No | OTLP gRPC endpoint. Set to `http://otel-collector:4317` in Docker Compose. If unset, OTLP export is disabled (§17 stdout logging still active). |
+
+---
+
+## Dependencies
+
+Runtime (declared in `pyproject.toml`):
+
+| Package | Pin | Purpose |
+|---------|-----|---------|
+| `opentelemetry-api` | `>=1.41` | OTel trace + metrics public API |
+| `opentelemetry-sdk` | `>=1.41` | TracerProvider, MeterProvider, LoggerProvider |
+| `opentelemetry-exporter-otlp-proto-grpc` | `>=1.41` | OTLP gRPC exporters for all three signals |
+
+Optional (`[project.optional-dependencies]`):
+
+| Extra | Package | Purpose |
+|-------|---------|---------|
+| `fastapi` | `opentelemetry-instrumentation-fastapi>=0.46b0` | Auto-instrument FastAPI routes |
+
+Python runtime: `3.13.*` (pinned per §27).
 
 ---
 
