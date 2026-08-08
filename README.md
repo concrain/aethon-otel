@@ -164,3 +164,6 @@ Python runtime: `3.13.*` (pinned per §27).
 - Observability stack: `aethon/infra/observability/stack`
 - ADR-036 (observability compose module + schema)
 - ADR-023 (observability strategy)
+
+
+Last verified: 2026-08-08
