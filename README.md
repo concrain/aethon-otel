@@ -3,7 +3,7 @@ module: infra/sidecar/otel
 type: library
 owner: god-node
 consumers: [infra/sidecar/chassis, infra/gitlab-pipeline]
-last-verified: 2026-08-06
+last-verified: 2026-08-12T04:27:24Z
 ---
 
 # aethon-otel-python
@@ -166,4 +166,4 @@ Python runtime: `3.13.*` (pinned per §27).
 - ADR-023 (observability strategy)
 
 
-Last verified: 2026-08-08
+Last verified: 2026-08-12T04:27:24Z
