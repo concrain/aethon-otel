@@ -114,8 +114,9 @@ services:
       - aethon-net
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
-      - "--storage.tsdb.retention.time=15d"
+      - "--storage.tsdb.retention.time=3d"
       - "--enable-feature=exemplar-storage"
+      - "--web.enable-admin-api"
     ports:
       - "${PROMETHEUS_PORT:-9090}:9090"
     volumes:

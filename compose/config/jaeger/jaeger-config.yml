@@ -35,6 +35,7 @@ extensions:
 
   storage_cleaner:
     trace_storage: es_traces
+    max_trace_age: 72h
 
 receivers:
   otlp:
