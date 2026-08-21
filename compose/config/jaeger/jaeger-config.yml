@@ -2,7 +2,7 @@
 # Enables the Monitor tab with P99 heatmaps, error rate, request rate.
 
 service:
-  extensions: [jaeger_storage, jaeger_query, storage_cleaner]
+  extensions: [jaeger_storage, jaeger_query]
   pipelines:
     traces:
       receivers: [otlp]
@@ -26,18 +26,12 @@ extensions:
         elasticsearch:
           server_urls:
             - http://gitlab-elasticsearch:9200
-          num_shards: 1
-          num_replicas: 0
     metric_backends:
       prom_metrics:
         prometheus:
           endpoint: http://gitlab-prometheus:9090
           normalize_calls: true
           normalize_duration: true
-
-  storage_cleaner:
-    trace_storage: es_traces
-    max_trace_age: 72h
 
 receivers:
   otlp:
