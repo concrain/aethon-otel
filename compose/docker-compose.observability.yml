@@ -26,6 +26,10 @@ services:
     restart: unless-stopped
     networks:
       - aethon-net
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
     environment:
       discovery.type: single-node
       xpack.security.enabled: "false"
@@ -47,6 +51,10 @@ services:
     restart: unless-stopped
     networks:
       - aethon-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
     environment:
       ELASTICSEARCH_HOSTS: "http://gitlab-elasticsearch:9200"
     ports:
@@ -63,6 +71,10 @@ services:
     restart: unless-stopped
     networks:
       - aethon-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
     command: --config=/etc/jaeger/jaeger-config.yml
     volumes:
       - ${AETHON_OBSERVABILITY_DIR}/config/jaeger/jaeger-config.yml:/etc/jaeger/jaeger-config.yml:ro
@@ -78,6 +90,10 @@ services:
     restart: unless-stopped
     networks:
       - aethon-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
     command: --config=/etc/otel-collector/otel-collector-config.yml
     volumes:
       - ${AETHON_OBSERVABILITY_DIR}/config/otel-collector/otel-collector-config.yml:/etc/otel-collector/otel-collector-config.yml:ro
@@ -97,6 +113,10 @@ services:
     restart: unless-stopped
     networks:
       - aethon-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
     privileged: true
     ports:
       - "${CADVISOR_PORT:-8888}:8080"
@@ -112,6 +132,10 @@ services:
     restart: unless-stopped
     networks:
       - aethon-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
       - "--storage.tsdb.retention.time=3d"
@@ -137,6 +161,10 @@ services:
     restart: unless-stopped
     networks:
       - aethon-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
     ports:
       - "${GRAFANA_PORT:-3000}:3000"
     environment:

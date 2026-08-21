@@ -26,6 +26,8 @@ extensions:
         elasticsearch:
           server_urls:
             - http://gitlab-elasticsearch:9200
+          num_shards: 1
+          num_replicas: 0
     metric_backends:
       prom_metrics:
         prometheus:
