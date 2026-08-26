@@ -72,7 +72,7 @@ services:
   # ── Trace pipeline ───────────────────────────────────────────────────────
 
   gitlab-jaeger:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external/jaeger:2.2.0
+    image: registry.gitlab.com/concrain-system/aethon/infra/external/jaeger:2.20.0
     container_name: gitlab-jaeger
     restart: unless-stopped
     networks:
@@ -97,7 +97,7 @@ services:
         condition: service_healthy
 
   gitlab-otel-collector:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external/otel-collector:0.102.0
+    image: registry.gitlab.com/concrain-system/aethon/infra/external/otel-collector:0.159.0
     container_name: gitlab-otel-collector
     restart: unless-stopped
     networks:
@@ -114,9 +114,12 @@ services:
       - "4318:4318"   # OTLP HTTP
       - "8889:8889"   # Prometheus metrics export
       - "13133:13133" # health_check extension
-    # healthcheck blocked: scratch image has no curl/wget/shell.
-    # Requires external-images upgrade to otel-collector Alpine variant.
-    # health_check extension is enabled on :13133 — ready when image ships wget.
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:13133/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     depends_on:
       gitlab-jaeger:
         condition: service_healthy
@@ -126,7 +129,7 @@ services:
   # ── Metrics + dashboards ─────────────────────────────────────────────────
 
   gitlab-cadvisor:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external-images/cadvisor:v0.51.0
+    image: registry.gitlab.com/concrain-system/aethon/infra/external-images/cadvisor:v0.52.1
     container_name: gitlab-cadvisor
     restart: unless-stopped
     networks:
