@@ -2,7 +2,7 @@
 # Enables the Monitor tab with P99 heatmaps, error rate, request rate.
 
 service:
-  extensions: [health_check, jaeger_storage, jaeger_query]
+  extensions: [healthcheckv2, jaeger_storage, jaeger_query]
   pipelines:
     traces:
       receivers: [otlp]
@@ -12,7 +12,7 @@ service:
       level: info
 
 extensions:
-  health_check:
+  healthcheckv2:
     endpoint: "0.0.0.0:13133"
 
   jaeger_query:
