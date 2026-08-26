@@ -62,6 +62,12 @@ services:
     depends_on:
       gitlab-elasticsearch:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5601/api/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
 
   # ── Trace pipeline ───────────────────────────────────────────────────────
 
@@ -80,6 +86,12 @@ services:
       - ${AETHON_OBSERVABILITY_DIR}/config/jaeger/jaeger-config.yml:/etc/jaeger/jaeger-config.yml:ro
     ports:
       - "16686:16686"   # Jaeger UI
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:13133/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     depends_on:
       gitlab-elasticsearch:
         condition: service_healthy
@@ -101,9 +113,15 @@ services:
       - "4317:4317"   # OTLP gRPC
       - "4318:4318"   # OTLP HTTP
       - "8889:8889"   # Prometheus metrics export
+      - "13133:13133" # health_check extension
+    # healthcheck blocked: scratch image has no curl/wget/shell.
+    # Requires external-images upgrade to otel-collector Alpine variant.
+    # health_check extension is enabled on :13133 — ready when image ships wget.
     depends_on:
-      - gitlab-jaeger
-      - gitlab-elasticsearch
+      gitlab-jaeger:
+        condition: service_healthy
+      gitlab-elasticsearch:
+        condition: service_healthy
 
   # ── Metrics + dashboards ─────────────────────────────────────────────────
 
@@ -125,6 +143,12 @@ services:
       - /:/rootfs:ro
       - /sys:/sys:ro
       - /var/lib/docker:/var/lib/docker:ro
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   gitlab-prometheus:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/prometheus:v2.53.0
@@ -154,6 +178,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 15s
 
   gitlab-grafana:
     image: registry.gitlab.com/concrain-system/aethon/infra/external/grafana:11.1.0
@@ -183,12 +208,13 @@ services:
       gitlab-elasticsearch:
         condition: service_healthy
       gitlab-jaeger:
-        condition: service_started
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health"]
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 15s
 
 
 networks:
