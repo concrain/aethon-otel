@@ -17,6 +17,11 @@ processors:
   batch:
     timeout: 5s
     send_batch_size: 1024
+  transform/es_mapping:
+    log_statements:
+      - context: scope
+        statements:
+          - set(attributes["elastic.mapping.mode"], "none")
 
 exporters:
   otlp/jaeger:
@@ -66,5 +71,5 @@ service:
 
     logs:
       receivers: [otlp]
-      processors: [memory_limiter, batch]
+      processors: [memory_limiter, transform/es_mapping, batch]
       exporters: [elasticsearch, debug]
