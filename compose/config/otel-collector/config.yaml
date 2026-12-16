@@ -64,19 +64,17 @@ processors:
     attributes: [{key: service.name, value: containers, action: upsert}]
 
 exporters:
-  otlp/openobserve:
-    endpoint: openobserve:5081
-    tls: {insecure: true}
+  otlphttp/openobserve:  # HTTP, not gRPC: basic auth over a plaintext gRPC channel is refused by the collector
+    endpoint: http://openobserve:5080/api/${env:OPENOBSERVE_ORG}
     auth: {authenticator: basicauth/openobserve}
     headers:
-      organization: ${env:OPENOBSERVE_ORG}
       stream-name: default
 
 service:
   extensions: [health_check, basicauth/openobserve]
   pipelines:
-    metrics/redis_brain: {receivers: [redis/brain], processors: [resource/redis_brain, batch], exporters: [otlp/openobserve]}
-    metrics/redis_gitlab: {receivers: [redis/gitlab], processors: [resource/redis_gitlab, batch], exporters: [otlp/openobserve]}
-    metrics/rabbitmq: {receivers: [rabbitmq], processors: [resource/rabbitmq, batch], exporters: [otlp/openobserve]}
-    metrics/host: {receivers: [docker_stats, hostmetrics], processors: [resource/host, batch], exporters: [otlp/openobserve]}
-    logs/containers: {receivers: [filelog/containers], processors: [resource/containers, batch], exporters: [otlp/openobserve]}
+    metrics/redis_brain: {receivers: [redis/brain], processors: [resource/redis_brain, batch], exporters: [otlphttp/openobserve]}
+    metrics/redis_gitlab: {receivers: [redis/gitlab], processors: [resource/redis_gitlab, batch], exporters: [otlphttp/openobserve]}
+    metrics/rabbitmq: {receivers: [rabbitmq], processors: [resource/rabbitmq, batch], exporters: [otlphttp/openobserve]}
+    metrics/host: {receivers: [docker_stats, hostmetrics], processors: [resource/host, batch], exporters: [otlphttp/openobserve]}
+    logs/containers: {receivers: [filelog/containers], processors: [resource/containers, batch], exporters: [otlphttp/openobserve]}

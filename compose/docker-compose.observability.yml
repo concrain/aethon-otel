@@ -33,6 +33,7 @@ services:
     image: registry.gitlab.com/concrain-system/aethon/infra/external-images/opentelemetry-collector-contrib:0.138.0
     container_name: otel-collector
     restart: unless-stopped
+    user: "0:0"
     networks:
       - aethon-net
       - brain-net

@@ -30,16 +30,17 @@ while IFS= read -r _title; do
     _out="$(oo POST dashboards "$_json" 2>&1)" && echo "  ✓ ${_title} created" || { echo "  ✗ ${_title}: ${_out}"; _rc=1; }
   fi
 done < <("$_py" "$_gen" list)
-while IFS=$'\t' read -r _id _title; do  # the folder is generated: a dashboard the generator does not produce is deleted
-  [ -n "$_id" ] || continue
-  _out="$(oo DELETE "dashboards/${_id}" 2>&1)" && echo "  ✓ ${_title} (${_id}) deleted: not generated" || { echo "  ✗ ${_title} (${_id}) not deleted: ${_out}"; _rc=1; }
-done < <(echo "$_existing" | "$_py" -c '
-import json, sys
-own = set(open(sys.argv[1]).read().splitlines())
+echo "$_existing" | "$_py" -c '
+import json, subprocess, sys
+own = set(subprocess.run([sys.executable, sys.argv[1], "list"], capture_output=True, text=True, check=True).stdout.splitlines())
 def get(d, k):
     for v in ("v5", "v4", "v3", "v2", "v1"):
         if isinstance(d.get(v), dict) and d[v].get(k) is not None: return d[v][k]
     return d.get(k)
 for d in json.load(sys.stdin).get("dashboards", []):
-    if get(d, "title") not in own: print(f"{get(d, \"dashboardId\")}\t{get(d, \"title\")}")' <("$_py" "$_gen" list))
+    if get(d, "title") not in own: print("%s\t%s" % (get(d, "dashboardId"), get(d, "title")))' "$_gen" > "${TMPDIR:-/tmp}/oo-foreign.tsv"
+while IFS=$'\t' read -r _id _title; do  # the folder is generated: a dashboard the generator does not produce is deleted
+  [ -n "$_id" ] || continue
+  _out="$(oo DELETE "dashboards/${_id}" 2>&1)" && echo "  ✓ ${_title} (${_id}) deleted: not generated" || { echo "  ✗ ${_title} (${_id}) not deleted: ${_out}"; _rc=1; }
+done < "${TMPDIR:-/tmp}/oo-foreign.tsv"
 exit $_rc

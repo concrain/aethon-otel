@@ -47,7 +47,7 @@ def system() -> dict:
         sql(0, "p99", "line", "P99 latency by service (ms)", f"SELECT histogram(_timestamp, '1m') AS t, service_name, approx_percentile_cont(duration, 0.99)/1000 AS p99_ms FROM default WHERE {WORK} GROUP BY t, service_name ORDER BY t", "traces", [("p99_ms", "p99 ms")], "service_name", x=0, yy=0, unit="ms"),
         sql(1, "errors", "bar", "error spans by service", "SELECT histogram(_timestamp, '5m') AS t, service_name, count(*) AS errors FROM default WHERE span_status = 'ERROR' GROUP BY t, service_name ORDER BY t", "traces", [("errors", "errors")], "service_name", x=24, yy=0),
         sql(2, "rate", "line", "spans / min by service", f"SELECT histogram(_timestamp, '1m') AS t, service_name, count(*) AS spans FROM default WHERE {WORK} GROUP BY t, service_name ORDER BY t", "traces", [("spans", "spans")], "service_name", x=0, yy=8),
-        sql(3, "logs", "bar", "log lines by level", "SELECT histogram(_timestamp, '5m') AS t, severity_text, count(*) AS lines FROM default GROUP BY t, severity_text ORDER BY t", "logs", [("lines", "lines")], "severity_text", x=24, yy=8),
+        sql(3, "logs", "bar", "log lines by level", "SELECT histogram(_timestamp, '5m') AS t, severity, count(*) AS lines FROM default GROUP BY t, severity ORDER BY t", "logs", [("lines", "lines")], "severity", x=24, yy=8),
         promql(4, "cpu", "CPU by service (cores)", "sum by (service_name) (rate(process_runtime_cpython_cpu_time[5m]))", "{service_name}", x=0, yy=16),
         promql(5, "mem", "memory by service (rss)", "sum by (service_name) (process_runtime_cpython_memory{type='rss'})", "{service_name}", x=16, yy=16, unit="bytes"),
         promql(6, "net", "bytes over the wire (host, per direction)", "sum by (direction) (rate(system_network_io[5m]))", "{direction}", x=32, yy=16, unit="bytes"),
@@ -71,7 +71,7 @@ def service(name: str) -> dict:
         sql(1, "slowest", "bar", "slowest operations, P99 (ms)", f"SELECT operation_name AS t, approx_percentile_cont(duration, 0.99)/1000 AS p99_ms FROM default WHERE {me} AND {WORK} GROUP BY operation_name ORDER BY p99_ms DESC LIMIT 12", "traces", [("p99_ms", "p99 ms")], x=24, yy=0, unit="ms"),
         sql(2, "errors", "bar", "error spans / min", f"SELECT histogram(_timestamp, '1m') AS t, count(*) AS errors FROM default WHERE {me} AND span_status = 'ERROR' GROUP BY t ORDER BY t", "traces", [("errors", "errors")], x=0, yy=8),
         sql(3, "rate", "line", "spans / min", f"SELECT histogram(_timestamp, '1m') AS t, count(*) AS spans FROM default WHERE {me} AND {WORK} GROUP BY t ORDER BY t", "traces", [("spans", "spans")], x=24, yy=8),
-        sql(4, "logerr", "bar", "log errors / 5 min", f"SELECT histogram(_timestamp, '5m') AS t, count(*) AS errors FROM default WHERE service_name = '{name}' AND severity_text = 'ERROR' GROUP BY t ORDER BY t", "logs", [("errors", "errors")], x=0, yy=16),
+        sql(4, "logerr", "bar", "log errors / 5 min", f"SELECT histogram(_timestamp, '5m') AS t, count(*) AS errors FROM default WHERE service_name = '{name}' AND severity = 'ERROR' GROUP BY t ORDER BY t", "logs", [("errors", "errors")], x=0, yy=16),
         promql(5, "cpu", "CPU (cores)", f"sum(rate(process_runtime_cpython_cpu_time{{service_name='{name}'}}[5m]))", "cpu", x=24, yy=16, w=12),
         promql(6, "mem", "memory (rss)", f"process_runtime_cpython_memory{{service_name='{name}', type='rss'}}", "rss", x=36, yy=16, w=12, unit="bytes"),
     ])
