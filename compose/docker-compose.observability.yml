@@ -1,4 +1,4 @@
-# The observability service: OpenObserve takes OTLP traces, logs and metrics on :5081 (gRPC) and :5080 (HTTP, the UI, the API).
+# The observability pair: OpenObserve takes OTLP traces, logs and metrics on :5081 (gRPC) and :5080 (HTTP, the UI, the API); otel-collector is the sensor for the containers that do not speak OTLP (Redis, RabbitMQ, Docker, the host, their logs) and exports to it.
 # Root user: OPENOBSERVE_ROOT_USER (canonical) with OPENOBSERVE_ROOT_PASSWORD from the Vault projection, passed as `--env-file infra/vault/.env` by tools/docker/stack.sh.
 
 name: gitlab-observability
@@ -29,6 +29,34 @@ services:
       - openobserve_data:/data
     x-health-url: "http://localhost:5080/healthz"
 
+  otel-collector:
+    image: registry.gitlab.com/concrain-system/aethon/infra/external-images/opentelemetry-collector-contrib:0.138.0
+    container_name: otel-collector
+    restart: unless-stopped
+    networks:
+      - aethon-net
+      - brain-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+    env_file:
+      - ${AETHON_VAULT_DIR:-../../../vault}/.env
+    environment:
+      OPENOBSERVE_ROOT_USER: "${OPENOBSERVE_ROOT_USER:-root@aethon.local}"
+      OPENOBSERVE_ORG: "${OPENOBSERVE_ORG:-default}"
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./config/otel-collector/config.yaml:/etc/otelcol/config.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    ports:
+      - "13133:13133"
+    depends_on:
+      - openobserve
+    x-health-url: "http://localhost:13133"
+
 volumes:
   openobserve_data:
     name: openobserve_data
@@ -36,3 +64,6 @@ volumes:
 networks:
   aethon-net:
     external: true
+  brain-net:
+    external: true
+    name: brain_brain-net

@@ -1,0 +1,82 @@
+# The sensor for the containers that do not speak OTLP (Redis, RabbitMQ, Docker, the host, their logs); the aethon services export to OpenObserve directly and never pass through here.
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+  basicauth/openobserve:
+    client_auth:
+      username: ${env:OPENOBSERVE_ROOT_USER}
+      password: ${env:OPENOBSERVE_ROOT_PASSWORD}
+
+receivers:
+  redis/brain:
+    endpoint: brain-redis:6379
+    collection_interval: 10s
+  redis/gitlab:
+    endpoint: gitlab-redis:6379
+    collection_interval: 10s
+  rabbitmq:
+    endpoint: http://gitlab-rabbitmq:15672
+    username: aethon
+    password: ${env:RABBITMQ_PASSWORD}
+    collection_interval: 10s
+  docker_stats:
+    endpoint: unix:///var/run/docker.sock
+    collection_interval: 10s
+    metrics:
+      container.cpu.utilization: {enabled: true}
+      container.memory.usage.total: {enabled: true}
+      container.network.io.usage.rx_bytes: {enabled: true}
+      container.network.io.usage.tx_bytes: {enabled: true}
+  hostmetrics:
+    collection_interval: 10s
+    scrapers:
+      cpu: {metrics: {system.cpu.utilization: {enabled: true}}}
+      memory: {metrics: {system.memory.utilization: {enabled: true}}}
+      disk: {}
+      network: {}
+  filelog/containers:
+    include: [/var/lib/docker/containers/*/*.log]
+    start_at: end
+    operators:
+      - type: json_parser
+        timestamp: {parse_from: attributes.time, layout: "%Y-%m-%dT%H:%M:%S.%LZ"}
+      - type: move
+        from: attributes.log
+        to: body
+      - type: regex_parser
+        parse_from: attributes["log.file.path"]
+        regex: '/containers/(?P<container_id>[^/]+)/'
+      - type: move
+        from: attributes.container_id
+        to: resource["container.id"]
+
+processors:
+  batch: {}
+  resource/redis_brain:
+    attributes: [{key: service.name, value: brain-redis, action: upsert}]
+  resource/redis_gitlab:
+    attributes: [{key: service.name, value: gitlab-redis, action: upsert}]
+  resource/rabbitmq:
+    attributes: [{key: service.name, value: gitlab-rabbitmq, action: upsert}]
+  resource/host:
+    attributes: [{key: service.name, value: docker-host, action: upsert}]
+  resource/containers:
+    attributes: [{key: service.name, value: containers, action: upsert}]
+
+exporters:
+  otlp/openobserve:
+    endpoint: openobserve:5081
+    tls: {insecure: true}
+    auth: {authenticator: basicauth/openobserve}
+    headers:
+      organization: ${env:OPENOBSERVE_ORG}
+      stream-name: default
+
+service:
+  extensions: [health_check, basicauth/openobserve]
+  pipelines:
+    metrics/redis_brain: {receivers: [redis/brain], processors: [resource/redis_brain, batch], exporters: [otlp/openobserve]}
+    metrics/redis_gitlab: {receivers: [redis/gitlab], processors: [resource/redis_gitlab, batch], exporters: [otlp/openobserve]}
+    metrics/rabbitmq: {receivers: [rabbitmq], processors: [resource/rabbitmq, batch], exporters: [otlp/openobserve]}
+    metrics/host: {receivers: [docker_stats, hostmetrics], processors: [resource/host, batch], exporters: [otlp/openobserve]}
+    logs/containers: {receivers: [filelog/containers], processors: [resource/containers, batch], exporters: [otlp/openobserve]}
