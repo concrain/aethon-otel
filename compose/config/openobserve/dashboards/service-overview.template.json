@@ -1,25 +1,503 @@
 {
-  "version": 5,
-  "title": "__SERVICE__ overview",
-  "description": "one service: P99, P99.9, request rate, error rate from the traces stream",
-  "role": "",
-  "tabs": [{"tabId": "default", "name": "Default", "panels": [
-    {"id": "p99", "type": "line", "title": "P99 latency (ms)", "queryType": "sql",
-     "queries": [{"query": "SELECT histogram(_timestamp, '1m') AS t, approx_percentile_cont(duration, 0.99)/1000 AS p99_ms FROM default WHERE service_name = '__SERVICE__' GROUP BY t ORDER BY t",
-                  "fields": {"stream_type": "traces", "stream": "default", "x": [{"alias": "t", "column": "t", "label": "time"}], "y": [{"alias": "p99_ms", "column": "p99_ms", "label": "p99 ms"}], "filter": []}}],
-     "layout": {"x": 0, "y": 0, "w": 24, "h": 8, "i": 0}, "config": {"show_legends": true}},
-    {"id": "p999", "type": "line", "title": "P99.9 latency (ms)", "queryType": "sql",
-     "queries": [{"query": "SELECT histogram(_timestamp, '1m') AS t, approx_percentile_cont(duration, 0.999)/1000 AS p999_ms FROM default WHERE service_name = '__SERVICE__' GROUP BY t ORDER BY t",
-                  "fields": {"stream_type": "traces", "stream": "default", "x": [{"alias": "t", "column": "t", "label": "time"}], "y": [{"alias": "p999_ms", "column": "p999_ms", "label": "p99.9 ms"}], "filter": []}}],
-     "layout": {"x": 24, "y": 0, "w": 24, "h": 8, "i": 1}, "config": {"show_legends": true}},
-    {"id": "rate", "type": "line", "title": "spans / min", "queryType": "sql",
-     "queries": [{"query": "SELECT histogram(_timestamp, '1m') AS t, count(*) AS spans FROM default WHERE service_name = '__SERVICE__' GROUP BY t ORDER BY t",
-                  "fields": {"stream_type": "traces", "stream": "default", "x": [{"alias": "t", "column": "t", "label": "time"}], "y": [{"alias": "spans", "column": "spans", "label": "spans"}], "filter": []}}],
-     "layout": {"x": 0, "y": 8, "w": 24, "h": 8, "i": 2}, "config": {"show_legends": true}},
-    {"id": "errors", "type": "bar", "title": "error spans / min", "queryType": "sql",
-     "queries": [{"query": "SELECT histogram(_timestamp, '1m') AS t, count(*) AS errors FROM default WHERE service_name = '__SERVICE__' AND span_status = 'ERROR' GROUP BY t ORDER BY t",
-                  "fields": {"stream_type": "traces", "stream": "default", "x": [{"alias": "t", "column": "t", "label": "time"}], "y": [{"alias": "errors", "column": "errors", "label": "errors"}], "filter": []}}],
-     "layout": {"x": 24, "y": 8, "w": 24, "h": 8, "i": 3}, "config": {"show_legends": true}}
-  ]}],
-  "variables": {"list": []}
+ "version": 5,
+ "dashboardId": "__SERVICE__-overview",
+ "title": "__SERVICE__ overview",
+ "description": "one service: P99, P99.9, spans/min, error spans/min (traces stream)",
+ "role": "",
+ "owner": "",
+ "created": "2026-12-16T00:00:00Z",
+ "tabs": [
+  {
+   "tabId": "default",
+   "name": "Default",
+   "panels": [
+    {
+     "id": "p99",
+     "type": "line",
+     "title": "P99 latency (ms)",
+     "description": "",
+     "config": {
+      "show_legends": true,
+      "legends_position": null,
+      "unit": "ms",
+      "unit_custom": null,
+      "decimals": 2,
+      "top_results_others": false,
+      "axis_border_show": false,
+      "axis_width": null,
+      "label_option": {
+       "position": null,
+       "rotate": 0
+      },
+      "show_symbol": false,
+      "line_interpolation": "smooth",
+      "legend_width": {
+       "value": null,
+       "unit": "px"
+      },
+      "base_map": {
+       "type": "osm"
+      },
+      "map_type": {
+       "type": "world"
+      },
+      "map_view": {
+       "zoom": 1,
+       "lat": 0,
+       "lng": 0
+      },
+      "map_symbol_style": {
+       "size": "by Value",
+       "size_by_value": {
+        "min": 1,
+        "max": 100
+       },
+       "size_fixed": 2
+      },
+      "drilldown": [],
+      "mark_line": [],
+      "override_config": [],
+      "connect_nulls": false,
+      "no_value_replacement": "",
+      "wrap_table_cells": false,
+      "table_transpose": false,
+      "table_dynamic_columns": false,
+      "mappings": [],
+      "color": {
+       "mode": "palette-classic",
+       "fixedColor": [
+        "#53ca53"
+       ],
+       "seriesBy": "last"
+      },
+      "trellis": {
+       "layout": null,
+       "num_of_columns": 1,
+       "group_by_y_axis": false
+      }
+     },
+     "queryType": "sql",
+     "queries": [
+      {
+       "query": "SELECT histogram(_timestamp, '1m') AS t, approx_percentile_cont(duration, 0.99)/1000 AS p99_ms FROM default WHERE service_name = '__SERVICE__' AND operation_name != 'XREADGROUP' GROUP BY t ORDER BY t",
+       "customQuery": true,
+       "vrlFunctionQuery": "",
+       "fields": {
+        "stream": "default",
+        "stream_type": "traces",
+        "x": [
+         {
+          "label": "time",
+          "alias": "t",
+          "column": "t",
+          "color": null
+         }
+        ],
+        "y": [
+         {
+          "label": "p99 ms",
+          "alias": "p99_ms",
+          "column": "p99_ms",
+          "color": null
+         }
+        ],
+        "z": [],
+        "breakdown": [],
+        "filter": {
+         "filterType": "group",
+         "logicalOperator": "AND",
+         "conditions": []
+        }
+       },
+       "config": {
+        "promql_legend": "",
+        "layer_type": "scatter",
+        "weight_fixed": 1,
+        "limit": 0,
+        "min": 0,
+        "max": 100,
+        "time_shift": []
+       }
+      }
+     ],
+     "layout": {
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 8,
+      "i": 0
+     },
+     "htmlContent": "",
+     "markdownContent": ""
+    },
+    {
+     "id": "p999",
+     "type": "line",
+     "title": "P99.9 latency (ms)",
+     "description": "",
+     "config": {
+      "show_legends": true,
+      "legends_position": null,
+      "unit": "ms",
+      "unit_custom": null,
+      "decimals": 2,
+      "top_results_others": false,
+      "axis_border_show": false,
+      "axis_width": null,
+      "label_option": {
+       "position": null,
+       "rotate": 0
+      },
+      "show_symbol": false,
+      "line_interpolation": "smooth",
+      "legend_width": {
+       "value": null,
+       "unit": "px"
+      },
+      "base_map": {
+       "type": "osm"
+      },
+      "map_type": {
+       "type": "world"
+      },
+      "map_view": {
+       "zoom": 1,
+       "lat": 0,
+       "lng": 0
+      },
+      "map_symbol_style": {
+       "size": "by Value",
+       "size_by_value": {
+        "min": 1,
+        "max": 100
+       },
+       "size_fixed": 2
+      },
+      "drilldown": [],
+      "mark_line": [],
+      "override_config": [],
+      "connect_nulls": false,
+      "no_value_replacement": "",
+      "wrap_table_cells": false,
+      "table_transpose": false,
+      "table_dynamic_columns": false,
+      "mappings": [],
+      "color": {
+       "mode": "palette-classic",
+       "fixedColor": [
+        "#53ca53"
+       ],
+       "seriesBy": "last"
+      },
+      "trellis": {
+       "layout": null,
+       "num_of_columns": 1,
+       "group_by_y_axis": false
+      }
+     },
+     "queryType": "sql",
+     "queries": [
+      {
+       "query": "SELECT histogram(_timestamp, '1m') AS t, approx_percentile_cont(duration, 0.999)/1000 AS p999_ms FROM default WHERE service_name = '__SERVICE__' AND operation_name != 'XREADGROUP' GROUP BY t ORDER BY t",
+       "customQuery": true,
+       "vrlFunctionQuery": "",
+       "fields": {
+        "stream": "default",
+        "stream_type": "traces",
+        "x": [
+         {
+          "label": "time",
+          "alias": "t",
+          "column": "t",
+          "color": null
+         }
+        ],
+        "y": [
+         {
+          "label": "p99.9 ms",
+          "alias": "p999_ms",
+          "column": "p999_ms",
+          "color": null
+         }
+        ],
+        "z": [],
+        "breakdown": [],
+        "filter": {
+         "filterType": "group",
+         "logicalOperator": "AND",
+         "conditions": []
+        }
+       },
+       "config": {
+        "promql_legend": "",
+        "layer_type": "scatter",
+        "weight_fixed": 1,
+        "limit": 0,
+        "min": 0,
+        "max": 100,
+        "time_shift": []
+       }
+      }
+     ],
+     "layout": {
+      "x": 24,
+      "y": 0,
+      "w": 24,
+      "h": 8,
+      "i": 1
+     },
+     "htmlContent": "",
+     "markdownContent": ""
+    },
+    {
+     "id": "rate",
+     "type": "line",
+     "title": "spans / min",
+     "description": "",
+     "config": {
+      "show_legends": true,
+      "legends_position": null,
+      "unit": null,
+      "unit_custom": null,
+      "decimals": 2,
+      "top_results_others": false,
+      "axis_border_show": false,
+      "axis_width": null,
+      "label_option": {
+       "position": null,
+       "rotate": 0
+      },
+      "show_symbol": false,
+      "line_interpolation": "smooth",
+      "legend_width": {
+       "value": null,
+       "unit": "px"
+      },
+      "base_map": {
+       "type": "osm"
+      },
+      "map_type": {
+       "type": "world"
+      },
+      "map_view": {
+       "zoom": 1,
+       "lat": 0,
+       "lng": 0
+      },
+      "map_symbol_style": {
+       "size": "by Value",
+       "size_by_value": {
+        "min": 1,
+        "max": 100
+       },
+       "size_fixed": 2
+      },
+      "drilldown": [],
+      "mark_line": [],
+      "override_config": [],
+      "connect_nulls": false,
+      "no_value_replacement": "",
+      "wrap_table_cells": false,
+      "table_transpose": false,
+      "table_dynamic_columns": false,
+      "mappings": [],
+      "color": {
+       "mode": "palette-classic",
+       "fixedColor": [
+        "#53ca53"
+       ],
+       "seriesBy": "last"
+      },
+      "trellis": {
+       "layout": null,
+       "num_of_columns": 1,
+       "group_by_y_axis": false
+      }
+     },
+     "queryType": "sql",
+     "queries": [
+      {
+       "query": "SELECT histogram(_timestamp, '1m') AS t, count(*) AS spans FROM default WHERE service_name = '__SERVICE__' GROUP BY t ORDER BY t",
+       "customQuery": true,
+       "vrlFunctionQuery": "",
+       "fields": {
+        "stream": "default",
+        "stream_type": "traces",
+        "x": [
+         {
+          "label": "time",
+          "alias": "t",
+          "column": "t",
+          "color": null
+         }
+        ],
+        "y": [
+         {
+          "label": "spans",
+          "alias": "spans",
+          "column": "spans",
+          "color": null
+         }
+        ],
+        "z": [],
+        "breakdown": [],
+        "filter": {
+         "filterType": "group",
+         "logicalOperator": "AND",
+         "conditions": []
+        }
+       },
+       "config": {
+        "promql_legend": "",
+        "layer_type": "scatter",
+        "weight_fixed": 1,
+        "limit": 0,
+        "min": 0,
+        "max": 100,
+        "time_shift": []
+       }
+      }
+     ],
+     "layout": {
+      "x": 0,
+      "y": 8,
+      "w": 24,
+      "h": 8,
+      "i": 2
+     },
+     "htmlContent": "",
+     "markdownContent": ""
+    },
+    {
+     "id": "errors",
+     "type": "bar",
+     "title": "error spans / min",
+     "description": "",
+     "config": {
+      "show_legends": true,
+      "legends_position": null,
+      "unit": null,
+      "unit_custom": null,
+      "decimals": 2,
+      "top_results_others": false,
+      "axis_border_show": false,
+      "axis_width": null,
+      "label_option": {
+       "position": null,
+       "rotate": 0
+      },
+      "show_symbol": false,
+      "line_interpolation": "smooth",
+      "legend_width": {
+       "value": null,
+       "unit": "px"
+      },
+      "base_map": {
+       "type": "osm"
+      },
+      "map_type": {
+       "type": "world"
+      },
+      "map_view": {
+       "zoom": 1,
+       "lat": 0,
+       "lng": 0
+      },
+      "map_symbol_style": {
+       "size": "by Value",
+       "size_by_value": {
+        "min": 1,
+        "max": 100
+       },
+       "size_fixed": 2
+      },
+      "drilldown": [],
+      "mark_line": [],
+      "override_config": [],
+      "connect_nulls": false,
+      "no_value_replacement": "",
+      "wrap_table_cells": false,
+      "table_transpose": false,
+      "table_dynamic_columns": false,
+      "mappings": [],
+      "color": {
+       "mode": "palette-classic",
+       "fixedColor": [
+        "#53ca53"
+       ],
+       "seriesBy": "last"
+      },
+      "trellis": {
+       "layout": null,
+       "num_of_columns": 1,
+       "group_by_y_axis": false
+      }
+     },
+     "queryType": "sql",
+     "queries": [
+      {
+       "query": "SELECT histogram(_timestamp, '1m') AS t, count(*) AS errors FROM default WHERE service_name = '__SERVICE__' AND span_status = 'ERROR' GROUP BY t ORDER BY t",
+       "customQuery": true,
+       "vrlFunctionQuery": "",
+       "fields": {
+        "stream": "default",
+        "stream_type": "traces",
+        "x": [
+         {
+          "label": "time",
+          "alias": "t",
+          "column": "t",
+          "color": null
+         }
+        ],
+        "y": [
+         {
+          "label": "errors",
+          "alias": "errors",
+          "column": "errors",
+          "color": null
+         }
+        ],
+        "z": [],
+        "breakdown": [],
+        "filter": {
+         "filterType": "group",
+         "logicalOperator": "AND",
+         "conditions": []
+        }
+       },
+       "config": {
+        "promql_legend": "",
+        "layer_type": "scatter",
+        "weight_fixed": 1,
+        "limit": 0,
+        "min": 0,
+        "max": 100,
+        "time_shift": []
+       }
+      }
+     ],
+     "layout": {
+      "x": 24,
+      "y": 8,
+      "w": 24,
+      "h": 8,
+      "i": 3
+     },
+     "htmlContent": "",
+     "markdownContent": ""
+    }
+   ]
+  }
+ ],
+ "variables": {
+  "list": [],
+  "showDynamicFilters": true
+ },
+ "defaultDatetimeDuration": {
+  "type": "relative",
+  "relativeTimePeriod": "1h",
+  "startTime": null,
+  "endTime": null
+ }
 }

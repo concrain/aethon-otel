@@ -1,8 +1,11 @@
 {
  "version": 5,
+ "dashboardId": "logs",
  "title": "logs",
- "description": "log volume by service and level; errors with their trace_id",
+ "description": "log lines by level; errors by service",
  "role": "",
+ "owner": "",
+ "created": "2026-12-16T00:00:00Z",
  "tabs": [
   {
    "tabId": "default",
@@ -12,35 +15,115 @@
      "id": "volume",
      "type": "bar",
      "title": "log lines by level",
+     "description": "",
+     "config": {
+      "show_legends": true,
+      "legends_position": null,
+      "unit": null,
+      "unit_custom": null,
+      "decimals": 2,
+      "top_results_others": false,
+      "axis_border_show": false,
+      "axis_width": null,
+      "label_option": {
+       "position": null,
+       "rotate": 0
+      },
+      "show_symbol": false,
+      "line_interpolation": "smooth",
+      "legend_width": {
+       "value": null,
+       "unit": "px"
+      },
+      "base_map": {
+       "type": "osm"
+      },
+      "map_type": {
+       "type": "world"
+      },
+      "map_view": {
+       "zoom": 1,
+       "lat": 0,
+       "lng": 0
+      },
+      "map_symbol_style": {
+       "size": "by Value",
+       "size_by_value": {
+        "min": 1,
+        "max": 100
+       },
+       "size_fixed": 2
+      },
+      "drilldown": [],
+      "mark_line": [],
+      "override_config": [],
+      "connect_nulls": false,
+      "no_value_replacement": "",
+      "wrap_table_cells": false,
+      "table_transpose": false,
+      "table_dynamic_columns": false,
+      "mappings": [],
+      "color": {
+       "mode": "palette-classic",
+       "fixedColor": [
+        "#53ca53"
+       ],
+       "seriesBy": "last"
+      },
+      "trellis": {
+       "layout": null,
+       "num_of_columns": 1,
+       "group_by_y_axis": false
+      }
+     },
      "queryType": "sql",
      "queries": [
       {
        "query": "SELECT histogram(_timestamp, '5m') AS t, level, count(*) AS lines FROM default GROUP BY t, level ORDER BY t",
+       "customQuery": true,
+       "vrlFunctionQuery": "",
        "fields": {
-        "stream_type": "logs",
         "stream": "default",
+        "stream_type": "logs",
         "x": [
          {
+          "label": "time",
           "alias": "t",
           "column": "t",
-          "label": "time"
+          "color": null
          }
         ],
         "y": [
          {
+          "label": "lines",
           "alias": "lines",
           "column": "lines",
-          "label": "lines"
+          "color": null
          }
         ],
-        "filter": [],
+        "z": [],
         "breakdown": [
          {
+          "label": "level",
           "alias": "level",
           "column": "level",
-          "label": "level"
+          "color": null
          }
-        ]
+        ],
+        "filter": {
+         "filterType": "group",
+         "logicalOperator": "AND",
+         "conditions": []
+        }
+       },
+       "config": {
+        "promql_legend": "",
+        "layer_type": "scatter",
+        "weight_fixed": 1,
+        "limit": 0,
+        "min": 0,
+        "max": 100,
+        "time_shift": []
        }
       }
      ],
@@ -51,43 +134,122 @@
       "h": 8,
       "i": 0
      },
-     "config": {
-      "show_legends": true
-     }
+     "htmlContent": "",
+     "markdownContent": ""
     },
     {
      "id": "errors",
      "type": "bar",
      "title": "errors by service",
+     "description": "",
+     "config": {
+      "show_legends": true,
+      "legends_position": null,
+      "unit": null,
+      "unit_custom": null,
+      "decimals": 2,
+      "top_results_others": false,
+      "axis_border_show": false,
+      "axis_width": null,
+      "label_option": {
+       "position": null,
+       "rotate": 0
+      },
+      "show_symbol": false,
+      "line_interpolation": "smooth",
+      "legend_width": {
+       "value": null,
+       "unit": "px"
+      },
+      "base_map": {
+       "type": "osm"
+      },
+      "map_type": {
+       "type": "world"
+      },
+      "map_view": {
+       "zoom": 1,
+       "lat": 0,
+       "lng": 0
+      },
+      "map_symbol_style": {
+       "size": "by Value",
+       "size_by_value": {
+        "min": 1,
+        "max": 100
+       },
+       "size_fixed": 2
+      },
+      "drilldown": [],
+      "mark_line": [],
+      "override_config": [],
+      "connect_nulls": false,
+      "no_value_replacement": "",
+      "wrap_table_cells": false,
+      "table_transpose": false,
+      "table_dynamic_columns": false,
+      "mappings": [],
+      "color": {
+       "mode": "palette-classic",
+       "fixedColor": [
+        "#53ca53"
+       ],
+       "seriesBy": "last"
+      },
+      "trellis": {
+       "layout": null,
+       "num_of_columns": 1,
+       "group_by_y_axis": false
+      }
+     },
      "queryType": "sql",
      "queries": [
       {
        "query": "SELECT histogram(_timestamp, '5m') AS t, service, count(*) AS errors FROM default WHERE level = 'ERROR' GROUP BY t, service ORDER BY t",
+       "customQuery": true,
+       "vrlFunctionQuery": "",
        "fields": {
-        "stream_type": "logs",
         "stream": "default",
+        "stream_type": "logs",
         "x": [
          {
+          "label": "time",
           "alias": "t",
           "column": "t",
-          "label": "time"
+          "color": null
          }
         ],
         "y": [
          {
+          "label": "errors",
           "alias": "errors",
           "column": "errors",
-          "label": "errors"
+          "color": null
          }
         ],
+        "z": [],
         "breakdown": [
          {
+          "label": "service",
           "alias": "service",
           "column": "service",
-          "label": "service"
+          "color": null
          }
         ],
-        "filter": []
+        "filter": {
+         "filterType": "group",
+         "logicalOperator": "AND",
+         "conditions": []
+        }
+       },
+       "config": {
+        "promql_legend": "",
+        "layer_type": "scatter",
+        "weight_fixed": 1,
+        "limit": 0,
+        "min": 0,
+        "max": 100,
+        "time_shift": []
        }
       }
      ],
@@ -98,14 +260,20 @@
       "h": 8,
       "i": 1
      },
-     "config": {
-      "show_legends": true
-     }
+     "htmlContent": "",
+     "markdownContent": ""
     }
    ]
   }
  ],
  "variables": {
-  "list": []
+  "list": [],
+  "showDynamicFilters": true
+ },
+ "defaultDatetimeDuration": {
+  "type": "relative",
+  "relativeTimePeriod": "1h",
+  "startTime": null,
+  "endTime": null
  }
 }
