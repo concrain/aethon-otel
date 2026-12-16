@@ -1,0 +1,92 @@
+{
+ "version": 5,
+ "title": "logs",
+ "description": "log volume by service and level; errors with their trace_id",
+ "role": "",
+ "tabs": [
+  {
+   "tabId": "default",
+   "name": "Default",
+   "panels": [
+    {
+     "id": "volume",
+     "type": "bar",
+     "title": "log lines by level",
+     "queryType": "sql",
+     "queries": [
+      {
+       "query": "SELECT histogram(_timestamp, '5m') AS t, level, count(*) AS lines FROM default GROUP BY t, level ORDER BY t",
+       "fields": {
+        "stream_type": "logs",
+        "stream": "default",
+        "x": [
+         {
+          "alias": "t",
+          "column": "t",
+          "label": "time"
+         }
+        ],
+        "y": [
+         {
+          "alias": "lines",
+          "column": "lines",
+          "label": "lines"
+         }
+        ],
+        "filter": [],
+        "breakdown": [
+         {
+          "alias": "level",
+          "column": "level",
+          "label": "level"
+         }
+        ]
+       }
+      }
+     ],
+     "layout": {
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 8,
+      "i": 0
+     },
+     "config": {
+      "show_legends": true
+     }
+    },
+    {
+     "id": "errors",
+     "type": "table",
+     "title": "errors (service, message, trace_id)",
+     "queryType": "sql",
+     "queries": [
+      {
+       "query": "SELECT _timestamp, service, message, trace_id FROM default WHERE level = 'ERROR' ORDER BY _timestamp DESC LIMIT 200",
+       "fields": {
+        "stream_type": "logs",
+        "stream": "default",
+        "x": [],
+        "y": [],
+        "filter": []
+       }
+      }
+     ],
+     "layout": {
+      "x": 0,
+      "y": 8,
+      "w": 48,
+      "h": 8,
+      "i": 1
+     },
+     "config": {
+      "show_legends": true
+     }
+    }
+   ]
+  }
+ ],
+ "variables": {
+  "list": []
+ }
+}

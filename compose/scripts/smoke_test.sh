@@ -11,7 +11,7 @@ import logging, os, sys
 from aethon.otel import init_telemetry, shutdown_telemetry
 from opentelemetry import metrics, trace
 svc, marker, auth = os.environ["SMOKE_SERVICE"], os.environ["SMOKE_MARKER"], sys.stdin.read().strip()
-init_telemetry(svc, headers={"Authorization": f"Basic {auth}", "organization": "default", "stream-name": "default"})
+init_telemetry(svc, headers={"authorization": f"Basic {auth}", "organization": "default", "stream-name": "default"})
 with trace.get_tracer("smoke").start_as_current_span(marker):
     logging.getLogger("smoke").info(marker)
     metrics.get_meter("smoke").create_counter("smoke_total").add(1, {"marker": marker})

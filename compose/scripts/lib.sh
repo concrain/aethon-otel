@@ -12,9 +12,9 @@ OPENOBSERVE_ROOT_USER="$(_canon_id OPENOBSERVE_ROOT_USER)"; OO_ORG="$(_canon_id 
 oo() {  # METHOD PATH [JSON-BODY]
   local _pw; _pw="$(vault_get_secret secret/data/shared OPENOBSERVE_ROOT_PASSWORD)" || return 1
   if [ -n "${3:-}" ]; then
-    curl -sf -m 20 -u "${OPENOBSERVE_ROOT_USER}:${_pw}" -X "$1" -H 'Content-Type: application/json' -d "$3" "${OPENOBSERVE_URL}/api/${OO_ORG}/$2"
+    curl -sS --fail-with-body -m 20 -u "${OPENOBSERVE_ROOT_USER}:${_pw}" -X "$1" -H 'Content-Type: application/json' -d "$3" "${OPENOBSERVE_URL}/api/${OO_ORG}/$2"
   else
-    curl -sf -m 20 -u "${OPENOBSERVE_ROOT_USER}:${_pw}" -X "$1" "${OPENOBSERVE_URL}/api/${OO_ORG}/$2"
+    curl -sS --fail-with-body -m 20 -u "${OPENOBSERVE_ROOT_USER}:${_pw}" -X "$1" "${OPENOBSERVE_URL}/api/${OO_ORG}/$2"
   fi
 }
 oo_sql() {  # SQL [FROM-EPOCH-US TO-EPOCH-US] → the hits as JSON; OO_STREAM_TYPE=traces|logs|metrics (traces)

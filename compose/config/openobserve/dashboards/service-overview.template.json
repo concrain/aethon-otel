@@ -1,0 +1,25 @@
+{
+  "version": 5,
+  "title": "__SERVICE__ overview",
+  "description": "one service: P99, P99.9, request rate, error rate from the traces stream",
+  "role": "",
+  "tabs": [{"tabId": "default", "name": "Default", "panels": [
+    {"id": "p99", "type": "line", "title": "P99 latency (ms)", "queryType": "sql",
+     "queries": [{"query": "SELECT histogram(_timestamp, '1m') AS t, approx_percentile_cont(duration, 0.99)/1000 AS p99_ms FROM default WHERE service_name = '__SERVICE__' GROUP BY t ORDER BY t",
+                  "fields": {"stream_type": "traces", "stream": "default", "x": [{"alias": "t", "column": "t", "label": "time"}], "y": [{"alias": "p99_ms", "column": "p99_ms", "label": "p99 ms"}], "filter": []}}],
+     "layout": {"x": 0, "y": 0, "w": 24, "h": 8, "i": 0}, "config": {"show_legends": true}},
+    {"id": "p999", "type": "line", "title": "P99.9 latency (ms)", "queryType": "sql",
+     "queries": [{"query": "SELECT histogram(_timestamp, '1m') AS t, approx_percentile_cont(duration, 0.999)/1000 AS p999_ms FROM default WHERE service_name = '__SERVICE__' GROUP BY t ORDER BY t",
+                  "fields": {"stream_type": "traces", "stream": "default", "x": [{"alias": "t", "column": "t", "label": "time"}], "y": [{"alias": "p999_ms", "column": "p999_ms", "label": "p99.9 ms"}], "filter": []}}],
+     "layout": {"x": 24, "y": 0, "w": 24, "h": 8, "i": 1}, "config": {"show_legends": true}},
+    {"id": "rate", "type": "line", "title": "spans / min", "queryType": "sql",
+     "queries": [{"query": "SELECT histogram(_timestamp, '1m') AS t, count(*) AS spans FROM default WHERE service_name = '__SERVICE__' GROUP BY t ORDER BY t",
+                  "fields": {"stream_type": "traces", "stream": "default", "x": [{"alias": "t", "column": "t", "label": "time"}], "y": [{"alias": "spans", "column": "spans", "label": "spans"}], "filter": []}}],
+     "layout": {"x": 0, "y": 8, "w": 24, "h": 8, "i": 2}, "config": {"show_legends": true}},
+    {"id": "errors", "type": "bar", "title": "error spans / min", "queryType": "sql",
+     "queries": [{"query": "SELECT histogram(_timestamp, '1m') AS t, count(*) AS errors FROM default WHERE service_name = '__SERVICE__' AND span_status = 'ERROR' GROUP BY t ORDER BY t",
+                  "fields": {"stream_type": "traces", "stream": "default", "x": [{"alias": "t", "column": "t", "label": "time"}], "y": [{"alias": "errors", "column": "errors", "label": "errors"}], "filter": []}}],
+     "layout": {"x": 24, "y": 8, "w": 24, "h": 8, "i": 3}, "config": {"show_legends": true}}
+  ]}],
+  "variables": {"list": []}
+}
