@@ -4,7 +4,7 @@ type: infrastructure
 owner: god-node
 depends: []
 consumers: [infra/gitlab-pipeline, brain/gates]
-last-verified: 2026-12-16T17:10:07Z
+last-verified: 2026-12-16T19:21:49Z
 ---
 
 # infra/sidecar/otel/compose

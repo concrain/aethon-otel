@@ -6,11 +6,13 @@ _svc="${1:?usage: smoke_test.sh SERVICE}"
 _marker="smoke-$(now_epoch)"
 _pw="$(vault_get_secret secret/data/shared OPENOBSERVE_ROOT_PASSWORD)"
 _auth="$(printf '%s:%s' "$OPENOBSERVE_ROOT_USER" "$_pw" | base64)"
-printf '%s' "$_auth" | OTEL_EXPORTER_OTLP_ENDPOINT="$OTEL_EXPORTER_OTLP_ENDPOINT" SMOKE_SERVICE="$_svc" SMOKE_MARKER="$_marker" python3 - <<'PY'
+OTEL_EXPORTER_OTLP_ENDPOINT="$OTEL_EXPORTER_OTLP_ENDPOINT" SMOKE_SERVICE="$_svc" SMOKE_MARKER="$_marker" python3 - 3< <(printf '%s' "$_auth") <<'PY'
 import logging, os, sys
 from aethon.otel import init_telemetry, shutdown_telemetry
 from opentelemetry import metrics, trace
-svc, marker, auth = os.environ["SMOKE_SERVICE"], os.environ["SMOKE_MARKER"], sys.stdin.read().strip()
+svc, marker = os.environ["SMOKE_SERVICE"], os.environ["SMOKE_MARKER"]
+with os.fdopen(3) as fd3:  # the credential arrives on fd 3; stdin carries this script
+    auth = fd3.read().strip()
 init_telemetry(svc, headers={"authorization": f"Basic {auth}", "organization": "default", "stream-name": "default"})
 with trace.get_tracer("smoke").start_as_current_span(marker):
     logging.getLogger("smoke").info(marker)

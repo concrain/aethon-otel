@@ -4,7 +4,7 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 _dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../config/openobserve/dashboards" && pwd)"
 _services=("$@")
-[ ${#_services[@]} -gt 0 ] || mapfile -t _services < <(sed -n '/^otel_services:/,/^[^ ]/p' "$BRAIN_ROOT/lib/canonical.yaml" | sed -n 's/^  - //p')
+[ ${#_services[@]} -gt 0 ] || while IFS= read -r _s; do _services+=("$_s"); done < <(sed -n '/^otel_services:/,/^[^ ]/p' "$BRAIN_ROOT/lib/canonical.yaml" | sed -n 's/^  - //p')
 _existing="$(oo GET dashboards)"
 _upsert() {  # TITLE JSON
   local _id
