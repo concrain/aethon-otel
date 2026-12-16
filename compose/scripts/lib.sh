@@ -6,8 +6,7 @@ set +u; . "$BRAIN_ROOT/lib/env.sh"; set -u
 source "$BRAIN_ROOT/gates/lib/vault-secret.sh"
 source "$BRAIN_ROOT/lib/clock.sh"
 : "${OPENOBSERVE_URL:?OPENOBSERVE_URL (lib/env-topology.sh)}"
-: "${OPENOBSERVE_ROOT_USER:?OPENOBSERVE_ROOT_USER (lib/env-topology.sh)}"
-OO_ORG="${OPENOBSERVE_ORG:-default}"
+read -r OPENOBSERVE_ROOT_USER OO_ORG < <(python3 -c 'import yaml,sys; i=yaml.safe_load(open(sys.argv[1]))["identifiers"]; print(i["OPENOBSERVE_ROOT_USER"], i["OPENOBSERVE_ORG"])' "$BRAIN_ROOT/lib/canonical.yaml")
 oo() {  # METHOD PATH [JSON-BODY]
   local _pw; _pw="$(vault_get_secret secret/data/shared OPENOBSERVE_ROOT_PASSWORD)" || return 1
   if [ -n "${3:-}" ]; then

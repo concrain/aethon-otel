@@ -27,12 +27,7 @@ services:
       - "5081:5081"
     volumes:
       - openobserve_data:/data
-    healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:5080/healthz || wget -qO- http://localhost:5080/healthz"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 15s
+    x-health-url: "http://localhost:5080/healthz"
 
 volumes:
   openobserve_data:
