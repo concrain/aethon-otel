@@ -11,7 +11,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-def _init_log_export(service_name: str, endpoint: str) -> object | None:
+def _init_log_export(service_name: str, endpoint: str, headers: dict[str, str] | None = None) -> object | None:
     """Configure the global OTel LoggerProvider for OTLP export.
 
     Called by init_telemetry(). Not part of the public API.
@@ -37,7 +37,7 @@ def _init_log_export(service_name: str, endpoint: str) -> object | None:
 
         resource = Resource.create({"service.name": service_name})
         provider = LoggerProvider(resource=resource)
-        exporter = OTLPLogExporter(endpoint=endpoint, insecure=True)
+        exporter = OTLPLogExporter(endpoint=endpoint, insecure=True, headers=headers)
         provider.add_log_record_processor(BatchLogRecordProcessor(exporter))
         set_logger_provider(provider)
 

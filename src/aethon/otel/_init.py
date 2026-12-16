@@ -14,7 +14,7 @@ _initialized = False
 logger = logging.getLogger(__name__)
 
 
-def init_telemetry(service_name: str, *, level: int = logging.INFO) -> None:
+def init_telemetry(service_name: str, *, level: int = logging.INFO, headers: dict[str, str] | None = None) -> None:
     """Configure traces, logs, and metrics. Call once at service startup.
 
     - Traces: TracerProvider + BatchSpanProcessor + OTLPSpanExporter
@@ -52,17 +52,17 @@ def init_telemetry(service_name: str, *, level: int = logging.INFO) -> None:
     # 2. Traces
     from aethon.otel._trace import init_tracer
 
-    init_tracer(service_name)
+    init_tracer(service_name, headers=headers)
 
     # 3. OTLP log export (logs → collector → Elasticsearch)
     from aethon.otel._log_export import _init_log_export
 
-    _init_log_export(service_name, endpoint)
+    _init_log_export(service_name, endpoint, headers=headers)
 
     # 4. Metrics (metrics → collector → Prometheus)
     from aethon.otel._metric import _init_metrics
 
-    _init_metrics(service_name, endpoint)
+    _init_metrics(service_name, endpoint, headers=headers)
 
     _initialized = True
 

@@ -10,7 +10,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-def _init_metrics(service_name: str, endpoint: str) -> object | None:
+def _init_metrics(service_name: str, endpoint: str, headers: dict[str, str] | None = None) -> object | None:
     """Configure the global OTel MeterProvider.
 
     Called by init_telemetry(). Not part of the public API.
@@ -37,7 +37,7 @@ def _init_metrics(service_name: str, endpoint: str) -> object | None:
         from opentelemetry.sdk.resources import Resource
 
         resource = Resource.create({"service.name": service_name})
-        exporter = OTLPMetricExporter(endpoint=endpoint, insecure=True)
+        exporter = OTLPMetricExporter(endpoint=endpoint, insecure=True, headers=headers)
         reader = PeriodicExportingMetricReader(exporter, export_interval_millis=10_000)
         provider = MeterProvider(resource=resource, metric_readers=[reader])
         metrics.set_meter_provider(provider)

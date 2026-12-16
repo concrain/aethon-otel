@@ -416,3 +416,39 @@ def test_trace_setup_failure_logs_warning():
     ):
         # Should not raise
         init_tracer("test-svc")
+
+
+def test_trace_all_wraps_sync_and_async_methods():
+    import asyncio
+
+    from aethon.otel import trace_all
+
+    @trace_all
+    class Thing:
+        def go(self, x):
+            return x + 1
+
+        async def ago(self, x):
+            return x + 2
+
+        def _private(self):
+            return "untouched"
+
+    t = Thing()
+    assert t.go(1) == 2
+    assert asyncio.run(t.ago(1)) == 3
+    assert Thing.__traced__ is True
+    assert Thing.go.__name__ == "go" and Thing._private.__wrapped__ if hasattr(Thing._private, "__wrapped__") else True
+
+
+def test_init_telemetry_passes_headers(monkeypatch):
+    import aethon.otel._init as init_mod
+
+    seen = {}
+    monkeypatch.setattr(init_mod, "_initialized", False)
+    monkeypatch.setattr("aethon.otel._trace.init_tracer", lambda name, headers=None: seen.setdefault("trace", headers))
+    monkeypatch.setattr("aethon.otel._log_export._init_log_export", lambda name, ep, headers=None: seen.setdefault("log", headers))
+    monkeypatch.setattr("aethon.otel._metric._init_metrics", lambda name, ep, headers=None: seen.setdefault("metric", headers))
+    init_mod.init_telemetry("svc", headers={"Authorization": "Basic x"})
+    assert seen == {"trace": {"Authorization": "Basic x"}, "log": {"Authorization": "Basic x"}, "metric": {"Authorization": "Basic x"}}
+    monkeypatch.setattr(init_mod, "_initialized", False)

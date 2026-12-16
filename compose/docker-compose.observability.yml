@@ -1,236 +1,43 @@
-# aethon/infra/observability — plug-and-play observability module
-#
-# Consumer contract (observability-module/v1/schema.json):
-#   Required env vars:
-#     AETHON_OBSERVABILITY_DIR  — path to this repo (used in include: directive)
-#     OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
-#   Optional port overrides (defaults shown):
-#     GRAFANA_PORT=3000
-#     PROMETHEUS_PORT=9090
-#     CADVISOR_PORT=8888
-#     PORTAINER_PORT=9000
-#
-# Usage in consumer docker-compose.yml:
-#   include:
-#     - path: ${AETHON_OBSERVABILITY_DIR}/docker-compose.observability.yml
+# The observability service: OpenObserve takes OTLP traces, logs and metrics on :5081 (gRPC) and :5080 (HTTP, the UI, the API).
+# Root user: OPENOBSERVE_ROOT_USER (canonical) with OPENOBSERVE_ROOT_PASSWORD from the Vault projection (../vault/.env).
 
 name: gitlab-observability
 
 services:
-
-  # ── Log + search pipeline ──────────────────────────────────────────────────
-
-  gitlab-elasticsearch:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external/elasticsearch:8.15.3
-    container_name: gitlab-elasticsearch
+  openobserve:
+    image: registry.gitlab.com/concrain-system/aethon/infra/external/openobserve:v0.14.7
+    container_name: openobserve
     restart: unless-stopped
     networks:
       - aethon-net
     deploy:
       resources:
         limits:
-          cpus: "2.0"
+          cpus: "1.0"
+    env_file:
+      - ${AETHON_VAULT_DIR:-../../../vault}/.env
     environment:
-      discovery.type: single-node
-      xpack.security.enabled: "false"
-      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+      ZO_ROOT_USER_EMAIL: "${OPENOBSERVE_ROOT_USER:-root@aethon.local}"
+      ZO_ROOT_USER_PASSWORD: "${OPENOBSERVE_ROOT_PASSWORD}"
+      ZO_DATA_DIR: "/data"
+      ZO_COMPACT_DATA_RETENTION_DAYS: "14"
+      ZO_TELEMETRY: "false"
     ports:
-      - "9200:9200"
+      - "5080:5080"
+      - "5081:5081"
     volumes:
-      - elasticsearch_data:/usr/share/elasticsearch/data
+      - openobserve_data:/data
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9200/_cluster/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
-
-  gitlab-kibana:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external/kibana:8.15.3
-    container_name: gitlab-kibana
-    restart: unless-stopped
-    networks:
-      - aethon-net
-    deploy:
-      resources:
-        limits:
-          cpus: "0.5"
-    environment:
-      ELASTICSEARCH_HOSTS: "http://gitlab-elasticsearch:9200"
-    ports:
-      - "5601:5601"
-    depends_on:
-      gitlab-elasticsearch:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5601/api/status"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 60s
-
-  # ── Trace pipeline ───────────────────────────────────────────────────────
-
-  gitlab-jaeger:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external/jaeger:2.20.0
-    container_name: gitlab-jaeger
-    restart: unless-stopped
-    networks:
-      - aethon-net
-    deploy:
-      resources:
-        limits:
-          cpus: "0.5"
-    command: --config=/etc/jaeger/jaeger-config.yml
-    volumes:
-      - ${AETHON_OBSERVABILITY_DIR}/config/jaeger/jaeger-config.yml:/etc/jaeger/jaeger-config.yml:ro
-    ports:
-      - "16686:16686"   # Jaeger UI
-    healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:13133/"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-    depends_on:
-      gitlab-elasticsearch:
-        condition: service_healthy
-
-  gitlab-otel-collector:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external/otel-collector:0.159.0
-    container_name: gitlab-otel-collector
-    restart: unless-stopped
-    networks:
-      - aethon-net
-    deploy:
-      resources:
-        limits:
-          cpus: "0.5"
-    command: --config=/etc/otel-collector/otel-collector-config.yml
-    volumes:
-      - ${AETHON_OBSERVABILITY_DIR}/config/otel-collector/otel-collector-config.yml:/etc/otel-collector/otel-collector-config.yml:ro
-    ports:
-      - "4317:4317"   # OTLP gRPC
-      - "4318:4318"   # OTLP HTTP
-      - "8889:8889"   # Prometheus metrics export
-      - "13133:13133" # health_check extension
-    healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:13133/"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-    depends_on:
-      gitlab-jaeger:
-        condition: service_healthy
-      gitlab-elasticsearch:
-        condition: service_healthy
-
-  # ── Metrics + dashboards ─────────────────────────────────────────────────
-
-  gitlab-cadvisor:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external-images/cadvisor:v0.52.1
-    container_name: gitlab-cadvisor
-    restart: unless-stopped
-    networks:
-      - aethon-net
-    deploy:
-      resources:
-        limits:
-          cpus: "0.5"
-    privileged: true
-    ports:
-      - "${CADVISOR_PORT:-8888}:8080"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-      - /:/rootfs:ro
-      - /sys:/sys:ro
-      - /var/lib/docker:/var/lib/docker:ro
-    healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/healthz"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-
-  gitlab-prometheus:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external/prometheus:v2.53.0
-    container_name: gitlab-prometheus
-    restart: unless-stopped
-    networks:
-      - aethon-net
-    deploy:
-      resources:
-        limits:
-          cpus: "0.5"
-    command:
-      - "--config.file=/etc/prometheus/prometheus.yml"
-      - "--storage.tsdb.retention.time=3d"
-      - "--enable-feature=exemplar-storage"
-      - "--web.enable-admin-api"
-    ports:
-      - "${PROMETHEUS_PORT:-9090}:9090"
-    volumes:
-      - ${AETHON_OBSERVABILITY_DIR}/config/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - prometheus_data:/prometheus
-    depends_on:
-      - gitlab-cadvisor
-      - gitlab-otel-collector
-    healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:9090/-/healthy"]
+      test: ["CMD", "curl", "-f", "http://localhost:5080/healthz"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 15s
 
-  gitlab-grafana:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external/grafana:11.1.0
-    container_name: gitlab-grafana
-    restart: unless-stopped
-    networks:
-      - aethon-net
-    deploy:
-      resources:
-        limits:
-          cpus: "0.5"
-    ports:
-      - "${GRAFANA_PORT:-3000}:3000"
-    environment:
-      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD}"
-      GF_USERS_ALLOW_SIGN_UP: "false"
-      GF_FEATURE_TOGGLES_ENABLE: "traceToMetrics"
-      GF_AUTH_ANONYMOUS_ENABLED: "true"
-      GF_AUTH_ANONYMOUS_ORG_ROLE: "Admin"
-    volumes:
-      - grafana_data:/var/lib/grafana
-      - ${AETHON_OBSERVABILITY_DIR}/config/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ${AETHON_OBSERVABILITY_DIR}/config/grafana/dashboards:/var/lib/grafana/dashboards:ro
-    depends_on:
-      gitlab-prometheus:
-        condition: service_healthy
-      gitlab-elasticsearch:
-        condition: service_healthy
-      gitlab-jaeger:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 15s
-
+volumes:
+  openobserve_data:
+    name: openobserve_data
 
 networks:
   aethon-net:
-    external: true
-
-volumes:
-  elasticsearch_data:
-    name: elasticsearch_data
-    external: true
-  prometheus_data:
-    name: prometheus_data
-    external: true
-  grafana_data:
-    name: grafana_data
     external: true

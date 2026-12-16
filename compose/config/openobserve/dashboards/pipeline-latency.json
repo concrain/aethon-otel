@@ -1,0 +1,10 @@
+{
+  "title": "pipeline latency",
+  "description": "P50/P95/P99 per service from the traces stream",
+  "role": "",
+  "panels": [
+    {"id": "p99", "type": "line", "title": "P99 by service (ms)", "query": "SELECT histogram(_timestamp, '1m') AS t, service_name, approx_percentile_cont(duration, 0.99)/1000 AS p99_ms FROM default GROUP BY t, service_name ORDER BY t", "queryType": "sql", "fields": {"stream_type": "traces", "stream": "default", "x": ["t"], "y": ["p99_ms"], "filter": []}, "layout": {"x": 0, "y": 0, "w": 12, "h": 6, "i": 0}},
+    {"id": "errors", "type": "bar", "title": "error spans by service", "query": "SELECT histogram(_timestamp, '5m') AS t, service_name, count(*) AS errors FROM default WHERE span_status = 'ERROR' GROUP BY t, service_name ORDER BY t", "queryType": "sql", "fields": {"stream_type": "traces", "stream": "default", "x": ["t"], "y": ["errors"], "filter": []}, "layout": {"x": 0, "y": 6, "w": 12, "h": 6, "i": 1}}
+  ],
+  "variables": {"list": []}
+}

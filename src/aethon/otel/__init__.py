@@ -14,12 +14,14 @@ Public API:
 from aethon.otel._init import init_telemetry
 from aethon.otel._log import story_id_ctx
 from aethon.otel._shutdown import shutdown_telemetry
+from aethon.otel._trace import trace_all
 
 SCHEMA_VERSION = "otel-module/v1"
 
 __all__ = [
     "init_telemetry",
     "shutdown_telemetry",
+    "trace_all",
     "story_id_ctx",
     "SCHEMA_VERSION",
 ]
