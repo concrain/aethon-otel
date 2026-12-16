@@ -8,7 +8,7 @@ _services=("$@")
 _rc=0
 _upsert() {  # JSON (its dashboardId is the key)
   local _id _out; _id="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["dashboardId"])' "$1")"
-  if oo GET "dashboards/${_id}" >/dev/null 2>&1; then
+  if _out="$(oo GET "dashboards/${_id}" 2>&1)"; then
     _out="$(oo PUT "dashboards/${_id}" "$1" 2>&1)" && echo "  ✓ ${_id} updated" || { echo "  ✗ ${_id}: ${_out}"; _rc=1; }
   else
     _out="$(oo POST dashboards "$1" 2>&1)" && echo "  ✓ ${_id} created" || { echo "  ✗ ${_id}: ${_out}"; _rc=1; }
