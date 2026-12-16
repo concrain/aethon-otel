@@ -66,8 +66,30 @@
        "fields": {
         "stream_type": "logs",
         "stream": "default",
-        "x": [],
-        "y": [],
+        "x": [
+         {
+          "alias": "_timestamp",
+          "column": "_timestamp",
+          "label": "time"
+         }
+        ],
+        "y": [
+         {
+          "alias": "service",
+          "column": "service",
+          "label": "service"
+         },
+         {
+          "alias": "message",
+          "column": "message",
+          "label": "message"
+         },
+         {
+          "alias": "trace_id",
+          "column": "trace_id",
+          "label": "trace_id"
+         }
+        ],
         "filter": []
        }
       }
