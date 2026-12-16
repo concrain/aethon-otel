@@ -6,7 +6,9 @@ set +u; . "$BRAIN_ROOT/lib/env.sh"; set -u
 source "$BRAIN_ROOT/gates/lib/vault-secret.sh"
 source "$BRAIN_ROOT/lib/clock.sh"
 : "${OPENOBSERVE_URL:?OPENOBSERVE_URL (lib/env-topology.sh)}"
-read -r OPENOBSERVE_ROOT_USER OO_ORG < <(python3 -c 'import yaml,sys; i=yaml.safe_load(open(sys.argv[1]))["identifiers"]; print(i["OPENOBSERVE_ROOT_USER"], i["OPENOBSERVE_ORG"])' "$BRAIN_ROOT/lib/canonical.yaml")
+_canon_id() { sed -n "s/^  $1: *\"\{0,1\}\([^\"]*\)\"\{0,1\} *$/\1/p" "$BRAIN_ROOT/lib/canonical.yaml" | head -1; }
+OPENOBSERVE_ROOT_USER="$(_canon_id OPENOBSERVE_ROOT_USER)"; OO_ORG="$(_canon_id OPENOBSERVE_ORG)"
+: "${OPENOBSERVE_ROOT_USER:?OPENOBSERVE_ROOT_USER (lib/canonical.yaml identifiers)}" "${OO_ORG:?OPENOBSERVE_ORG (lib/canonical.yaml identifiers)}"
 oo() {  # METHOD PATH [JSON-BODY]
   local _pw; _pw="$(vault_get_secret secret/data/shared OPENOBSERVE_ROOT_PASSWORD)" || return 1
   if [ -n "${3:-}" ]; then

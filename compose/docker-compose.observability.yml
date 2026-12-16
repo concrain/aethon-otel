@@ -1,5 +1,5 @@
 # The observability service: OpenObserve takes OTLP traces, logs and metrics on :5081 (gRPC) and :5080 (HTTP, the UI, the API).
-# Root user: OPENOBSERVE_ROOT_USER (canonical) with OPENOBSERVE_ROOT_PASSWORD from the Vault projection (../vault/.env).
+# Root user: OPENOBSERVE_ROOT_USER (canonical) with OPENOBSERVE_ROOT_PASSWORD from the Vault projection, passed as `--env-file infra/vault/.env` by tools/docker/stack.sh.
 
 name: gitlab-observability
 
@@ -18,7 +18,7 @@ services:
       - ${AETHON_VAULT_DIR:-../../../vault}/.env
     environment:
       ZO_ROOT_USER_EMAIL: "${OPENOBSERVE_ROOT_USER:-root@aethon.local}"
-      ZO_ROOT_USER_PASSWORD: "${OPENOBSERVE_ROOT_PASSWORD}"
+      ZO_ROOT_USER_PASSWORD: "${OPENOBSERVE_ROOT_PASSWORD:?OPENOBSERVE_ROOT_PASSWORD must be set: compose --env-file infra/vault/.env (tools/docker/stack.sh up observability)}"
       ZO_DATA_DIR: "/data"
       ZO_COMPACT_DATA_RETENTION_DAYS: "14"
       ZO_TELEMETRY: "false"
