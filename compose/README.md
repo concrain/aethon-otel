@@ -17,7 +17,7 @@ The observability service: OpenObserve, one binary for traces, logs and metrics 
 | `scripts/lib.sh` | `oo METHOD PATH [json]`, `oo_sql SQL` (traces by default; `OO_STREAM_TYPE=logs\|metrics`) from the host; the password comes from Vault at the call |
 | `scripts/verify_stack.sh` | healthy, the root user reads, OTLP gRPC open |
 | `scripts/smoke_test.sh SERVICE` | one span, one log line, one metric as SERVICE; each found |
-| `scripts/setup_openobserve.sh [SERVICE…]` | the shared dashboards (`config/openobserve/dashboards/*.json`) and one `<service> overview` per service (the template; canonical `otel_services` by default) exist, by title |
+| `scripts/setup_openobserve.sh` | every dashboard from `config/openobserve/dashboards.py` (`aethon` at 1000 ft; `<service> overview` at 100 ft for each canonical `otel_services` entry), validated against `sidecar/schemas/openobserve-dashboard/v5`, exists once, by title |
 | `scripts/open-dashboards.sh` | the UI in the browser |
 
 Every service sends through `aethon.otel.init_telemetry(name, headers=…)` with `Authorization: Basic root:password` read from Vault by the service (`aethon.pipeline.otlp_headers()`); `aethon.otel.trace_all(cls)` gives every public method a span `Class.method`; `aethon_chassis.TRACED` lists the hop classes traced at import.

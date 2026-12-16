@@ -1,22 +1,32 @@
 #!/usr/bin/env bash
-# setup_openobserve.sh [SERVICE…]: the shared dashboards (config/openobserve/dashboards/*.json) and one "<service> overview" per service (the template; canonical otel_services when none given) exist in OpenObserve, created or updated by dashboardId; every failure printed, exit 1 if any.
+# setup_openobserve.sh: every dashboard from config/openobserve/dashboards.py (validated against sidecar/schemas/openobserve-dashboard/v5 first) exists once in OpenObserve, matched by title: duplicates deleted, the one updated, the missing created; every failure printed, exit 1 if any.
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
-_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../config/openobserve/dashboards" && pwd)"
-_services=("$@")
-[ ${#_services[@]} -gt 0 ] || while IFS= read -r _s; do _services+=("$_s"); done < <(sed -n '/^otel_services:/,/^[^ ]/p' "$BRAIN_ROOT/lib/canonical.yaml" | sed -n 's/^  - //p')
+_gen="$(cd "$(dirname "${BASH_SOURCE[0]}")/../config/openobserve" && pwd)/dashboards.py"
+_py="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/.pixi/envs/default/bin/python"
+"$_py" "$_gen" validate || exit 1
+_existing="$(oo GET dashboards)" || exit 1
 _rc=0
-_upsert() {  # JSON (its dashboardId is the key)
-  local _id _out; _id="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["dashboardId"])' "$1")"
-  if _out="$(oo GET "dashboards/${_id}" 2>&1)"; then
-    _out="$(oo PUT "dashboards/${_id}" "$1" 2>&1)" && echo "  ✓ ${_id} updated" || { echo "  ✗ ${_id}: ${_out}"; _rc=1; }
-  else
-    _out="$(oo POST dashboards "$1" 2>&1)" && echo "  ✓ ${_id} created" || { echo "  ✗ ${_id}: ${_out}"; _rc=1; }
-  fi
+_ids_for() {  # TITLE → every dashboardId with that title, oldest first
+  echo "$_existing" | "$_py" -c '
+import json, sys
+t = sys.argv[1]
+def get(d, k):
+    for v in ("v5", "v4", "v3", "v2", "v1"):
+        if isinstance(d.get(v), dict) and d[v].get(k) is not None: return d[v][k]
+    return d.get(k)
+ds = [d for d in json.load(sys.stdin).get("dashboards", []) if get(d, "title") == t]
+ds.sort(key=lambda d: str(get(d, "created") or ""))
+print("\n".join(str(get(d, "dashboardId")) for d in ds))' "$1"
 }
-for _f in "$_dir"/*.json; do
-  case "$_f" in *.template.json) continue;; esac
-  _upsert "$(cat "$_f")"
-done
-for _svc in "${_services[@]}"; do _upsert "$(sed "s/__SERVICE__/${_svc}/g" "$_dir/service-overview.template.json")"; done
+while IFS= read -r _title; do
+  _json="$("$_py" "$_gen" render "$_title")"
+  _ids=(); while IFS= read -r _i; do [ -n "$_i" ] && _ids+=("$_i"); done < <(_ids_for "$_title")
+  for _dup in "${_ids[@]:1}"; do _out="$(oo DELETE "dashboards/${_dup}" 2>&1)" && echo "  ✓ ${_title}: duplicate ${_dup} deleted" || { echo "  ✗ ${_title}: duplicate ${_dup}: ${_out}"; _rc=1; }; done
+  if [ ${#_ids[@]} -gt 0 ]; then
+    _out="$(oo PUT "dashboards/${_ids[0]}" "$_json" 2>&1)" && echo "  ✓ ${_title} updated" || { echo "  ✗ ${_title}: ${_out}"; _rc=1; }
+  else
+    _out="$(oo POST dashboards "$_json" 2>&1)" && echo "  ✓ ${_title} created" || { echo "  ✗ ${_title}: ${_out}"; _rc=1; }
+  fi
+done < <("$_py" "$_gen" list)
 exit $_rc

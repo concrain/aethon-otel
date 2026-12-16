@@ -10,6 +10,14 @@ import logging
 logger = logging.getLogger(__name__)
 
 
+USAGE_METRICS = {  # the usage every service reports: its CPU, its memory, the host's bytes over the wire
+    "process.runtime.cpu.time": ["user", "system"],
+    "process.runtime.memory": ["rss", "vms"],
+    "process.runtime.thread_count": None,
+    "system.network.io": ["transmit", "receive"],
+}
+
+
 def _init_metrics(service_name: str, endpoint: str, headers: dict[str, str] | None = None) -> object | None:
     """Configure the global OTel MeterProvider.
 
@@ -41,6 +49,9 @@ def _init_metrics(service_name: str, endpoint: str, headers: dict[str, str] | No
         reader = PeriodicExportingMetricReader(exporter, export_interval_millis=10_000)
         provider = MeterProvider(resource=resource, metric_readers=[reader])
         metrics.set_meter_provider(provider)
+        from opentelemetry.instrumentation.system_metrics import SystemMetricsInstrumentor
+
+        SystemMetricsInstrumentor(config=USAGE_METRICS).instrument(meter_provider=provider)
         logger.info(
             "OTel metrics configured service=%r endpoint=%r",
             service_name,
