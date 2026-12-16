@@ -5,7 +5,7 @@ name: gitlab-observability
 
 services:
   openobserve:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external/openobserve:v0.14.7
+    image: registry.gitlab.com/concrain-system/aethon/infra/external-images/openobserve:v0.14.7
     container_name: openobserve
     restart: unless-stopped
     networks:
