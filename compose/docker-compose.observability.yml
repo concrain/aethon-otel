@@ -28,7 +28,7 @@ services:
     volumes:
       - openobserve_data:/data
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5080/healthz"]
+      test: ["CMD-SHELL", "curl -sf http://localhost:5080/healthz || wget -qO- http://localhost:5080/healthz"]
       interval: 10s
       timeout: 5s
       retries: 5
