@@ -57,37 +57,34 @@
     },
     {
      "id": "errors",
-     "type": "table",
-     "title": "errors (service, message, trace_id)",
+     "type": "bar",
+     "title": "errors by service",
      "queryType": "sql",
      "queries": [
       {
-       "query": "SELECT _timestamp, service, message, trace_id FROM default WHERE level = 'ERROR' ORDER BY _timestamp DESC LIMIT 200",
+       "query": "SELECT histogram(_timestamp, '5m') AS t, service, count(*) AS errors FROM default WHERE level = 'ERROR' GROUP BY t, service ORDER BY t",
        "fields": {
         "stream_type": "logs",
         "stream": "default",
         "x": [
          {
-          "alias": "_timestamp",
-          "column": "_timestamp",
+          "alias": "t",
+          "column": "t",
           "label": "time"
          }
         ],
         "y": [
          {
+          "alias": "errors",
+          "column": "errors",
+          "label": "errors"
+         }
+        ],
+        "breakdown": [
+         {
           "alias": "service",
           "column": "service",
           "label": "service"
-         },
-         {
-          "alias": "message",
-          "column": "message",
-          "label": "message"
-         },
-         {
-          "alias": "trace_id",
-          "column": "trace_id",
-          "label": "trace_id"
          }
         ],
         "filter": []
