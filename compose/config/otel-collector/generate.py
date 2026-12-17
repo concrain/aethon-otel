@@ -14,9 +14,9 @@ OUT = HERE / "config.yaml"
 
 KINDS = {  # kind → the receiver block (endpoint filled in), the metric that proves it is scraping
     "redis": {"receiver": lambda e: {"endpoint": e, "collection_interval": "10s"}, "signature": "redis_uptime"},
-    "rabbitmq": {"receiver": lambda e: {"endpoint": e, "username": "aethon", "password": "${env:RABBITMQ_PASSWORD}", "collection_interval": "10s"}, "signature": "rabbitmq_message_current"},
+    "rabbitmq": {"receiver": lambda e: {"endpoint": e, "username": "aethon", "password": "${env:RABBITMQ_PASSWORD}", "collection_interval": "10s", "metrics": {"rabbitmq.node.mem_used": {"enabled": True}, "rabbitmq.node.disk_free": {"enabled": True}, "rabbitmq.node.fd_used": {"enabled": True}}}, "signature": "rabbitmq_node_mem_used"},
     "postgresql": {"receiver": lambda e: {"endpoint": e, "username": "aethon", "password": "${env:POSTGRES_PASSWORD}", "tls": {"insecure": True}, "collection_interval": "10s"}, "signature": "postgresql_backends"},
-    "docker": {"receiver": lambda e: {"endpoint": e, "api_version": "1.44", "collection_interval": "10s", "metrics": {"container.cpu.utilization": {"enabled": True}, "container.memory.usage.total": {"enabled": True}, "container.network.io.usage.rx_bytes": {"enabled": True}, "container.network.io.usage.tx_bytes": {"enabled": True}}}, "signature": "container_cpu_utilization"},
+    "docker": {"receiver": lambda e: {"endpoint": e, "api_version": "1.44", "collection_interval": "10s", "timeout": "20s", "metrics": {"container.cpu.utilization": {"enabled": True}, "container.memory.usage.total": {"enabled": True}, "container.network.io.usage.rx_bytes": {"enabled": True}, "container.network.io.usage.tx_bytes": {"enabled": True}}}, "signature": "container_cpu_utilization"},
 }
 RECEIVER_TYPE = {"docker": "docker_stats"}
 

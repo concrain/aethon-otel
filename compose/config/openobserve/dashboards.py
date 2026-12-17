@@ -69,7 +69,7 @@ def service(name: str) -> dict:
 
 INFRA_PANELS = {  # kind → the panels one entry of that kind gets (its name is the service_name the collector stamps on it)
     "redis": lambda n: [("mem", "memory used", f"redis_memory_used{{service_name='{n}'}}", "bytes"), ("ops", "commands / s", f"rate(redis_commands_processed{{service_name='{n}'}}[5m])", None), ("clients", "clients", f"redis_clients_connected{{service_name='{n}'}}", None)],
-    "rabbitmq": lambda n: [("depth", "messages by state", f"sum by (state) (rabbitmq_message_current{{service_name='{n}'}})", None), ("pub", "published / s", f"rate(rabbitmq_message_published{{service_name='{n}'}}[5m])", None), ("ack", "acknowledged / s", f"rate(rabbitmq_message_acknowledged{{service_name='{n}'}}[5m])", None)],
+    "rabbitmq": lambda n: [("mem", "node memory used", f"rabbitmq_node_mem_used{{service_name='{n}'}}", "bytes"), ("depth", "messages by state (per queue)", f"sum by (state) (rabbitmq_message_current{{service_name='{n}'}})", None), ("pub", "published / s", f"rate(rabbitmq_message_published{{service_name='{n}'}}[5m])", None)],
     "postgresql": lambda n: [("backends", "backends", f"postgresql_backends{{service_name='{n}'}}", None), ("commits", "commits / s", f"rate(postgresql_commits{{service_name='{n}'}}[5m])", None), ("size", "database size", f"postgresql_db_size{{service_name='{n}'}}", "bytes")],
     "docker": lambda n: [("cpu", "container CPU (%)", "container_cpu_utilization", None), ("mem", "container memory", "container_memory_usage_total", "bytes"), ("net", "container network rx bytes / s", "rate(container_network_io_usage_rx_bytes[5m])", "bytes")],
 }
