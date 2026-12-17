@@ -31,7 +31,7 @@ def render() -> str:
         "filelog/containers": {"include": ["/var/lib/docker/containers/*/*.log"], "start_at": "end", "operators": [
             {"type": "json_parser", "timestamp": {"parse_from": "attributes.time", "layout": "%Y-%m-%dT%H:%M:%S.%LZ"}},
             {"type": "move", "from": "attributes.log", "to": "body"},
-            {"type": "regex_parser", "parse_from": 'attributes["log.file.path"]', "regex": "/containers/(?P<container_id>[^/]+)/"},
+            {"type": "regex_parser", "parse_from": 'attributes["log.file.name"]', "regex": "^(?P<container_id>[0-9a-f]{12})"},
             {"type": "move", "from": "attributes.container_id", "to": 'resource["container.id"]'},
         ]},
     }

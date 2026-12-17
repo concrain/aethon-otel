@@ -43,7 +43,7 @@ WORK = "operation_name != 'XREADGROUP'"
 
 
 def system() -> dict:
-    return board("aethon", "the system at 1000 ft: latency first, then errors, throughput, logs, usage per service; the Infrastructure tab: Redis, RabbitMQ, the containers, the host", [
+    return board("aethon", "1000 ft: every service, and the infrastructure under them", [
         sql(0, "p99", "line", "P99 latency by service (ms)", f"SELECT histogram(_timestamp, '1m') AS t, service_name, approx_percentile_cont(duration, 0.99)/1000 AS p99_ms FROM default WHERE {WORK} GROUP BY t, service_name ORDER BY t", "traces", [("p99_ms", "p99 ms")], "service_name", x=0, yy=0, unit="ms"),
         sql(1, "errors", "bar", "error spans by service", "SELECT histogram(_timestamp, '5m') AS t, service_name, count(*) AS errors FROM default WHERE span_status = 'ERROR' GROUP BY t, service_name ORDER BY t", "traces", [("errors", "errors")], "service_name", x=24, yy=0),
         sql(2, "rate", "line", "spans / min by service", f"SELECT histogram(_timestamp, '1m') AS t, service_name, count(*) AS spans FROM default WHERE {WORK} GROUP BY t, service_name ORDER BY t", "traces", [("spans", "spans")], "service_name", x=0, yy=8),
@@ -56,7 +56,7 @@ def system() -> dict:
 
 def service(name: str) -> dict:
     me = f"service_name = '{name}'"
-    return board(f"{name} overview", f"{name} at 100 ft: latency, errors, throughput, its log errors, its usage", [
+    return board(f"{name} overview", f"100 ft: {name}", [
         sql(0, "p99", "line", "P99 / P99.9 latency (ms)", f"SELECT histogram(_timestamp, '1m') AS t, approx_percentile_cont(duration, 0.99)/1000 AS p99_ms, approx_percentile_cont(duration, 0.999)/1000 AS p999_ms FROM default WHERE {me} AND {WORK} GROUP BY t ORDER BY t", "traces", [("p99_ms", "p99 ms"), ("p999_ms", "p99.9 ms")], x=0, yy=0, unit="ms"),
         sql(1, "slowest", "bar", "slowest operations, P99 (ms)", f"SELECT operation_name AS t, approx_percentile_cont(duration, 0.99)/1000 AS p99_ms FROM default WHERE {me} AND {WORK} GROUP BY operation_name ORDER BY p99_ms DESC LIMIT 12", "traces", [("p99_ms", "p99 ms")], x=24, yy=0, unit="ms"),
         sql(2, "errors", "bar", "error spans / min", f"SELECT histogram(_timestamp, '1m') AS t, count(*) AS errors FROM default WHERE {me} AND span_status = 'ERROR' GROUP BY t ORDER BY t", "traces", [("errors", "errors")], x=0, yy=8),

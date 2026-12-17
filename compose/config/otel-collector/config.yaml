@@ -33,8 +33,8 @@ receivers:
       from: attributes.log
       to: body
     - type: regex_parser
-      parse_from: attributes["log.file.path"]
-      regex: /containers/(?P<container_id>[^/]+)/
+      parse_from: attributes["log.file.name"]
+      regex: ^(?P<container_id>[0-9a-f]{12})
     - type: move
       from: attributes.container_id
       to: resource["container.id"]
