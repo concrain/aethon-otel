@@ -51,17 +51,7 @@ def system() -> dict:
         promql(4, "cpu", "CPU by service (cores)", "sum by (service_name) (rate(process_runtime_cpython_cpu_time[5m]))", "{service_name}", x=0, yy=16),
         promql(5, "mem", "memory by service (rss)", "sum by (service_name) (process_runtime_cpython_memory{type='rss'})", "{service_name}", x=16, yy=16, unit="bytes"),
         promql(6, "net", "bytes over the wire (host, per direction)", "sum by (direction) (rate(system_network_io[5m]))", "{direction}", x=32, yy=16, unit="bytes"),
-    ], ("Infrastructure", [
-        promql(0, "redis_mem", "Redis memory used", "redis_memory_used", "{service_name}", x=0, yy=0, unit="bytes"),
-        promql(1, "redis_ops", "Redis commands / s", "sum by (service_name) (rate(redis_commands_processed[5m]))", "{service_name}", x=16, yy=0),
-        promql(2, "redis_clients", "Redis clients", "redis_clients_connected", "{service_name}", x=32, yy=0),
-        promql(3, "rmq_depth", "RabbitMQ messages by state", "sum by (state) (rabbitmq_message_current)", "{state}", x=0, yy=8),
-        promql(4, "rmq_rate", "RabbitMQ published / s", "rate(rabbitmq_message_published[5m])", "published", x=16, yy=8),
-        promql(5, "ctr_cpu", "container CPU (%)", "container_cpu_utilization", "{container_name}", x=32, yy=8),
-        promql(6, "ctr_mem", "container memory", "container_memory_usage_total", "{container_name}", x=0, yy=16, unit="bytes"),
-        promql(7, "host_cpu", "host CPU utilization", "avg by (state) (system_cpu_utilization)", "{state}", x=16, yy=16),
-        sql(8, "ctr_logs", "bar", "container log lines with 'error' / 5 min", "SELECT histogram(_timestamp, '5m') AS t, container_id, count(*) AS lines FROM default WHERE service_name = 'containers' AND match_all('error') GROUP BY t, container_id ORDER BY t", "logs", [("lines", "lines")], "container_id", x=32, yy=16, w=16),
-    ]))
+    ], ("Infrastructure", infra_panels()))
 
 
 def service(name: str) -> dict:
@@ -75,6 +65,32 @@ def service(name: str) -> dict:
         promql(5, "cpu", "CPU (cores)", f"sum(rate(process_runtime_cpython_cpu_time{{service_name='{name}'}}[5m]))", "cpu", x=24, yy=16, w=12),
         promql(6, "mem", "memory (rss)", f"process_runtime_cpython_memory{{service_name='{name}', type='rss'}}", "rss", x=36, yy=16, w=12, unit="bytes"),
     ])
+
+
+INFRA_PANELS = {  # kind → the panels one entry of that kind gets (its name is the service_name the collector stamps on it)
+    "redis": lambda n: [("mem", "memory used", f"redis_memory_used{{service_name='{n}'}}", "bytes"), ("ops", "commands / s", f"rate(redis_commands_processed{{service_name='{n}'}}[5m])", None), ("clients", "clients", f"redis_clients_connected{{service_name='{n}'}}", None)],
+    "rabbitmq": lambda n: [("depth", "messages by state", f"sum by (state) (rabbitmq_message_current{{service_name='{n}'}})", None), ("pub", "published / s", f"rate(rabbitmq_message_published{{service_name='{n}'}}[5m])", None), ("ack", "acknowledged / s", f"rate(rabbitmq_message_acknowledged{{service_name='{n}'}}[5m])", None)],
+    "postgresql": lambda n: [("backends", "backends", f"postgresql_backends{{service_name='{n}'}}", None), ("commits", "commits / s", f"rate(postgresql_commits{{service_name='{n}'}}[5m])", None), ("size", "database size", f"postgresql_db_size{{service_name='{n}'}}", "bytes")],
+    "docker": lambda n: [("cpu", "container CPU (%)", "container_cpu_utilization", None), ("mem", "container memory", "container_memory_usage_total", "bytes"), ("net", "container network rx bytes / s", "rate(container_network_io_usage_rx_bytes[5m])", "bytes")],
+}
+INFRA_LEGEND = {"redis": "{service_name}", "rabbitmq": "{state}", "postgresql": "{service_name}", "docker": "{container_name}"}
+
+
+def infra() -> list[dict]:
+    return list(yaml.safe_load(CANONICAL.read_text()).get("otel_infra", []))
+
+
+def infra_panels() -> list[dict]:
+    panels = []
+    row = 0
+    for e in infra():
+        for col, (pid, title, query, unit) in enumerate(INFRA_PANELS[e["kind"]](e["name"])):
+            panels.append(promql(len(panels), f"{e['name']}-{pid}", f"{e['name']}: {title}", query, INFRA_LEGEND[e["kind"]], x=col * 16, yy=row * 8, unit=unit))
+        row += 1
+    panels.append(promql(len(panels), "host-cpu", "host: CPU utilization", "avg by (state) (system_cpu_utilization)", "{state}", x=0, yy=row * 8))
+    panels.append(promql(len(panels), "host-mem", "host: memory utilization", "avg by (state) (system_memory_utilization)", "{state}", x=16, yy=row * 8))
+    panels.append(sql(len(panels), "ctr-logs", "bar", "container log lines with 'error' / 5 min", "SELECT histogram(_timestamp, '5m') AS t, container_id, count(*) AS lines FROM default WHERE service_name = 'containers' AND match_all('error') GROUP BY t, container_id ORDER BY t", "logs", [("lines", "lines")], "container_id", x=32, yy=row * 8, w=16))
+    return panels
 
 
 def services() -> list[str]:

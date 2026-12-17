@@ -17,6 +17,7 @@ The observability service: OpenObserve, one binary for traces, logs and metrics 
 | `scripts/lib.sh` | `oo METHOD PATH [json]`, `oo_sql SQL` (traces by default; `OO_STREAM_TYPE=logs\|metrics`) from the host; the password comes from Vault at the call |
 | `scripts/verify_stack.sh` | healthy, the root user reads, OTLP gRPC open |
 | `scripts/smoke_test.sh SERVICE` | one span, one log line, one metric as SERVICE; each found |
+| `config/otel-collector/generate.py [--check]` | `otel-collector/config.yaml` from canonical `otel_infra`: one receiver per entry by its kind (`KINDS`: redis, rabbitmq, postgresql, docker); the Infrastructure panels and the trace check's presence test come from the same entries |
 | `scripts/setup_openobserve.sh` | every dashboard from `config/openobserve/dashboards.py` (`aethon` at 1000 ft; `<service> overview` at 100 ft for each canonical `otel_services` entry), validated against `sidecar/schemas/openobserve-dashboard/v5`, exists once, by title |
 | `scripts/open-dashboards.sh` | the UI in the browser |
 
