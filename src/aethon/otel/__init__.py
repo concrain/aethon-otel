@@ -1,7 +1,7 @@
 """
 aethon-otel-python — unified telemetry init.
 
-Implements: observability-module/v2 (infra/schemas)
+Implements: observability-module/v2 (infra/sidecar/schemas)
 ADR: ADR-036, ADR-023
 
 Public API:
