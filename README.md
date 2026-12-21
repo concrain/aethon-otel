@@ -4,7 +4,7 @@ type: library
 owner: god-node
 consumers: [infra/sidecar/chassis, infra/gitlab-pipeline]
 related: [brain:rule:otel-service-onboarding, brain:rule:logging-standard]
-last-verified: 2026-12-17T01:41:09Z
+last-verified: 2026-12-21T05:35:54Z
 ---
 
 # aethon-otel-python
@@ -135,7 +135,7 @@ safe: each provider shutdown is individually wrapped.
 
 | Env var | Required | Description |
 |---------|----------|-------------|
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | No | OTLP gRPC endpoint. Set to `http://otel-collector:4317` in Docker Compose. If unset, OTLP export is disabled (§17 stdout logging still active). |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | No | OTLP gRPC endpoint. Set to `http://gitlab-otel-collector:4317` in Docker Compose. If unset, OTLP export is disabled (§17 stdout logging still active). |
 
 ---
 
