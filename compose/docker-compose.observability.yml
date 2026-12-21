@@ -4,9 +4,9 @@
 name: gitlab-observability
 
 services:
-  openobserve:
+  gitlab-openobserve:
     image: registry.gitlab.com/concrain-system/aethon/infra/external-images/openobserve:v0.14.7
-    container_name: openobserve
+    container_name: gitlab-openobserve
     restart: unless-stopped
     networks:
       - aethon-net
@@ -29,9 +29,9 @@ services:
       - openobserve_data:/data
     x-health-url: "http://localhost:5080/healthz"
 
-  otel-collector:
+  gitlab-otel-collector:
     image: registry.gitlab.com/concrain-system/aethon/infra/external-images/opentelemetry-collector-contrib:0.138.0
-    container_name: otel-collector
+    container_name: gitlab-otel-collector
     restart: unless-stopped
     user: "0:0"
     networks:
@@ -55,7 +55,7 @@ services:
     ports:
       - "13133:13133"
     depends_on:
-      - openobserve
+      - gitlab-openobserve
     x-health-url: "http://localhost:13133"
 
 volumes:

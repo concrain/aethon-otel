@@ -14,7 +14,7 @@ and §17 JSON logging handler. This package is the single home for that code.
 Any service gets §17-compliant structured logging, OTLP trace export, OTLP
 log export, and OTLP metric export in one call.
 
-Schema contract: `otel-module/v1`
+Schema contract: `observability-module/v2`
 ADR: ADR-036, ADR-023
 
 ---
@@ -100,13 +100,13 @@ All three OTLP exporters no-op when `OTEL_EXPORTER_OTLP_ENDPOINT` is unset
 | `init_telemetry` | `(service_name: str, *, level: int = INFO) -> None` | Configure all signals |
 | `shutdown_telemetry` | `() -> None` | Flush + shutdown all providers |
 | `story_id_ctx` | `ContextVar[str \| None]` | Set story_id for log injection |
-| `SCHEMA_VERSION` | `"otel-module/v1"` | Contract identifier |
+| `SCHEMA_VERSION` | `"observability-module/v2"` | Contract identifier |
 
 ---
 
 ## Log levels
 
-Python standard names per otel-module/v1:
+Python standard names per observability-module/v2:
 
 | Level | Value |
 |-------|-------|
@@ -135,7 +135,7 @@ safe: each provider shutdown is individually wrapped.
 
 | Env var | Required | Description |
 |---------|----------|-------------|
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | No | OTLP gRPC endpoint. Set to `http://gitlab-otel-collector:4317` in Docker Compose. If unset, OTLP export is disabled (§17 stdout logging still active). |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | No | OTLP gRPC endpoint: `http://gitlab-openobserve:5081` in Docker Compose (canonical `OTEL_EXPORTER_OTLP_ENDPOINT`); the exporter's `headers` carry OpenObserve's basic auth and `organization`. If unset, OTLP export is disabled (§17 stdout logging still active). |
 
 ---
 
@@ -161,7 +161,7 @@ Python runtime: `3.13.*` (pinned per §27).
 
 ## References
 
-- Schema: `otel-module/v1`
+- Schema: `observability-module/v2`
 - Observability stack: `aethon/infra/observability/stack`
 - ADR-036 (observability compose module + schema)
 - ADR-023 (observability strategy)

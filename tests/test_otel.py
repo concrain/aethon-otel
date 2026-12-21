@@ -36,8 +36,8 @@ def _reset_telemetry():
 
 
 def test_schema_version():
-    """SCHEMA_VERSION matches otel-module/v1 contract."""
-    assert SCHEMA_VERSION == "otel-module/v1"
+    """SCHEMA_VERSION matches observability-module/v2 contract."""
+    assert SCHEMA_VERSION == "observability-module/v2"
 
 
 # ── A.4: init_telemetry ──────────────────────────────────────────────────
@@ -438,7 +438,11 @@ def test_trace_all_wraps_sync_and_async_methods():
     assert t.go(1) == 2
     assert asyncio.run(t.ago(1)) == 3
     assert Thing.__traced__ is True
-    assert Thing.go.__name__ == "go" and Thing._private.__wrapped__ if hasattr(Thing._private, "__wrapped__") else True
+    assert (
+        Thing.go.__name__ == "go" and Thing._private.__wrapped__
+        if hasattr(Thing._private, "__wrapped__")
+        else True
+    )
 
 
 def test_init_telemetry_passes_headers(monkeypatch):
@@ -446,9 +450,22 @@ def test_init_telemetry_passes_headers(monkeypatch):
 
     seen = {}
     monkeypatch.setattr(init_mod, "_initialized", False)
-    monkeypatch.setattr("aethon.otel._trace.init_tracer", lambda name, headers=None: seen.setdefault("trace", headers))
-    monkeypatch.setattr("aethon.otel._log_export._init_log_export", lambda name, ep, headers=None: seen.setdefault("log", headers))
-    monkeypatch.setattr("aethon.otel._metric._init_metrics", lambda name, ep, headers=None: seen.setdefault("metric", headers))
+    monkeypatch.setattr(
+        "aethon.otel._trace.init_tracer",
+        lambda name, headers=None: seen.setdefault("trace", headers),
+    )
+    monkeypatch.setattr(
+        "aethon.otel._log_export._init_log_export",
+        lambda name, ep, headers=None: seen.setdefault("log", headers),
+    )
+    monkeypatch.setattr(
+        "aethon.otel._metric._init_metrics",
+        lambda name, ep, headers=None: seen.setdefault("metric", headers),
+    )
     init_mod.init_telemetry("svc", headers={"Authorization": "Basic x"})
-    assert seen == {"trace": {"Authorization": "Basic x"}, "log": {"Authorization": "Basic x"}, "metric": {"Authorization": "Basic x"}}
+    assert seen == {
+        "trace": {"Authorization": "Basic x"},
+        "log": {"Authorization": "Basic x"},
+        "metric": {"Authorization": "Basic x"},
+    }
     monkeypatch.setattr(init_mod, "_initialized", False)

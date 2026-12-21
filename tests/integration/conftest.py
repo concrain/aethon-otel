@@ -1,40 +1,51 @@
-"""
-Integration test fixtures.
+"""The live pair is the fixture: brain/lib/env.sh gives the host-side OPENOBSERVE_URL and
+OTEL_EXPORTER_OTLP_ENDPOINT; the tests skip when OpenObserve does not answer /healthz."""
 
-All integration tests require Loki and Tempo running locally.
-Start them with:
-    docker compose -f tests/integration/docker-compose.integration.yml up -d
-
-Skip automatically when services are not reachable.
-"""
+import os
+import pathlib
+import subprocess
 
 import pytest
-import requests as _requests
+import requests
 
-LOKI_URL = "http://localhost:3100"
-TEMPO_URL = "http://localhost:3200"
+AETHON_ROOT = pathlib.Path(__file__).resolve().parents[5]
+LIB = AETHON_ROOT / "infra/sidecar/otel/compose/scripts/lib.sh"
 
 
 def pytest_configure(config):
     config.addinivalue_line(
         "markers",
-        "integration: requires Loki + Tempo — run docker compose up first",
+        "integration: needs the observability pair up (tools/docker/stack.sh up observability)",
     )
 
 
-@pytest.fixture(scope="session", autouse=True)
-def require_observability_stack():
-    """Skip all tests in this package if Loki or Tempo are not reachable."""
-    try:
-        r = _requests.get(f"{LOKI_URL}/ready", timeout=3)
-        if "ready" not in r.text:
-            raise RuntimeError(f"Loki not ready: {r.text}")
-    except Exception:
-        pytest.skip("Loki not reachable at localhost:3100 — run docker compose up first")
+def shell(script: str) -> str:
+    """Run SCRIPT in bash after sourcing the OpenObserve lib (env.sh, the Vault bridge, the clock).
 
+    The output is the value."""
+    out = subprocess.run(
+        ["bash", "-c", f'set +u; source "{LIB}"; set -u; {script}'],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        env={**os.environ, "BRAIN_ROOT": str(AETHON_ROOT / "brain")},
+    )
+    if out.returncode != 0:
+        raise RuntimeError(out.stderr.strip() or script)
+    return out.stdout
+
+
+@pytest.fixture(scope="session", autouse=True)
+def pair_up():
+    for var in (
+        "OPENOBSERVE_URL",
+        "OTEL_EXPORTER_OTLP_ENDPOINT",
+        "OPENOBSERVE_ROOT_USER",
+        "OO_ORG",
+    ):
+        os.environ[var] = shell(f'printf %s "${var}"').strip()
     try:
-        r = _requests.get(f"{TEMPO_URL}/ready", timeout=3)
-        if "ready" not in r.text:
-            raise RuntimeError(f"Tempo not ready: {r.text}")
-    except Exception:
-        pytest.skip("Tempo not reachable at localhost:3200 — run docker compose up first")
+        r = requests.get(f"{os.environ['OPENOBSERVE_URL']}/healthz", timeout=3)
+        r.raise_for_status()
+    except Exception as e:  # noqa: BLE001 — the skip reason is the evidence
+        pytest.skip(f"OpenObserve not answering at {os.environ['OPENOBSERVE_URL']}/healthz: {e}")

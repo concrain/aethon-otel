@@ -34,7 +34,9 @@ def init_tracer(service_name: str, headers: dict[str, str] | None = None) -> Non
 
         resource = Resource.create({"service.name": service_name})
         provider = TracerProvider(resource=resource)
-        provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(endpoint=endpoint, insecure=True, headers=headers)))
+        provider.add_span_processor(
+            BatchSpanProcessor(OTLPSpanExporter(endpoint=endpoint, insecure=True, headers=headers))
+        )
         trace.set_tracer_provider(provider)
         logger.info("OTel tracer configured service=%r endpoint=%r", service_name, endpoint)
     except Exception as exc:

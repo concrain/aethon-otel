@@ -14,7 +14,9 @@ _initialized = False
 logger = logging.getLogger(__name__)
 
 
-def init_telemetry(service_name: str, *, level: int = logging.INFO, headers: dict[str, str] | None = None) -> None:
+def init_telemetry(
+    service_name: str, *, level: int = logging.INFO, headers: dict[str, str] | None = None
+) -> None:
     """Configure traces, logs, and metrics. Call once at service startup.
 
     - Traces: TracerProvider + BatchSpanProcessor + OTLPSpanExporter

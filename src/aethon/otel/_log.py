@@ -4,7 +4,7 @@
 Emits newline-delimited JSON to stdout. Every record includes:
   timestamp, level, service, story_id, trace_id, span_id, message, data
 
-Log levels follow otel-module/v1 contract:
+Log levels follow observability-module/v2 contract:
   DEBUG | INFO | WARNING | ERROR | CRITICAL  (Python standard names)
 """
 

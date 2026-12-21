@@ -104,7 +104,7 @@ processors:
       action: upsert
 exporters:
   otlphttp/openobserve:
-    endpoint: http://openobserve:5080/api/${env:OPENOBSERVE_ORG}
+    endpoint: http://gitlab-openobserve:5080/api/${env:OPENOBSERVE_ORG}
     auth:
       authenticator: basicauth/openobserve
     headers:

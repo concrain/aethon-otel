@@ -11,14 +11,16 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-def _init_log_export(service_name: str, endpoint: str, headers: dict[str, str] | None = None) -> object | None:
+def _init_log_export(
+    service_name: str, endpoint: str, headers: dict[str, str] | None = None
+) -> object | None:
     """Configure the global OTel LoggerProvider for OTLP export.
 
     Called by init_telemetry(). Not part of the public API.
 
     Args:
         service_name: Value for the OTel 'service.name' resource attribute.
-        endpoint: OTLP gRPC endpoint (e.g. http://otel-collector:4317).
+        endpoint: OTLP gRPC endpoint (e.g. http://gitlab-openobserve:5081).
 
     Returns:
         The LoggerProvider if configured, None if skipped.

@@ -1,55 +1,19 @@
-# aethon/infra/observability/integration-tests
+# otel integration tests
 
-End-to-end integration tests for `aethon/infra/observability/contract` (`aethon-otel-python`).
+The proof of `observability-module/v2` against the live pair: a span exported through `init_tracer` with OpenObserve's headers is queried back by its trace id.
 
-Validates the §17 observability contract against real Loki + Tempo services.
+| step | does |
+|------|------|
+| `conftest.py` | sources `compose/scripts/lib.sh` (env.sh, the Vault bridge, the clock) for the host-side `OPENOBSERVE_URL`, `OTEL_EXPORTER_OTLP_ENDPOINT`, root user and org; skips when `/healthz` does not answer |
+| `test_e2e.py` | `SCHEMA_VERSION` is the contract; one trace, two spans, found in OpenObserve with `service_name` and both `operation_name`s |
 
 ```mermaid
-graph LR
-    T[integration-tests<br/>this repo]
-    OC[observability/contract<br/>aethon-otel-python]
-    L[Loki<br/>log storage]
-    TE[Tempo<br/>trace storage]
-
-    T -->|imports| OC
-    OC -->|pushes logs to| L
-    OC -->|sends spans to| TE
-    T -->|queries| L
-    T -->|queries| TE
+flowchart LR
+  T[test_e2e.py] -->|init_tracer · OTLP gRPC :5081| OO[gitlab-openobserve]
+  T -->|oo_sql · :5080| OO
 ```
-
-## What breaks without this
-
-Without integration tests, `aethon-otel-python` has no proof that:
-- Structured JSON logs reach Loki in the correct §17 schema format
-- OTel spans reach Tempo with the correct service name and trace ID
-- trace_id in logs correlates with trace_id in Tempo spans
-
-## Quick start
 
 ```bash
-# Start the observability stack
-pixi run up
-
-# Run the tests
-OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317 pixi run test
-
-# Tear down
-pixi run down
+bash tools/docker/stack.sh up observability
+cd infra/sidecar/otel && pixi run test-e2e
 ```
-
-## Test suites
-
-| Test | What it validates |
-|------|------------------|
-| `test_loki_accepts_schema_17_records` | All 5 §17 log levels push to Loki and query back correctly |
-| `test_tempo_receives_otel_trace` | Spans from `init_tracer` reach Tempo |
-| `test_trace_id_correlation` | trace_id in log == trace_id in Tempo span |
-
-## Configuration
-
-The observability stack config lives in `config/`:
-- `loki-config.yml` — Loki configuration
-- `tempo-config.yml` — Tempo configuration
-
-<!-- no diagram: trivial wrapper around copied test files -->

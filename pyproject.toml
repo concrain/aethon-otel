@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aethon-otel-python"
 version = "2.2.0"
-description = "Aethon OTel — §17 structured JSON logging + OTel tracer init. Implements observability-module/v1/code-contract.json (ADR-036, ADR-023)."
+description = "Aethon OTel — §17 structured JSON logging + OTel tracer init. Implements observability-module/v2/code-contract.json (ADR-036, ADR-023)."
 requires-python = "==3.13.*"
 dependencies = [
     "opentelemetry-api>=1.41",
