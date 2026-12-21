@@ -1,7 +1,7 @@
 # The observability pair: OpenObserve takes OTLP traces, logs and metrics on :5081 (gRPC) and :5080 (HTTP, the UI, the API); otel-collector is the sensor for the containers that do not speak OTLP (Redis, RabbitMQ, Docker, the host, their logs) and exports to it.
 # Root user: OPENOBSERVE_ROOT_USER (canonical) with OPENOBSERVE_ROOT_PASSWORD from the Vault projection, passed as `--env-file infra/vault/.env` by tools/docker/stack.sh.
 
-name: gitlab-observability
+name: gitlab
 
 services:
   gitlab-openobserve:
@@ -49,7 +49,7 @@ services:
       OPENOBSERVE_ORG: "${OPENOBSERVE_ORG:-default}"
     command: ["--config=/etc/otelcol/config.yaml"]
     volumes:
-      - ./config/otel-collector/config.yaml:/etc/otelcol/config.yaml:ro
+      - ${AETHON_OBSERVABILITY_DIR:-.}/config/otel-collector/config.yaml:/etc/otelcol/config.yaml:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
     ports:
