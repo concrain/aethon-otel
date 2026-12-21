@@ -23,9 +23,11 @@ def _reset_telemetry():
     """Reset init state and env before each test."""
     _init_mod._initialized = False
     os.environ.pop("OTEL_EXPORTER_OTLP_ENDPOINT", None)
+    os.environ["OTEL_EXPORTER_OTLP_TIMEOUT"] = "1"  # nothing listens on the test endpoint; a flush must give up in a second, not retry past pytest's 30 s under a loaded host
     yield
     _init_mod._initialized = False
     os.environ.pop("OTEL_EXPORTER_OTLP_ENDPOINT", None)
+    os.environ.pop("OTEL_EXPORTER_OTLP_TIMEOUT", None)
     # Reset root logger to avoid cross-test contamination
     root = logging.getLogger()
     root.handlers.clear()
