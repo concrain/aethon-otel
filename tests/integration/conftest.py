@@ -23,15 +23,12 @@ def shell(script: str) -> str:
     """Run SCRIPT in bash after sourcing the OpenObserve lib (env.sh, the Vault bridge, the clock).
 
     The output is the value."""
-    out = subprocess.run(
-        ["bash", "-c", f'set +u; source "{LIB}"; set -u; {script}'],
-        capture_output=True,
-        text=True,
-        timeout=60,
-        env={**os.environ, "BRAIN_ROOT": str(AETHON_ROOT / "brain")},
-    )
-    if out.returncode != 0:
-        raise RuntimeError(out.stderr.strip() or script)
+    argv = ["bash", "-c", f'set +u; source "{LIB}"; set -u; {script}']
+    env = {**os.environ, "BRAIN_ROOT": str(AETHON_ROOT / "brain")}
+    try:
+        out = subprocess.run(argv, check=True, capture_output=True, text=True, timeout=60, env=env)
+    except subprocess.CalledProcessError as e:
+        raise RuntimeError(e.stderr.strip() or script) from e
     return out.stdout
 
 
