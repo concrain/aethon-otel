@@ -47,5 +47,5 @@ def pair_up():
     try:
         r = requests.get(f"{os.environ['OPENOBSERVE_URL']}/healthz", timeout=3)
         r.raise_for_status()
-    except Exception as e:  # noqa: BLE001 — the skip reason is the evidence
+    except requests.RequestException as e:
         pytest.skip(f"OpenObserve not answering at {os.environ['OPENOBSERVE_URL']}/healthz: {e}")
