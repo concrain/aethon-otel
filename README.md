@@ -4,7 +4,7 @@ type: library
 owner: god-node
 consumers: [infra/sidecar/chassis, infra/gitlab-pipeline]
 related: [rules:rule:otel-service-onboarding, rules:rule:logging-standard]
-last-verified: 2026-12-21T06:50:14Z
+last-verified: 2026-12-21T12:02:00Z
 ---
 
 # aethon-otel-python
