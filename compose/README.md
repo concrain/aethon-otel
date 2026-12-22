@@ -21,7 +21,7 @@ The observability service: OpenObserve, one binary for traces, logs and metrics 
 | `scripts/setup_openobserve.sh` | every dashboard from `config/openobserve/dashboards.py` (`aethon` at 1000 ft; `<service> overview` at 100 ft for each canonical `otel_services` entry), validated against `sidecar/schemas/openobserve-dashboard/v5`, exists once, by title |
 | `scripts/open-dashboards.sh` | the UI in the browser |
 
-Every service sends through `aethon.otel.init_telemetry(name, headers=…)` with `Authorization: Basic root:password` read from Vault by the service (`aethon.pipeline.otlp_headers()`); `aethon.otel.trace_all(cls)` gives every public method a span `Class.method`; `aethon_chassis.TRACED` lists the hop classes traced at import.
+Every service sends through `aethon.otel.init_telemetry(name, headers=…)` with `Authorization: Basic root:password` read from Vault by the service at the call (`aethon.otel.openobserve_headers()`); `aethon.otel.trace_all(cls)` gives every public method a span `Class.method`; `aethon_chassis.TRACED` lists the hop classes traced at import.
 
 ```bash
 docker compose -f docker-compose.observability.yml up -d

@@ -481,9 +481,6 @@ def test_init_telemetry_passes_headers(monkeypatch):
     monkeypatch.setattr(init_mod, "_initialized", False)
 
 
-# ── The OpenObserve headers ─────────────────────────────────────────────
-
-
 def test_openobserve_headers_from_env_and_vault(monkeypatch):
     monkeypatch.setenv("OPENOBSERVE_ROOT_USER", "root@x")
     monkeypatch.setenv("OPENOBSERVE_ORG", "default")
