@@ -15,7 +15,13 @@ from unittest.mock import patch
 import pytest
 
 import aethon.otel._init as _init_mod
-from aethon.otel import SCHEMA_VERSION, init_telemetry, shutdown_telemetry, story_id_ctx
+from aethon.otel import (
+    SCHEMA_VERSION,
+    init_telemetry,
+    openobserve_headers,
+    shutdown_telemetry,
+    story_id_ctx,
+)
 
 
 @pytest.fixture(autouse=True)
@@ -23,7 +29,9 @@ def _reset_telemetry():
     """Reset init state and env before each test."""
     _init_mod._initialized = False
     os.environ.pop("OTEL_EXPORTER_OTLP_ENDPOINT", None)
-    os.environ["OTEL_EXPORTER_OTLP_TIMEOUT"] = "1"  # nothing listens on the test endpoint; a flush must give up in a second, not retry past pytest's 30 s under a loaded host
+    os.environ["OTEL_EXPORTER_OTLP_TIMEOUT"] = (
+        "1"  # nothing listens on the test endpoint; a flush must give up in a second, not retry past pytest's 30 s under a loaded host
+    )
     yield
     _init_mod._initialized = False
     os.environ.pop("OTEL_EXPORTER_OTLP_ENDPOINT", None)
@@ -471,3 +479,23 @@ def test_init_telemetry_passes_headers(monkeypatch):
         "metric": {"Authorization": "Basic x"},
     }
     monkeypatch.setattr(init_mod, "_initialized", False)
+
+
+# ── The OpenObserve headers ─────────────────────────────────────────────
+
+
+def test_openobserve_headers_from_env_and_vault(monkeypatch):
+    monkeypatch.setenv("OPENOBSERVE_ROOT_USER", "root@x")
+    monkeypatch.setenv("OPENOBSERVE_ORG", "default")
+    monkeypatch.setattr(
+        "aethon.otel._headers.vault_secret",
+        lambda name: {"OPENOBSERVE_ROOT_PASSWORD": "pw"}[name],
+    )
+    h = openobserve_headers()
+    assert h == {
+        "authorization": "Basic cm9vdEB4OnB3",
+        "organization": "default",
+        "stream-name": "default",
+    }
+    monkeypatch.setenv("OPENOBSERVE_ORG", "aethon")
+    assert openobserve_headers()["organization"] == "aethon"

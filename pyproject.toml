@@ -12,6 +12,7 @@ dependencies = [
     "opentelemetry-sdk>=1.41",
     "opentelemetry-exporter-otlp-proto-grpc>=1.41",
     "opentelemetry-instrumentation-system-metrics>=0.46b0",
+    "aethon-vault",
 ]
 
 [project.optional-dependencies]
@@ -31,6 +32,7 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W"]
+ignore = ["E501"]
 
 [tool.black]
 line-length = 100

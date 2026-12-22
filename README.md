@@ -99,6 +99,7 @@ All three OTLP exporters no-op when `OTEL_EXPORTER_OTLP_ENDPOINT` is unset
 |--------|-----------|---------|
 | `init_telemetry` | `(service_name: str, *, level: int = INFO) -> None` | Configure all signals |
 | `shutdown_telemetry` | `() -> None` | Flush + shutdown all providers |
+| `openobserve_headers` | `() -> dict[str, str]` | The three OpenObserve headers a service passes to `init_telemetry(headers=…)`: `OPENOBSERVE_ROOT_USER` and `OPENOBSERVE_ORG` from the environment (canonical identifiers), the password from Vault at the call |
 | `story_id_ctx` | `ContextVar[str \| None]` | Set story_id for log injection |
 | `SCHEMA_VERSION` | `"observability-module/v2"` | Contract identifier |
 
@@ -148,6 +149,7 @@ Runtime (declared in `pyproject.toml`):
 | `opentelemetry-api` | `>=1.41` | OTel trace + metrics public API |
 | `opentelemetry-sdk` | `>=1.41` | TracerProvider, MeterProvider, LoggerProvider |
 | `opentelemetry-exporter-otlp-proto-grpc` | `>=1.41` | OTLP gRPC exporters for all three signals |
+| `aethon-vault` | — | `openobserve_headers` reads `OPENOBSERVE_ROOT_PASSWORD` at the call |
 
 Optional (`[project.optional-dependencies]`):
 
