@@ -26,7 +26,7 @@ ADR: ADR-036, ADR-023
 dependencies = ["aethon-otel-python>=2.0.0"]
 ```
 
-Source: `registry.gitlab.com/concrain-system/aethon/infra/observability-contract`
+Source: https://github.com/concrain/aethon-otel
 
 ---
 
@@ -170,3 +170,7 @@ Python runtime: `3.13.*` (pinned per §27).
 
 
 Last verified: 2026-08-27T01:20:00Z
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -5,7 +5,7 @@ name: gitlab
 
 services:
   gitlab-openobserve:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external-images/openobserve:v0.14.7
+    image: public.ecr.aws/zinclabs/openobserve:v0.14.7
     container_name: gitlab-openobserve
     restart: unless-stopped
     networks:
@@ -30,7 +30,7 @@ services:
     x-health-url: "http://localhost:5080/healthz"
 
   gitlab-otel-collector:
-    image: registry.gitlab.com/concrain-system/aethon/infra/external-images/opentelemetry-collector-contrib:0.138.0
+    image: otel/opentelemetry-collector-contrib:0.138.0
     container_name: gitlab-otel-collector
     restart: unless-stopped
     user: "0:0"
