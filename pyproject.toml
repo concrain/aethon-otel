@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 fastapi = ["opentelemetry-instrumentation-fastapi>=0.46b0"]
+vault = ["aethon-vault"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
