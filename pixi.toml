@@ -9,7 +9,6 @@ python = "3.13.*"
 
 [pypi-dependencies]
 aethon-otel-python = { path = ".", editable = true }
-aethon-vault = { path = "../../vault", editable = true }
 opentelemetry-api = ">=1.41"
 opentelemetry-sdk = ">=1.41"
 opentelemetry-exporter-otlp-proto-grpc = ">=1.41"

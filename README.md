@@ -21,9 +21,18 @@ ADR: ADR-036, ADR-023
 
 ## Install
 
+This package is part of the aethon sidecar family. Clone it beside the other packages with the one-command bootstrap in the [aethon-chassis README](https://github.com/concrain/aethon-chassis#workspace-layout), then add it to your `pixi.toml` as a path dependency:
+
 ```toml
-# pyproject.toml
-dependencies = ["aethon-otel-python>=2.0.0"]
+[pypi-dependencies]
+aethon-otel-python = { path = "../otel", editable = true }
+```
+
+Or take it through the chassis, which re-exports every sidecar from one install:
+
+```toml
+[pypi-dependencies]
+aethon-chassis = { path = "../chassis", editable = true }
 ```
 
 Source: https://github.com/concrain/aethon-otel
@@ -99,7 +108,7 @@ All three OTLP exporters no-op when `OTEL_EXPORTER_OTLP_ENDPOINT` is unset
 |--------|-----------|---------|
 | `init_telemetry` | `(service_name: str, *, level: int = INFO) -> None` | Configure all signals |
 | `shutdown_telemetry` | `() -> None` | Flush + shutdown all providers |
-| `openobserve_headers` | `() -> dict[str, str]` | The three OpenObserve headers a service passes to `init_telemetry(headers=…)`: `OPENOBSERVE_ROOT_USER` and `OPENOBSERVE_ORG` from the environment (canonical identifiers), the password from Vault at the call |
+| `openobserve_headers` | `() -> dict[str, str]` | The three OpenObserve headers a service passes to `init_telemetry(headers=…)`: `OPENOBSERVE_ROOT_USER` and `OPENOBSERVE_ORG` from the environment (canonical identifiers), the password from Vault at the call, or from `OPENOBSERVE_ROOT_PASSWORD` in the environment when `aethon-vault` is not installed |
 | `story_id_ctx` | `ContextVar[str \| None]` | Set story_id for log injection |
 | `SCHEMA_VERSION` | `"observability-module/v2"` | Contract identifier |
 
@@ -149,7 +158,7 @@ Runtime (declared in `pyproject.toml`):
 | `opentelemetry-api` | `>=1.41` | OTel trace + metrics public API |
 | `opentelemetry-sdk` | `>=1.41` | TracerProvider, MeterProvider, LoggerProvider |
 | `opentelemetry-exporter-otlp-proto-grpc` | `>=1.41` | OTLP gRPC exporters for all three signals |
-| `aethon-vault` | — | `openobserve_headers` reads `OPENOBSERVE_ROOT_PASSWORD` at the call |
+| `aethon-vault` (optional extra `vault`) | — | `openobserve_headers` reads `OPENOBSERVE_ROOT_PASSWORD` from Vault when installed, else from the environment |
 
 Optional (`[project.optional-dependencies]`):
 
